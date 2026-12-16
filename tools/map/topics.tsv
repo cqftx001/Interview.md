@@ -1,0 +1,237 @@
+AG-ai-coding	AI Coding 实践：工具、流程、人工介入、利弊	How do you use AI coding tools in practice, and where do humans still need to step in?
+AG-ai-open	AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理	What new AI technology have you been following recently, and how does it work?
+AG-chunk	RAG 文档切块：chunk 大小、父子块、重叠、语义完整	How do you choose chunk size and keep chunks semantically complete in RAG?
+AG-concurrency	Python GIL 对 Agent 并发的影响	How does Python's GIL affect concurrent Agent execution?
+AG-context	上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果	How do you handle context that exceeds the window: compression, sliding window, large tool outputs?
+AG-eval	Agent 评测：指标、评测集、LLM Judge、回归验证	How do you build an evaluation system for an Agent (metrics, datasets, LLM-as-judge, regression)?
+AG-framework	LangChain vs LangGraph 等框架选型	When would you pick LangGraph over LangChain for a stateful workflow?
+AG-genui	工具返回动态 UI / 结构化输出失败兜底	How do you bind tool output to dynamic UI components and handle invalid structured output?
+AG-graphrag	知识图谱 / GraphRAG：实体去重、多跳	Why add a knowledge graph on top of structured data, and how do you dedupe entities?
+AG-harness	Harness / Agent Runtime：职责、自研 vs 框架	What is an Agent harness, and what does a self-built runtime own that a framework doesn't?
+AG-hybrid	混合检索：BM25 + 向量、RRF 融合、权重	How do you fuse BM25 and vector retrieval results (RRF, weights), and why use both?
+AG-kb-ingest	知识库建设：入库流程、增量更新、运维、时效性	How is a knowledge base ingested, updated incrementally, and kept fresh?
+AG-llm-basic	LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏	How does an LLM generate text, and where does hallucination come from?
+AG-llm-cost	模型调用成本与限流：Token 限额、429、重复计费	How do you rate-limit model calls by requests and tokens, and avoid double billing on retries?
+AG-mcp-skill	MCP / Skill / Function Call / A2A / Workflow 的区别与选型	What are the differences between MCP, Skills, function calling and workflows, and when do you use each?
+AG-memory	Agent 记忆：短期/长期分层、存储、抽取、冲突、召回	How do you design short-term and long-term memory for an Agent, including conflicts and recall?
+AG-multi	多 Agent：必要性、分工、通信、上下文传递	Why use multiple agents instead of one, and how do they share context and results?
+AG-observability	Agent 链路追踪与可观测性：字段、存储、索引	What do you record to trace an Agent's tool calls, and where do you store it?
+AG-perf	Agent 端到端延迟优化	Besides parallel tool calls, how did you reduce Agent end-to-end latency?
+AG-prompt	Prompt 设计与结构化输出约束	How do you design and iterate prompts, and constrain structured output?
+AG-rag-debug	RAG 回答错误排查：召回 vs 生成	When a RAG answer is wrong, how do you tell retrieval problems from generation problems?
+AG-rag-eval	RAG 检索评测：Hit@K、Recall、MRR、评测集代表性	How do you evaluate retrieval quality (Hit@K, Recall, MRR), and is the test set representative?
+AG-rag-pipeline	RAG 全链路：解决什么问题、一次请求从输入到输出	Walk through one RAG request end to end. What problem does RAG solve?
+AG-react	ReAct / Plan-Execute：循环、终止条件、防死循环	What is the ReAct loop, how does it terminate, and how do you prevent infinite loops?
+AG-recall-opt	召回优化：查询改写、元数据过滤、阈值拒答	How do you improve recall: query rewriting, metadata filtering, similarity thresholds?
+AG-recovery	Agent 中断恢复：重启、断网、取消、状态持久化	If an Agent crashes or the network drops mid-task, how do you resume from saved state?
+AG-rerank	Rerank 重排：为什么需要、怎么做	Why do you need a reranker after retrieval, and how did you implement it?
+AG-rl	强化学习优化 Agent：过程奖励、轨迹采样	How does a process reward model score trajectories and update the policy?
+AG-scenario	Agent 场景设计：客服、会议纪要、资金操作、风控	Design an Agent for a given business scenario. How do you separate decisions from reliable execution?
+AG-security	Agent 安全：提示词注入、沙箱、权限隔离	How do you defend against prompt injection and sandbox tool execution?
+AG-stream	流式输出：SSE 选型、断线续流、中间过程与最终答案	How do you stream Agent output and keep intermediate steps from being shown as the final answer?
+AG-tool	工具调用机制：谁决定、并行/串行、选错工具、工具多时准确率	Who decides which tool to call, and how do you keep tool selection accurate as tools grow?
+AG-tool-reliability	工具调用可靠性：失败、超时、重试、重复执行、多写操作	How do you handle tool failures, timeouts, retries and duplicate side effects?
+AG-vector	向量检索原理：相似度、HNSW/IVF、Embedding 选型	How is vector similarity computed, and how do HNSW and IVF indexes differ?
+AL-addtwo	LC 2 / 445 两数相加	LeetCode 2/445: Add Two Numbers.
+AL-binsearch	旋转排序数组二分（LC 33 / 153）	LeetCode 33/153: Binary search in a rotated sorted array.
+AL-bracket	括号类：有效括号 / 最长有效括号 / 括号生成	Valid Parentheses / Longest Valid Parentheses / Generate Parentheses.
+AL-dp-grid	网格路径计数（LC 62 不同路径）	LeetCode 62: Unique Paths.
+AL-ds-basic	数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS	What are the common data structures and their time complexities?
+AL-graph	有向图判环 / 服务循环依赖检测	Detect a cycle in a directed graph (e.g. service dependency cycle).
+AL-hyperop	超运算 / 大数字符串模拟	Implement hyperoperation (big-number string simulation).
+AL-island	LC 200 岛屿数量	LeetCode 200: Number of Islands.
+AL-kth	两个降序数组找第 K 大（LC 4 变体）	Find the k-th largest element across two sorted arrays in O(log n).
+AL-lca	LC 236 二叉树最近公共祖先	LeetCode 236: Lowest Common Ancestor of a Binary Tree.
+AL-lcs	最长公共子序列 / 子串（输出具体序列）	Longest Common Subsequence / Substring, and return the actual sequence.
+AL-levelorder	二叉树层序遍历 / 右视图	LeetCode 102/199: Binary Tree Level Order Traversal / Right Side View.
+AL-linkedlist	链表基础：判环、倒数第 K 个、相交、设计链表	Linked list basics: cycle detection, k-th from end, intersection, design a linked list.
+AL-lis	LC 300 最长递增子序列	LeetCode 300: Longest Increasing Subsequence.
+AL-logcount	日志 / 数组频次统计（O(n)）	Count frequencies in a log or array in O(n).
+AL-lru	LRU 缓存（含 TTL、线程安全）	Implement an LRU cache (with TTL / thread safety).
+AL-majority	LC 169 多数元素	LeetCode 169: Majority Element.
+AL-maxnum	用给定数字组成 ≤ n 的最大数（类 LC 902）	Form the largest number ≤ n from a digit set.
+AL-maxsub	最大子数组和 / 乘积最大子数组（LC 53 / 152）	LeetCode 53/152: Maximum Subarray Sum / Product.
+AL-merge-array	LC 88 合并两个有序数组	LeetCode 88: Merge Sorted Array.
+AL-merge-list	合并有序链表（LC 21 / 23）	LeetCode 21/23: Merge Two / K Sorted Lists.
+AL-num2str	数字与字符串互转（符号、小数）	Convert numbers to/from strings, handling signs and decimals.
+AL-permutation	全排列 / 第 k 个排列 / 分割回文串（回溯）	Permutations / k-th permutation / palindrome partitioning (backtracking).
+AL-rbtree	红黑树：规则、复杂度、与哈希表/AVL 的取舍	Red-black tree rules and complexity; when to use it over a hash table or AVL tree.
+AL-reverse-k	K 个一组翻转链表（LC 25）	LeetCode 25: Reverse Nodes in k-Group.
+AL-reverse-list	LC 206 反转链表（递归 + 迭代）	LeetCode 206: Reverse Linked List, recursive and iterative.
+AL-rob	LC 198 打家劫舍	LeetCode 198: House Robber.
+AL-shuffle	不调库实现洗牌（Fisher-Yates）	Implement a random shuffle without library calls (Fisher-Yates).
+AL-sort	排序算法与快排	Common sorting algorithms; quicksort pitfalls and pivot choice.
+AL-stack-queue	用栈实现队列 / 最小(大)栈	Implement a queue with two stacks / a max-stack.
+AL-stock	买卖股票系列（LC 121 / 123 / 188）	Best Time to Buy and Sell Stock series.
+AL-subtree	树的子结构（剑指 26）	Check whether one tree is a substructure of another.
+AL-topk	Top K / 第 K 大 / 前 K 高频	Top K / k-th largest / top K frequent elements.
+AL-trap	LC 42 接雨水	LeetCode 42: Trapping Rain Water.
+AL-trie	前缀树（LC 208）	LeetCode 208: Implement Trie.
+AL-unknown	题目未公开的现场算法题	(On-site algorithm problems whose statements were not disclosed.)
+AL-window	滑动窗口：无重复最长子串及变体	LeetCode 3 and variants: longest substring with window constraints.
+CC-aqs	AQS 原理与 ReentrantLock 实现	How does AQS manage the sync state and wait queue? How is ReentrantLock built on it?
+CC-cas	CAS 原理、ABA、与加锁对比	How does CAS work, what are its drawbacks, and is it always faster than locking?
+CC-completable	CompletableFuture 异步编排与异常传播	How do you orchestrate async tasks with CompletableFuture and handle partial failures?
+CC-limit	并发度控制：信号量、会话内串行/会话间并行、异步调度器	How do you limit concurrency (semaphores, per-session serial / cross-session parallel)?
+CC-locks	Java 锁分类：乐观/悲观、公平/非公平	What kinds of locks does Java have (optimistic/pessimistic, fair/unfair)?
+CC-safety	并发安全综合：count++、转账代码审查、共享状态	10 threads each do count++ 10,000 times — what's the result and how do you make it exact?
+CC-singleflight	请求合并 / singleflight	How do you collapse concurrent requests for the same key into one backend call?
+CC-singleton	线程安全的延迟单例（DCL + volatile）	Write a thread-safe lazy singleton with double-checked locking.
+CC-sync	synchronized 原理、锁升级、与 ReentrantLock 对比	How does synchronized work, how does lock escalation happen, and when use ReentrantLock instead?
+CC-threadlocal	ThreadLocal 原理、线程池下泄漏、TraceId 传递	How does ThreadLocal work, and how do you pass a TraceId across thread pools?
+CC-threadpool	线程池：参数、提交流程、队列、拒绝策略、调优	How does a thread pool process a task, and how do you tune its parameters?
+CC-volatile	volatile、可见性、JMM、happens-before	What does volatile guarantee, and why doesn't it make count++ atomic?
+CC-vthread	虚拟线程：原理、Pinning、适用场景	What are virtual threads, why are they cheap, and when do they pin?
+CC-wait-sleep	wait vs sleep	What is the difference between wait() and sleep() regarding the monitor lock?
+CC-ways	Java 并发编程方式 / 创建线程的方式	What are the ways to do concurrent programming / create threads in Java?
+DB-acid	事务 ACID 及实现（undo/redo/锁/MVCC）	What are ACID properties and how does InnoDB implement each one?
+DB-bplus	索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）	Why does InnoDB use a B+ tree instead of a hash table, binary tree or skip list?
+DB-cluster	聚簇索引 / 二级索引 / 回表 / 覆盖索引	What is stored in clustered vs secondary index leaves? When does a lookup go back to the table?
+DB-composite	联合索引与最左前缀（含范围/排序场景）	For index (a,b,c), can "a=1 AND c=3" use the index? What about "a>1 AND b>2 ORDER BY b"?
+DB-engine	存储引擎：InnoDB 特性、MyISAM、LSM、Server 层	What storage engines do you know, and what makes InnoDB different?
+DB-es	Elasticsearch 原理与 MySQL 对比 / 读写分离	How does Elasticsearch index data differently from MySQL?
+DB-index-design	索引设计原则、成本与验证（EXPLAIN、ICP）	How do you decide which columns to index and verify that an index is used?
+DB-index-fail	索引失效场景	Which query patterns prevent MySQL from using an index?
+DB-index-types	MySQL 索引类型	What index types does MySQL have, and what queries do they suit?
+DB-isolation	隔离级别、并发问题、RR 与幻读	What are the isolation levels, and does Repeatable Read fully prevent phantom reads?
+DB-locks	MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁	What locks does InnoDB take, and when are gap and next-key locks used?
+DB-log	redo / undo / binlog 与两阶段提交	What do redo log, undo log and binlog do, and why is two-phase commit needed?
+DB-mvcc	MVCC 与 ReadView、快照读 vs 当前读	How does MVCC use undo versions and ReadView to decide visibility?
+DB-optimistic	数据库乐观锁 vs 悲观锁（版本号/CAS）	Optimistic vs pessimistic locking in the database — how do they resolve conflicts?
+DB-pagination	深分页优化与游标分页	How do you optimize deep pagination, and why does a cursor need a stable unique sort key?
+DB-sharding	分库分表与跨片查询/分页	Why shard, and how do you handle cross-shard queries and pagination?
+DB-slow	慢查询定位与优化（EXPLAIN、执行计划）	A SQL query suddenly gets slow in production. How do you locate the cause?
+DB-sql	手写 SQL：分组聚合、HAVING、TopN	Write SQL with GROUP BY / HAVING / Top-N (e.g. top students by total score).
+DB-types	数据类型：CHAR/VARCHAR、INT 字节、大文本	CHAR vs VARCHAR; how many bytes is INT/BIGINT; should large text be indexed?
+DS-async-recovery	异步/定时任务宕机恢复、续跑、防重	How do you make async jobs survive restarts without losing or duplicating work?
+DS-cap	CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP	Explain CAP. Is Redis CP or AP? When do you choose eventual consistency?
+DS-consensus	Raft / ZAB / ZooKeeper	How does Raft elect a leader and commit logs? What is ZooKeeper used for?
+DS-delay-task	延迟任务 / 超时取消订单 / 定时任务重叠	Design a delayed-task system (e.g. cancel unpaid orders) with cancel and multi-instance safety.
+DS-design-other	其他系统设计题	(Other system design questions — see details.)
+DS-ecommerce	电商系统设计：商品/订单/大促	Design the product list and detail pages (tables, APIs, middleware) of an e-commerce system.
+DS-feed-social	Feed 推拉模式 / 亿级关注关系	Push vs pull for a feed; how do you store and shard follow relationships at 100M scale?
+DS-id	全局 ID / 雪花算法	How does the Snowflake ID algorithm work?
+DS-idempotent	接口幂等：幂等键、唯一索引、请求级 vs 会话级	How do you make an API idempotent? How is an idempotency key different from a unique index?
+DS-lock	分布式锁：Redis/ZK 实现、续期、RedLock 边界	How do you implement a distributed lock safely (acquire, renew, release), and where does RedLock fall short?
+DS-massive	海量数据：Top K、超内存排序/统计、去重	Find the top 100 users from huge logs on a single 64 GB machine.
+DS-microservice	微服务拆分 / DDD / 部署	How do you split microservices along business boundaries? Explain DDD bounded contexts.
+DS-mq-backlog	消息积压排查与处理	Consumer lag keeps growing — how do you troubleshoot and fix the backlog?
+DS-mq-basic	MQ 作用、选型、Kafka 架构与高性能	What problems does a message queue solve, and how do you choose between Kafka/RocketMQ/RabbitMQ?
+DS-mq-delay	延迟消息 / 死信队列 / 消费失败重试	How do you design delayed messages and dead-letter handling?
+DS-mq-dup	重复消费与消费幂等	How do you handle duplicate consumption and make consumers idempotent?
+DS-mq-order	顺序消费	How do you guarantee message ordering in Kafka/RocketMQ?
+DS-mq-reliable	消息不丢 / 可靠投递	How do you make sure messages are not lost from producer to consumer?
+DS-perf-monitor	性能指标、RT 升高排查、监控、压测（P99）	Response time suddenly rises — walk through your troubleshooting from gateway to DB.
+DS-push-resume	推送/流式断线续传与补发	After a streaming client disconnects and reconnects, how does it fetch the messages it missed?
+DS-rank-like	排行榜 / 点赞 / 直播评论等高频计数设计	Design a live-stream like counter and leaderboard under heavy writes.
+DS-ratelimit	限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）	Token bucket vs leaky bucket; how do you implement distributed rate limiting?
+DS-redpacket	抢红包系统设计	Design a red-packet (lucky money) grabbing system.
+DS-retry	超时重试、退避、结果未知的恢复	A downstream call timed out but may have succeeded — how do you retry safely?
+DS-rpc	RPC 框架、注册发现、负载均衡、一致性哈希、序列化	How does an RPC call work end to end, and how does service discovery handle node failures?
+DS-seckill	秒杀：防超卖、一人一单、Redis 预扣与补偿	Design a flash-sale system: prevent overselling, one order per user, compensation on failure.
+DS-shortlink	短链系统设计	Design a URL shortener: ID generation and hot-key handling.
+DS-stability	稳定性设计：资损防护、故障隔离、流量突增	How do you keep a payment-like system stable and prevent financial loss?
+DS-task-claim	多 Worker 抢任务：行锁、租约、心跳	How do multiple workers safely claim tasks using row locks, leases and heartbeats?
+DS-tx	分布式事务：TCC / Saga / 消息最终一致	When do you need distributed transactions, and how do TCC, Saga and transactional messaging compare?
+DS-video	长视频分片处理 / 播放流畅	How do you split and process very long videos with bounded memory?
+JB-chm	ConcurrentHashMap 线程安全实现（JDK7/8）	How does ConcurrentHashMap achieve thread safety, and what changed between JDK 7 and 8?
+JB-collections	Java 常用集合 / 栈与队列实现类	What collections do you use in Java? Why use ArrayDeque instead of Stack?
+JB-copy	深拷贝 vs 浅拷贝	What's the difference between deep copy and shallow copy?
+JB-designpattern	设计模式实战	Which design patterns have you used in a real project, and why?
+JB-exception	Java 异常体系	Describe the Java exception hierarchy.
+JB-hashcode	hashCode 定义与实现	How is hashCode defined and implemented?
+JB-hashmap	HashMap 底层：结构、冲突、扩容、树化、2 的幂	How does HashMap work internally — buckets, collisions, resizing, treeification?
+JB-jdk	JDK 版本新特性 / JDK、JRE、JVM	What changed between JDK 8 and 17?
+JB-lambda	Lambda 与函数式接口	What is a functional interface, and how would you do it without lambdas?
+JB-lang-compare	语言对比：Java vs Python / C++（编译、内存管理）	How do Java and Python differ in compilation and memory management?
+JB-local-cache	本地缓存 Guava / Caffeine 淘汰策略	How do Guava Cache and Caffeine (W-TinyLFU) evict entries?
+JB-oop	面向对象：三大特性、抽象类与接口、重载与重写	What are the three pillars of OOP? Abstract class vs interface?
+JB-pass	值传递 vs 引用传递	Is Java pass-by-value or pass-by-reference? Why?
+JB-proxy	动态代理：JDK vs CGLIB	How do JDK dynamic proxies differ from CGLIB?
+JB-reflect-generic	反射 / 泛型（类型擦除）	What can reflection do at runtime, and what is type erasure?
+JB-string	String / StringBuilder / StringBuffer	String vs StringBuilder vs StringBuffer — mutability and thread safety.
+JB-types	基本数据类型与包装类	What are the primitive types, and how do int and Integer differ?
+JVM-classload	类加载与双亲委派	How does class loading work under the parent delegation model?
+JVM-gc	GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW	How does the JVM decide an object is garbage, and how do G1 and CMS differ?
+JVM-jit	JIT / GraalVM 原生镜像 / AOT	How does JIT tiered compilation balance startup and peak performance? When use GraalVM native image?
+JVM-memory	运行时数据区 / 对象创建 / JNI	What does each JVM runtime data area store?
+JVM-tuning	OOM、内存泄漏、Full GC 频繁、线上排查	Full GC is happening frequently in production — how do you troubleshoot?
+NW-cookie-auth	登录认证：Cookie/Session、JWT、提前失效	Cookie-Session vs JWT — how do you design login and revoke a JWT early?
+NW-dns	DNS 解析过程	How does DNS resolve a domain name?
+NW-general	计网综合深入追问	(General deep-dive on networking fundamentals.)
+NW-handshake	TCP 三次握手：状态、标志位、为什么不能两次	Walk through the TCP three-way handshake. Why not two?
+NW-http-basic	HTTP 报文、方法、状态码、GET vs POST	HTTP message structure, methods, status codes, GET vs POST.
+NW-http-ver	HTTP/1.1、2、3 演进、多路复用、队头阻塞、QUIC	How did HTTP evolve from 1.1 to 2 to 3? What is head-of-line blocking and how does QUIC fix it?
+NW-https	HTTPS / TLS 握手 / 版本协商（ALPN）	What does HTTPS add on top of HTTP, and how are protocol version and keys negotiated?
+NW-misc	计网其他	(Other networking questions — see details.)
+NW-osi	网络分层、协议栈收发、ARP、抓包、跨网关寻址	Describe the OSI layers and what happens from NIC driver to application.
+NW-reliable	TCP 可靠传输与拥塞控制	How does TCP guarantee reliable, ordered delivery, and how does congestion control work?
+NW-tcp-udp	TCP vs UDP、UDP 场景、UDP 上做可靠	TCP vs UDP — semantics and suitable scenarios. How do you add reliability on UDP?
+NW-url	输入 URL 到页面显示	What happens from typing a URL to the page being displayed?
+NW-wave	TCP 四次挥手、TIME_WAIT	Why does closing a TCP connection usually take four steps? What is TIME_WAIT for?
+NW-ws-sse	WebSocket / SSE / 长轮询 / 直接用 TCP 的取舍	WebSocket vs SSE vs HTTP long polling — why WebSocket instead of raw TCP?
+OS-container	Linux 容器：Docker 隔离、文件共享、K8s	How does Docker isolate the filesystem from the host? What does K8s do?
+OS-deadlock	死锁：必要条件、避免、检测	What are the necessary conditions for deadlock, and how do you avoid or detect it?
+OS-general	操作系统体系化理解	(Give a structured overview of operating systems.)
+OS-io	IO 模型与多路复用：select / poll / epoll、ET/LT	Compare select, poll and epoll. Why must edge-triggered mode read until EAGAIN?
+OS-ipc	进程间通信 / 线程间同步	How do processes exchange data and synchronize?
+OS-kernel	用户态 vs 内核态、系统调用权限	What are user mode and kernel mode, and how does the OS check syscall privileges?
+OS-linux	Linux 命令、文件系统、软硬链接、CPU 100% 排查	What Linux commands do you use to inspect processes, files and resources?
+OS-locks	互斥锁 vs 自旋锁、多核同步	Mutex vs spinlock — how do multiple cores synchronize access?
+OS-misc	操作系统其他	(Other OS questions — see details.)
+OS-proc-thread	进程 / 线程 / 协程，内核线程与用户线程	What are the differences among processes, threads and coroutines?
+OS-sched	CPU 调度算法	What CPU scheduling algorithms do you know?
+OS-vm	虚拟内存、进程地址空间、栈与堆	How does virtual memory organize a process's address space? Stack vs heap?
+OT-brain	智力 / 概率题	1000 bottles, 1 poisoned, 10 mice, one week — find the poison.
+OT-cpp	C++ 八股	C++ fundamentals (pointers vs references, virtual functions, smart pointers, RAII).
+OT-cr	现场代码审查 / 重构	Review this code live: find the issues, fix them and analyze complexity.
+OT-english	英语水平	How is your English?
+OT-git	Git 与 CI/CD	Basic Git commands and your CI/CD flow.
+OT-go	Go 八股：GMP、GC、channel、slice、context、pprof	Explain the Go GMP scheduler. What happens when a P is gone?
+OT-hr	HR / 行为面：背景、到岗、语言、求职动机、自我评价	Behavioral: background, availability, motivation, strengths and weaknesses.
+OT-intro	自我介绍	Please introduce yourself.
+OT-learning	学习方法：怎么学新技术、最近在学什么	How do you learn new technologies? What are you learning lately?
+OT-misc	其他杂项	(Miscellaneous.)
+OT-olap	实时数据链路 / ClickHouse / 时序数据库	How do you keep real-time metrics consistent with late, duplicate and backfilled events?
+OT-reverse	反问	Do you have any questions for us?
+OT-security	资源访问鉴权（越权校验）	Before querying a resource across users, how do you verify identity and ownership?
+OT-solid	SOLID 原则	How do SOLID principles map to interfaces and module boundaries?
+OT-spark	Spark 数据倾斜	How do you locate and fix data skew in Spark?
+PJ-arch	项目整体架构 / 按一次请求讲完整链路	Walk me through the architecture by following one user request.
+PJ-choice	技术选型：为什么选 A 不选 B	Why did you choose this technology over the alternatives?
+PJ-consistency	项目里的并发、一致性、幂等怎么保证	How does your project guarantee concurrency safety, consistency and idempotency?
+PJ-data	数据存储、表设计、数据规模	Where is the data stored, how are tables designed, and how big is it?
+PJ-difficulty	项目难点与解决过程	What was the hardest problem in the project and how did you solve it?
+PJ-fallback	异常、失败与边界场景兜底	How do you handle failures, data conflicts and edge cases?
+PJ-impl	简历名词具体怎么实现（细到字段/协议）	What exactly does this term on your résumé mean, and how is it implemented?
+PJ-improve	优化点、重做会怎么改、方案演进	If you rebuilt the project, what would you change?
+PJ-intro	项目 / 实习介绍：背景、目标、做了什么	Introduce your project: background, goals and what you built.
+PJ-landing	是否上线、真实用户与业务收益	Is it in production? Who are the real users and what is the impact?
+PJ-metrics	指标口径、基线、测试条件	How were these metrics measured, and what is the baseline?
+PJ-middleware	项目里缓存/线程池/锁/MQ 的作用与前后对比	Why did you add this cache / thread pool / lock / MQ, and what changed before vs after?
+PJ-role	个人职责、独立/协作、项目真实性	Which part did you own? Was it individual or team work?
+PJ-scene-extend	基于原项目约束做场景扩展	How would your design change if the business scenario expanded?
+PJ-test	测试与上线质量保障	How did you test the system, and how would you ensure stability before a launch?
+PJ-why	项目动机、商业化、与竞品/通用 AI 对比	Why build this? How is it better than competitors or a general-purpose AI?
+RD-bigkey	大 Key / 热 Key 发现与治理	How do you detect and handle big keys and hot keys in Redis?
+RD-cache-problems	缓存穿透 / 击穿 / 雪崩、布隆过滤器	What are cache penetration, breakdown and avalanche, and how do you handle each?
+RD-cluster	主从复制、哨兵、Cluster、槽迁移	How does Redis replication work, and what happens if the master dies before syncing?
+RD-consistency	缓存与数据库一致性：更新顺序、删除失败补偿	Should you update the DB or the cache first? How do you compensate if the cache delete fails?
+RD-ds	Redis 数据结构底层（SDS、Hash、Set、GEO）	What are the underlying encodings of Redis data types?
+RD-expire	过期删除与内存淘汰策略	Is a key deleted immediately when it expires? What eviction policies exist?
+RD-key-design	Redis Key 设计与结构选择	How do you design Redis keys and choose between String and Hash?
+RD-lua	Lua 脚本原子性	Why is a Redis Lua script atomic, and what if it fails halfway?
+RD-multilevel	多级缓存 / 本地缓存 / TTL 与命中率	How do local cache and Redis work together, and how do you evaluate hit rate?
+RD-perf	Redis 为什么快 / 线程模型 / IO 线程	Why is Redis fast? How do IO threads relate to the command-execution thread?
+RD-persist	持久化 RDB vs AOF	How do RDB and AOF persist data, and how do you choose?
+RD-stream	Redis Stream vs Pub/Sub、进度回放	Why use Redis Stream instead of Pub/Sub for replayable progress?
+RD-why	何时引入 Redis、缓存与数据库职责边界	When should you introduce Redis in front of MySQL, and what problem does it solve?
+RD-zset	ZSet 与跳表	How is ZSet implemented, and how does a skip list support range queries?
+SP-aop	AOP 底层原理	How is Spring AOP implemented under the hood?
+SP-bean	Bean 生命周期与扩展点	Describe the Spring Bean lifecycle and its extension points.
+SP-boot	Spring Boot 自动配置、常用注解、设计模式	How does Spring Boot decide which auto-configurations to load?
+SP-circular	循环依赖与三级缓存	How does Spring resolve circular dependencies with the three-level cache?
+SP-ioc	IoC / DI、三层架构协作	What is IoC / dependency injection, and what are its benefits?
+SP-mvc	Spring MVC 请求处理流程	How does Spring MVC route a request to a controller?
+SP-mybatis	MyBatis 与 Spring Boot 集成	How does MyBatis plug into Spring Boot?
+SP-tx	@Transactional 原理与失效场景	How does @Transactional work, and when does it silently fail?

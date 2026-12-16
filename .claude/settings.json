@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(raw/**)",
+      "Write(raw/**)",
+      "MultiEdit(raw/**)",
+      "NotebookEdit(raw/**)"
+    ]
+  }
+}

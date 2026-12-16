@@ -1,0 +1,80 @@
+# interview-kb：面试知识库
+
+Kevin（陈启帆）准备国内大厂后端 / Agent 开发实习的知识库。
+- 面经（`raw/` + `index/`）回答"考什么、考多少次"
+- 笔记（`notes/`）回答"怎么答"
+- 错题本（`mistakes/`）回答"我哪里不会"
+- 复习顺序由频率（`index/topics.md`）和掌握程度（状态列 + 错题）共同决定
+
+## 每次开始先做
+
+1. 读 `PROGRESS.md`，按里面的"下一步"接着做。
+2. 需要知识点频率时读 `index/topics.md`；要看某个知识点的全部原始问法再读 `index/topics-detail.md` 对应小节，不要整份读。
+3. 结束前更新 `PROGRESS.md`（做了什么、状态变化、下一步）。
+
+## 硬性规则
+
+- **`raw/` 只读，任何时候都不许修改**，包括格式化、修错字、追加内容。`.claude/settings.json` 已禁止编辑 `raw/**`。新面经要入库时，先问 Kevin 怎么处理（例如新增 `raw/面经_YYYY-MM.md`），不要改旧文件。
+- **频率只按原文实际出现的次数统计，不估算。** 口径写在 `index/topics.md` 开头：原题场次、网页篇数、面灵题次分列，合计用于排序。不要把 `QB-BYTE` 的"跨公司考察次数"或 `index/外部面经统计_2026-12.md` 里的估算轮数混进合计。
+- **原题和改写题分开说。** `EXP-xxx` 是原题；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，不能说成现场原话或真实追问顺序。
+- **项目信息以 2026-12-15 新版简历为准**（摘要在 `projects/README.md`），细节以代码为准。简历和代码对不上时列出来问 Kevin，不要自己补。没做过的东西（例如两个项目都没有 Agent 记忆模块、多 Agent、MySQL、Redis 分布式锁）不要硬套到项目上。
+- 不编造：笔记里涉及版本、默认值、源码行为的结论要写出处（官方文档或源码位置）；查不到就写"待核实"。
+
+## 语言
+
+- 中文为主。
+- 面试题一律中英对照：先中文问法，下一行 `Q (EN):` 英文问法。答题要点用中文，关键句可附英文短句方便背。
+
+## 目录
+
+```
+CLAUDE.md               本文件
+PROGRESS.md             进度和待办，每次先读
+raw/面经.md             原始面经库 v12（只读）
+index/topics.md         知识点索引：频率、涉及公司、分类、状态（由脚本生成，状态列手动维护）
+index/topics-detail.md  每个知识点合并了哪些原始问法 + 中英代表问法（脚本生成）
+index/project-questions.md  项目类问题：追问模式、按类型、原题追问链、知识点→项目（脚本生成）
+index/外部面经统计_2026-12.md  另一份 47 轮面经的估算统计，只作参考，不计入频率
+notes/<分类>/           八股笔记，按主题分目录
+projects/<项目>/        项目复盘：overview.md、qa.md、review.md
+mistakes/               错题本
+mock/                   模拟面试记录 + 定制三轮题库
+tools/                  重新生成 index 的脚本和归类表
+.claude/commands/       常用工作流
+```
+
+## 分类与状态
+
+- 分类固定 13 个：Java基础 / 并发 / JVM / Spring / MySQL / Redis / 网络 / OS / 分布式 / AI Agent / 项目 / 算法 / 其他（消息队列、系统设计归"分布式"，Go / C++ 归"其他"）。
+- 状态：⬜ 未开始　🟡 学习中　✅ 已掌握　🔁 需复习。
+- 改状态时改 `index/topics.md`「按分类的完整清单」里那一行的最后一格；重新生成 index 时会保留这里的状态，并同步到总榜。
+
+## 重新生成 index
+
+`index/topics.md`、`topics-detail.md`、`project-questions.md` 都由 `tools/rebuild.sh` 从 `raw/面经.md` 生成，不要手改除状态列以外的内容。
+
+- 归类表在 `tools/map/`：`exp.txt`、`web.txt`、`ml.txt`、`qb.txt` 是"题目 ID → 知识点 key"，`topics.tsv` 是"知识点 key → 中文名 → 英文代表问法"。
+- 调整归类或合并知识点：改 `tools/map/`，再跑 `tools/rebuild.sh`。
+- `AL-other`、`DS-design-other`、`NW-misc`、`OS-misc`、`OT-misc` 会自动按题拆成单独的知识点（这些题彼此不是同一个知识点）。
+
+## 笔记规范（notes/）
+
+- 一个知识点一个文件：`notes/<分类>/<知识点简写>.md`。`notes/` 下现有的大文件是从 `4_八股_按面经高频.md` 原样拆出的，新写笔记时可以从里面拆分扩写。
+- 每篇笔记开头写：对应 `index/topics.md` 的知识点名、频率（合计 / 原题场次）、最后更新日期、适用版本（如 JDK 21、MySQL 8.0、Redis 7）。
+- 正文顺序：面试题（中英对照）→ 30 秒版回答 → 展开要点 → 常见追问 → 接回我的项目（没有就写"无，不硬套"）→ 出处。
+
+## 常用命令（.claude/commands/）
+
+| 命令 | 用途 |
+|---|---|
+| `/project-overview <项目>` | 读代码写 `projects/<项目>/overview.md`，列出需要我补充的问题 |
+| `/project-mock <项目>` | 面试官模式连续追问项目；说"记录"时整理进 `qa.md` |
+| `/project-drill <项目>` | 用 `project-questions.md` 的高频项目题逐个问我，答不好记错题 |
+| `/project-review <项目>` | 审查代码里面试官可能攻击的设计问题，先不改代码 |
+| `/weekly-report` | 周报：完成情况、反复出错点、下周 10 个重点、笔记过时/矛盾检查，并更新 PROGRESS.md |
+
+项目名用 `HarborDesk` 或 `Video-Clip-Agent`，代码位置见 `projects/README.md`。
+
+## 提交
+
+用 PR 提交到 GitHub（github.com/cqftx001/interview.md，私有仓库），不要直接推 main。

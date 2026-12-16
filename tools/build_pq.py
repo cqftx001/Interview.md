@@ -1,0 +1,104 @@
+import json,re,sys,collections
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W=os.path.join(ROOT,'tools','.build')
+MAP=os.path.join(ROOT,'tools','map')
+items=json.load(open(f'{W}/items.json')); qb=json.load(open(f'{W}/qb.json'))
+for q in qb: q['tier']='QB'
+alli={x['id']:x for x in items}
+for q in qb: alli[q['id']]=q
+M=json.load(open(f'{W}/M.json'))['M']
+TOP={}
+for l in open(f'{MAP}/topics.tsv',encoding='utf-8'):
+    k,n,e=l.rstrip('\n').split('\t'); TOP[k]={'name':n,'en':e}
+EXPCO={'001':'未注明','002':'未注明','003':'字节','004':'未注明','005':'腾讯','006':'字节','007':'字节','008':'字节','009':'字节','010':'未注明','011':'字节','012':'未注明','013':'字节','014':'字节'}
+EXPTITLE={'001':'Java 后端 + Agent 项目','002':'AI Agent 记忆与检索项目深挖','003':'字节后端日常实习二面（10.13）','004':'Agent oncall／知识库 + 本地生活后端','005':'腾讯 IEG 后端一面','006':'字节后端—国际交易与广告（10.9）','007':'字节日常后端一面（45min）','008':'字节 TikTok 内容安全平台后端一面','009':'字节中国交易与广告后端','010':'SupplierLens／WebShop Agent 项目面经','011':'字节 Agent／后端开发（1h20min）','012':'Go 后端一面与二面','013':'字节客户端开发二面','014':'字节秋招后端一面'}
+def text(x): return re.sub(r'\s+',' ',(x.get('q') or x.get('title') or '')).strip().replace('|','\\|')
+# 原题里"围绕候选人自己项目"的题（含不带 PJ 标签的项目技术追问）
+CTX={'001':range(1,9),'002':range(2,24),'003':range(1,6),'004':list(range(2,24)),'006':range(21,27),'007':list(range(2,26)),'008':range(1,8),'009':list(range(2,18)),'010':list(range(1,6))+list(range(27,33)),'011':range(1,46),'012':[2,17,18,27],'013':range(1,5),'014':[2,3,10,13,14,15,16]}
+def isctx(i):
+    m=re.match(r'EXP-(\d{3})-Q(\d+)',i)
+    return bool(m) and m.group(1) in CTX and int(m.group(2)) in CTX[m.group(1)]
+GROUPS=[('项目拷打：介绍、职责、真实性、动机、落地','Project grilling: intro, ownership, authenticity, motivation, production use',['PJ-intro','PJ-role','PJ-why','PJ-landing']),
+('实现细节：名词怎么实现、整体链路、数据与表设计、中间件作用','Implementation details: how it works, request flow, data model, middleware',['PJ-impl','PJ-arch','PJ-data','PJ-middleware']),
+('技术选型：为什么选 A 不选 B','Technology choices: why A over B',['PJ-choice']),
+('难点：最难的问题与解决过程','Hardest problems and how you solved them',['PJ-difficulty']),
+('指标与评测：口径、基线、测试条件','Metrics: definitions, baselines, test conditions',['PJ-metrics']),
+('异常兜底、一致性与测试','Failure handling, consistency and testing',['PJ-fallback','PJ-consistency','PJ-test']),
+('改进与扩展：优化点、重做怎么改、场景扩展','Improvements: what you would change, how the design extends',['PJ-improve','PJ-scene-extend'])]
+# 知识点 -> 可以接回的项目（依据 2026-12-15 简历，见 projects/README.md）
+HOOK={
+'AG-hybrid':'VCA：向量+关键词双路 RRF','AG-recall-opt':'VCA：召回不足改写查询','AG-rerank':'VCA：上下文核验+语义去重','AG-chunk':'VCA：话题分段','AG-rag-pipeline':'VCA：检索链路','AG-rag-eval':'VCA：检索效果评测（数字需按代码核实）','AG-rag-debug':'VCA：溯源与引用编号校验',
+'AG-tool':'HD：Playwright MCP 查码头；VCA：工具查证与结构化生成分开','AG-tool-reliability':'HD：MCP 白名单+轮次上限','AG-mcp-skill':'HD：Playwright MCP','AG-recovery':'VCA：PG 存进度，重启续跑最多 3 次','AG-eval':'HD：误确认率 15.2%→3.0%','AG-observability':'—（两个项目都需按代码确认有没有链路追踪）',
+'DS-async-recovery':'VCA：任务持久化与续跑；HD：Outbox 定时补偿','DS-task-claim':'VCA：任务续跑（是否有多实例抢占需按代码确认）','DS-idempotent':'HD：唯一约束防重复确认','DS-mq-reliable':'HD：Outbox+发布确认+补偿','DS-mq-delay':'HD：TTL+死信做超时跟进','DS-retry':'HD：SMTP 退避重试，结果未知转人工','RD-consistency':'HD：提交后删缓存、延迟双删','RD-why':'HD：Redis Cache-Aside','DB-pagination':'HD：联合索引+游标，P95 472ms→<1ms','DB-locks':'HD：行锁+唯一约束','DB-optimistic':'HD：通知版本校验','CC-limit':'VCA：剪辑/分析线程池拆分+限队列','CC-threadpool':'VCA：线程池拆分，9.6s→1.2s','PJ-consistency':'HD：逐柜确认并发，1000 轮残留 46%→0%','PJ-metrics':'HD：46%→0%、15.2%→3.0%、472ms→<1ms；VCA：9.6s→1.2s、15 次强杀全恢复','AG-memory':'—（简历两个项目都没写记忆模块，别硬接）','AG-multi':'—（简历没写多 Agent，别硬接）'}
+out=[];A=out.append
+A('# 项目类问题汇总（project-questions）')
+A('')
+A('> 由 `raw/面经.md` 生成，生成日期 2026-12-16。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。')
+A('> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，只能当题型参考，不能说成现场原话。')
+A('> "接回我的项目"一列按 2026-12-15 新版简历写（HD = HarborDesk，VCA = Video-Clip-Agent），具体实现以代码为准；写"—"的表示简历里没有对应内容，回答时不要硬套。')
+A('')
+A('## 一、追问模式频率（面灵字节后端题单，按篇数）')
+A('')
+A('面灵把 125 篇字节后端面经里的项目追问归成了 17 类模式（`ML-BYTE-P01`～`P17`）。篇数是原文给出的数字。')
+A('')
+A('| 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |')
+A('|---|---:|---|---|')
+EN={'P01':'Pick one project/internship and explain background, goals and what you built.','P02':'Which part did you own? Solo or team? Frontend or backend?','P03':'What exactly does this term on your résumé mean, and how is it implemented?','P04':'Why this design? Why A instead of B? What are the trade-offs?','P05':'Walk through one user request end to end.','P06':'Where is data stored, how are tables designed, how large is it?','P07':'What does the cache/thread pool/lock/MQ do in your project, and what changed?','P08':'How are your metrics defined, and what is the baseline?','P09':'How do you handle failures, conflicts and edge cases?','P10':'How did you find, diagnose and fix the bottleneck?','P11':'Is it in production with real users, or a demo?','P12':'How did you measure QPS/P99/latency, under what conditions?','P13':'How did the design evolve? Would it still work elsewhere? What would you redo?','P14':'What is the advantage over similar products or a general AI?','P15':'How do you guarantee concurrency safety, consistency and idempotency?','P16':'Where did the idea come from, and why build it?','P17':'What does your team do, and what is the internal tech stack?'}
+for k in sorted(EN):
+    x=alli['ML-BYTE-'+k]
+    ex=''
+    raw=open(os.path.join(ROOT,'raw','面经.md'),encoding='utf-8').read().split('\n')[x['line']-1]
+    m=re.search(r'— 例：(.*?) · 来源',raw)
+    ex=m.group(1) if m else ''
+    A(f'| `{k}` {x["q"]} | {x["n"]} | {ex} | {EN[k]} |')
+A('')
+A('## 二、按问题类型')
+A('')
+A('同一类里先列原题（EXP），再列网页改写题。一道题可以同时属于几类。')
+A('')
+for g,en,keys in GROUPS:
+    A(f'### {g}')
+    A(f'*{en}*')
+    A('')
+    ids=[i for i,ts in M.items() if any(t in keys for t in ts) and not i.startswith('ML-BYTE-P') and not i.startswith('QB')]
+    exp=[i for i in ids if i.startswith('EXP')]; oth=[i for i in ids if not i.startswith('EXP')]
+    A('| 来源 | 问题 | 同时涉及的知识点 |')
+    A('|---|---|---|')
+    def key(i): return i
+    for i in sorted(exp)+sorted(oth):
+        co=EXPCO[i[4:7]] if i.startswith('EXP') else '字节·改写'
+        other=[TOP[t]['name'].split('：')[0] for t in M[i] if not t.startswith('PJ-') and t in TOP]
+        A(f'| `{i}`（{co}） | {text(alli[i])} | {"；".join(other) or "—"} |')
+    A('')
+A('## 三、原题里的项目追问链（按面经，保留原顺序）')
+A('')
+A('这些题都在问候选人自己的项目，但很多落在具体技术点上（幂等、行锁、Redis Stream、记忆、混合检索……）。看追问能走多深，按这个练。')
+A('')
+cur=None
+for i in sorted(alli):
+    if not isctx(i): continue
+    s=i[4:7]
+    if s!=cur:
+        if cur: A('')
+        cur=s
+        A(f'### EXP-{s}｜{EXPTITLE[s]}（{EXPCO[s]}）')
+        A('')
+        A('| 题号 | 原题 | 知识点 | 接回我的项目 |')
+        A('|---|---|---|---|')
+    ts=M[i]
+    names='；'.join(TOP[t]['name'].split('：')[0] for t in ts if t in TOP)
+    hook='；'.join(dict.fromkeys(HOOK[t] for t in ts if t in HOOK)) or ''
+    A(f'| `{i[8:]}` | {text(alli[i])} | {names} | {hook} |')
+A('')
+A('## 四、项目相关知识点 → 可以接回的项目')
+A('')
+A('面试官从八股追到"你项目里怎么做的"时用。依据 2026-12-15 简历；数字和实现细节以代码与 `projects/` 里的复盘为准。')
+A('')
+A('| 知识点 | 接回我的项目 |')
+A('|---|---|')
+for t,h in HOOK.items():
+    A(f'| {TOP[t]["name"]} | {h} |')
+A('')
+open(sys.argv[1]+'/index/project-questions.md','w').write('\n'.join(out)+'\n')
+print(len(out))
