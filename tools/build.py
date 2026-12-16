@@ -35,7 +35,7 @@ for i,ts in M.items():
         else: nt.append(t)
     M[i]=nt
 def cat(k): return CAT[k.split('-')[0]]
-S=collections.defaultdict(lambda:{'exp_src':set(),'exp_items':[],'web_src':set(),'web_items':[],'ml':0,'ml_items':[],'qb_items':[],'co':collections.Counter()})
+S=collections.defaultdict(lambda:{'exp_src':set(),'exp_items':[],'web_src':set(),'web_items':[],'ml':0,'ml_items':[],'qb_items':[],'co':collections.Counter(),'mlco':collections.Counter()})
 def src(i):
     m=re.match(r'(EXP-\d{3}|WEB-BYTE-\d{3})',i); return m.group(1) if m else None
 for i,ts in M.items():
@@ -47,16 +47,18 @@ for i,ts in M.items():
         elif x['tier']=='WEB':
             s['web_src'].add(src(i)); s['web_items'].append(i)
         elif x['tier']=='ML':
-            s['ml']+=x['n']; s['ml_items'].append(i)
+            s['ml']+=x['n']; s['mlco'][x['co']]+=x['n']; s['ml_items'].append(i)
         else:
-            s['ml']+=x['n']; s['qb_items'].append(i)
+            s['ml']+=x['n']; s['mlco']['字节']+=x['n']; s['qb_items'].append(i)
 for t,s in S.items():
     for e in s['exp_src']: s['co'][EXPCO[e[4:]]]+=1
-    bz=len(s['web_src'])+s['ml']
+    bz=len(s['web_src'])+s['mlco']['字节']
     s['total']=len(s['exp_src'])+len(s['web_src'])+s['ml']
     s['byte_web_ml']=bz
     cos=set(k for k in s['co'])
     if bz: cos.add('字节')
+    for c in ('腾讯','百度'):
+        if s['mlco'][c]: cos.add(c)
     s['cos']=cos
     s['ncos']=len([c for c in cos if c!='未注明'])
 def cos_str(s):
@@ -66,9 +68,14 @@ def cos_str(s):
         sub=[]
         if b: sub.append(f'原题{b}')
         if s['web_src']: sub.append(f'网页{len(s["web_src"])}')
-        if s['ml']: sub.append(f'面灵{s["ml"]}')
+        if s['mlco']['字节']: sub.append(f'面灵{s["mlco"]["字节"]}')
         parts.append('字节（'+'/'.join(sub)+'）')
-    if s['co'].get('腾讯'): parts.append(f'腾讯（原题{s["co"]["腾讯"]}）')
+    if s['co'].get('腾讯') or s['mlco']['腾讯']:
+        sub=[]
+        if s['co'].get('腾讯'): sub.append(f'原题{s["co"]["腾讯"]}')
+        if s['mlco']['腾讯']: sub.append(f'面灵{s["mlco"]["腾讯"]}')
+        parts.append('腾讯（'+'/'.join(sub)+'）')
+    if s['mlco']['百度']: parts.append(f'百度（面灵{s["mlco"]["百度"]}）')
     if s['co'].get('未注明'): parts.append(f'未注明（原题{s["co"]["未注明"]}）')
     return '、'.join(parts)
 def keyf(t):
@@ -90,11 +97,12 @@ def st(t): return OLD.get(anchor(t),STATUS)
 os.makedirs(OUT+'/index',exist_ok=True)
 nexp=sum(1 for x in alli.values() if x['tier']=='EXP');nweb=sum(1 for x in alli.values() if x['tier']=='WEB')
 nml=sum(1 for x in alli.values() if x['tier']=='ML');nqb=len(qb)
+def nmlc(c,u=False): return sum(1 for x in alli.values() if x['tier']=='ML' and x['co']==c and ('-U' in x['id'])==u)
 L=[]
 A=L.append
 A('# 知识点索引（topics）')
 A('')
-A('> 由 `raw/面经.md`（v12，2026-12-11）生成，生成日期 2026-12-16。面经负责回答"考什么、考多少次"。')
+A('> 由 `raw/面经.md`（v12，2026-12-11）和 `raw/面经_2026-12.md`（面灵腾讯/百度后端题单 + 字节增量，2026-12-16）生成，生成日期 2026-12-16。面经负责回答"考什么、考多少次"。')
 A('> 每个知识点的全部原始问法、来源 ID 和中英对照问法见 [topics-detail.md](topics-detail.md)。')
 A('')
 A('## 统计口径（只数原文实际出现的次数，不估算）')
@@ -105,14 +113,16 @@ A('| 列名 | 数什么 | 原文范围 |')
 A('|---|---|---|')
 A(f'| 原题场次 | 有几套原始面经问到这个知识点（同一套里问多次只算 1） | `EXP-001`～`EXP-014`，14 套，{nexp} 条原题 |')
 A(f'| 网页篇数 | 有几篇网页面经提要问到这个知识点 | `WEB-BYTE-001`～`187`，187 篇，{nweb} 条改写题 |')
-A(f'| 面灵题次 | 面灵字节后端题单里，归到这个知识点的各题"篇数"之和 | `ML-BYTE` {nml} 条 + 已并入 `QB-BYTE` 主题的 {sum(1 for q in qb if q["n"])} 条 |')
+A(f'| 面灵题次 | 面灵各公司后端题单里，归到这个知识点的各题"篇数"之和 | 字节：`ML-BYTE` {nmlc("字节")} 条 + 已并入 `QB-BYTE` 主题的 {sum(1 for q in qb if q["n"])} 条 + 12-16 增量 `ML-BYTE-U` {nmlc("字节",True)} 条（只计本次新增篇数）；腾讯：`ML-TX` {nmlc("腾讯")} 条；百度：`ML-BD` {nmlc("百度")} 条 |')
 A('| 合计 | 上面三列相加，用于排序 | |')
 A('')
 A('需要知道的边界：')
 A('- 网页提要和面灵题单都来自面灵网站，同一篇面经可能同时出现在两批里，所以"合计"对字节题可能有重复，偏高。')
+A('- `ML-BYTE-U` 是 12-16 字节增量里"已有题又出现了"的记录，篇数只记这次新增的部分，和原条目相加就是累计篇数，不会重复计。')
+A('- 腾讯题单 69 篇、百度题单 53 篇，各公司题单内部已去重；面灵上转载同一篇的少数情况可能让个别题篇数差 1。')
 A('- 面灵题次是"题的出现篇数之和"：同一篇面经在同一知识点下问了两道题，会算 2。')
 A('- `QB-BYTE` 表里的"考察次数（跨公司）"是平台统计，不是本库原文出现次数，没有计入，只在 topics-detail.md 里作参考。')
-A('- 涉及公司：网页提要和面灵题单都是字节；原题里 EXP-005 是腾讯，EXP-001/002/004/010/012 原文没写公司，记为"未注明"，不做推断。')
+A('- 涉及公司：网页提要和 `ML-BYTE`/`QB-BYTE` 是字节，`ML-TX` 是腾讯，`ML-BD` 是百度；原题里 EXP-005 是腾讯，EXP-001/002/004/010/012 原文没写公司，记为"未注明"，不做推断。')
 A('- 排序：合计 → 涉及公司数（不含未注明）→ 原题场次。')
 A('- 一道题同时考两个知识点时，两个知识点都计 1 次。')
 A('')
@@ -155,6 +165,16 @@ A('## 按公司看')
 A('')
 A('字节的数据量远大于其他公司，下面分开列，方便看非字节面经问了什么。')
 A('')
+for co,lab in [('腾讯','腾讯：面灵腾讯后端题单（69 篇），面灵题次前 40'),('百度','百度：面灵百度后端题单（53 篇），面灵题次前 40')]:
+    A(f'### {lab}')
+    A('')
+    ts=[t for t in ranked if S[t]['mlco'][co] and cat(t)!='其他']
+    ts.sort(key=lambda t:(-S[t]['mlco'][co],keyf(t)))
+    A(f'| # | 知识点 | 分类 | {co}面灵题次 | 全库合计 | 状态 |')
+    A('|---:|---|---|---:|---:|---|')
+    for j,t in enumerate(ts[:40],1):
+        A(f'| {j} | [{name(t)}](topics-detail.md#{anchor(t)}) | {cat(t)} | {S[t]["mlco"][co]} | {S[t]["total"]} | {st(t)} |')
+    A('')
 for co,lab in [('腾讯','腾讯（EXP-005，腾讯 IEG 后端一面，22 题）'),('未注明','公司未注明（EXP-001/002/004/010/012，共 149 题）')]:
     A(f'### {lab}')
     A('')
@@ -181,7 +201,7 @@ open(OUT+'/index/topics.md','w').write('\n'.join(L)+'\n')
 D=[]; A=D.append
 A('# 知识点明细（topics-detail）')
 A('')
-A('> 每个知识点合并了哪些原始问法。`EXP` 为原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 为网页改写题（不是逐字原题，不能当真实追问）。原文在 `raw/面经.md`，可按 ID 搜索。')
+A('> 每个知识点合并了哪些原始问法。`EXP` 为原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE`、`ML-TX`、`ML-BD` 为网页改写题（不是逐字原题，不能当真实追问）。原文在 `raw/面经.md` 和 `raw/面经_2026-12.md`，可按 ID 搜索。')
 A('> 代表问法的英文是为面试练习写的对照翻译，不是原文。')
 A('')
 for c in CATORDER:
@@ -203,7 +223,11 @@ for c in CATORDER:
         for i in s['web_items']:
             A(f'  - `{i}`（字节·改写）{text(alli[i])}')
         for i in s['ml_items']:
-            A(f'  - `{i}`（字节·改写，{alli[i]["n"]} 篇，最近 {alli[i]["recent"]}）{text(alli[i])}')
+            x=alli[i]
+            if '-U' in i:
+                A(f'  - `{i}`（{x["co"]}·改写，12-16 新增 {x["n"]} 篇，累计 {x["total"]} 篇，对应 {"、".join("`"+r+"`" for r in x["ref"])}）{text(x)}')
+            else:
+                A(f'  - `{i}`（{x["co"]}·改写，{x["n"]} 篇，最近 {x["recent"]}）{text(x)}')
         for i in s['qb_items']:
             q=alli[i]
             A(f'  - `{i}`（字节·改写，面灵 {q["n"]} 篇；平台跨公司考察 {q["plat"]} 次，仅供参考）{q["q"]}')

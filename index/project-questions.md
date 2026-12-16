@@ -1,32 +1,86 @@
 # 项目类问题汇总（project-questions）
 
-> 由 `raw/面经.md` 生成，生成日期 2026-12-16。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。
-> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，只能当题型参考，不能说成现场原话。
+> 由 `raw/面经.md` 和 `raw/面经_2026-12.md` 生成，生成日期 2026-12-16。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。
+> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE`、`ML-TX`、`ML-BD` 是网页改写题，只能当题型参考，不能说成现场原话。
 > "接回我的项目"一列按 2026-12-15 新版简历写（HD = HarborDesk，VCA = Video-Clip-Agent），具体实现以代码为准；写"—"的表示简历里没有对应内容，回答时不要硬套。
 
 ## 一、追问模式频率（面灵字节后端题单，按篇数）
 
-面灵把 125 篇字节后端面经里的项目追问归成了 17 类模式（`ML-BYTE-P01`～`P17`）。篇数是原文给出的数字。
+面灵把 125 篇字节后端面经里的项目追问归成了 17 类模式（`ML-BYTE-P01`～`P17`）。篇数是原文给出的数字，加上 2026-12-16 增量里同一模式的新增篇数（`ML-BYTE-U26`～`U37`）。
 
 | 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |
 |---|---:|---|---|
-| `P01` 挑一段实习/项目讲清楚：背景、目标、整体做了什么 | 54 | 介绍一个实习期间最有代表性的项目；三个项目中参与最深的是哪个，为什么选它；挑一个你觉得写得好的项目聊一聊 | Pick one project/internship and explain background, goals and what you built. |
-| `P02` 你本人负责哪块？独立开发还是协作？偏前端还是后端？ | 29 | 实习项目负责哪部分，独立开发还是也参与需求对齐；你在项目中的角色，与导师、带教如何分工；前后端是否都是自己写的 | Which part did you own? Solo or team? Frontend or backend? |
-| `P03` 简历上某个名词/机制具体指什么、怎么实现（细到协议/字段） | 23 | "模型过滤前置"是什么意思；内容指纹如何实现，只改标点会触发重新索引吗；自定义协议分哪几部分 | What exactly does this term on your résumé mean, and how is it implemented? |
-| `P04` 为什么这样设计/为什么选 A 不选 B，换方案有什么取舍 | 21 | 为何用 Agent 而不是代码里直接判断封号；能否只用一种数据库，为何选 MySQL 而不只用 Redis；原来为什么用锁，为什么后来改成 CAS | Why this design? Why A instead of B? What are the trade-offs? |
-| `P05` 按一次用户请求讲完整链路/整体架构/数据流向 | 21 | 项目整体架构，按用户请求链路说明；用户浏览帖子的完整链路；KV 项目读写两路主路径 | Walk through one user request end to end. |
+| `P01` 挑一段实习/项目讲清楚：背景、目标、整体做了什么 | 55 | 介绍一个实习期间最有代表性的项目；三个项目中参与最深的是哪个，为什么选它；挑一个你觉得写得好的项目聊一聊 | Pick one project/internship and explain background, goals and what you built. |
+| `P02` 你本人负责哪块？独立开发还是协作？偏前端还是后端？ | 30 | 实习项目负责哪部分，独立开发还是也参与需求对齐；你在项目中的角色，与导师、带教如何分工；前后端是否都是自己写的 | Which part did you own? Solo or team? Frontend or backend? |
+| `P03` 简历上某个名词/机制具体指什么、怎么实现（细到协议/字段） | 24 | "模型过滤前置"是什么意思；内容指纹如何实现，只改标点会触发重新索引吗；自定义协议分哪几部分 | What exactly does this term on your résumé mean, and how is it implemented? |
+| `P04` 为什么这样设计/为什么选 A 不选 B，换方案有什么取舍 | 22 | 为何用 Agent 而不是代码里直接判断封号；能否只用一种数据库，为何选 MySQL 而不只用 Redis；原来为什么用锁，为什么后来改成 CAS | Why this design? Why A instead of B? What are the trade-offs? |
+| `P05` 按一次用户请求讲完整链路/整体架构/数据流向 | 22 | 项目整体架构，按用户请求链路说明；用户浏览帖子的完整链路；KV 项目读写两路主路径 | Walk through one user request end to end. |
 | `P06` 数据存在哪、表怎么设计、数据规模多大 | 15 | MySQL 里大概存了多少条数据；会话表一条记录代表什么、有哪些字段；项目使用的数据集规模多大 | Where is data stored, how are tables designed, how large is it? |
-| `P07` 项目里的缓存/线程池/锁/MQ 具体做什么、为何加、加前后对比 | 14 | 为什么加线程池，加前后变化、提速原理和瓶颈；缓存了什么、介质是什么、Key 里模型版本号的作用；缓存命中率多少 | What does the cache/thread pool/lock/MQ do in your project, and what changed? |
+| `P07` 项目里的缓存/线程池/锁/MQ 具体做什么、为何加、加前后对比 | 15 | 为什么加线程池，加前后变化、提速原理和瓶颈；缓存了什么、介质是什么、Key 里模型版本号的作用；缓存命中率多少 | What does the cache/thread pool/lock/MQ do in your project, and what changed? |
 | `P08` 效果指标（准确率/采纳率/收益）怎么定义、口径和对比基线是什么 | 12 | 评审准确率等指标怎么计算；纠正前的数据是旧方案还是自己初版的表现；43.8% 的准确率在同行处于什么水平 | How are your metrics defined, and what is the baseline? |
 | `P09` 失败/异常/数据冲突/边界场景怎么兜底 | 11 | 失败任务的原因一般有哪些；对误封有没有措施；构建失败能否断点续跑，发布后能否回滚 | How do you handle failures, conflicts and edge cases? |
 | `P10` 问题/瓶颈是怎么发现、排查、推进解决的 | 11 | 之前的性能问题是如何发现并推进解决的；用 perf 观察到了什么；讲一个处理过的 P0 线上事故 | How did you find, diagnose and fix the bottleneck? |
 | `P11` 有没有上线？真实用户和业务收益？还是练手 demo？ | 9 | 系统是否真正上线，拒答率多少；上线后减少了多少人工维护，有无数据；优惠券项目是真实业务还是学习项目 | Is it in production with real users, or a demo? |
-| `P12` 性能数字（QPS/P99/延迟）怎么测出来的，测试条件是什么 | 9 | 优化前后 QPS 多少，是否关注 P99；本地还是服务器测、多少并发、请求大小是否一致；延迟 800ms→200ms 的口径 | How did you measure QPS/P99/latency, under what conditions? |
+| `P12` 性能数字（QPS/P99/延迟）怎么测出来的，测试条件是什么 | 10 | 优化前后 QPS 多少，是否关注 P99；本地还是服务器测、多少并发、请求大小是否一致；延迟 800ms→200ms 的口径 | How did you measure QPS/P99/latency, under what conditions? |
 | `P13` 方案怎么一步步演进？换场景还适用吗？重做会怎么改？ | 7 | 重新设计还会这样拆微服务吗；如果重做项目会如何改进（出自 HR 面，也计入此类）；基于该项目如何加入线上监控 | How did the design evolve? Would it still work elsewhere? What would you redo? |
 | `P14` 和同类产品/原有工具/直接用通用 AI 相比优势在哪 | 6 | 与直接使用 Codex 相比你的方案有什么优势；诊断工具与原有工具相比如何 | What is the advantage over similar products or a general AI? |
 | `P15` 项目里的并发、一致性、幂等具体怎么保证 | 6 | 并发和幂等如何实现，为什么需要；用乐观锁还是悲观锁，数据库什么隔离级别；领券还是抢券，库存扣减怎么做 | How do you guarantee concurrency safety, consistency and idempotency? |
 | `P16` 项目从哪来？为什么做？是不是自己构思的？ | 4 | 介绍两个项目，项目来源，是否自己构思；项目如何规划，为什么做这些项目 | Where did the idea come from, and why build it? |
-| `P17` 所在部门的业务与内部技术环境 | 3 | 介绍你所在部门的业务；内部用的语言和框架，容器是 Tomcat 还是其他；机房机器几核 | What does your team do, and what is the internal tech stack? |
+| `P17` 所在部门的业务与内部技术环境 | 4 | 介绍你所在部门的业务；内部用的语言和框架，容器是 Tomcat 还是其他；机房机器几核 | What does your team do, and what is the internal tech stack? |
+
+### 腾讯：面灵腾讯后端题单的项目追问模式（69 篇）
+
+| 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |
+|---|---:|---|---|
+| `TX-P01` 开场全景：介绍项目/实习（做了什么、架构、你的角色） | 25 | 挑最能体现技术深度的一个详细讲；对着简历讲一遍；介绍你的缓存/容器运行时项目 | Give an overview of your project/internship: what you built, the architecture, your role. |
+| `TX-P02` 最难点/技术挑战/亮点 Case | 11 | 讲一个有技术挑战的完整 Case；实习中最痛苦的点怎么处理；复杂性具体体现在哪 | What was the hardest part or biggest technical challenge? Walk me through one case. |
+| `TX-P03` 具体功能怎么实现（流程、鉴权、规则、状态机） | 9 | 验证码从哪来、token 存哪；无感刷新与权限校验；同一用户重复提交底层如何拦截；状态机的状态与合法迁移 | How exactly is this feature implemented (flow, auth, rules, state machine)? |
+| `TX-P04` 为什么这样设计/为什么选这个技术 | 8 | 为什么选 MongoDB，三种存储如何分工；为何用 Canal；除了比 MySQL 快，为何用 Redis 存对话记忆 | Why did you design it this way, and why this technology? |
+| `TX-P05` 整体架构与调用链路 | 7 | 整体系统架构；负责模块的架构及原因；四层架构与核心契约 | Walk me through the overall architecture and call chain. |
+| `TX-P06` QPS/TPS/压测：数字怎么来的 | 7 | QPS 怎么测、在什么环境；该量级靠设计还是堆机器；有无网关监控与限流 | Where do your QPS/TPS and load-test numbers come from? |
+| `TX-P07` 效果指标口径（提升 X% 怎么得出） | 6 | 提升 50% 的结论如何得出；幻觉率降低 30% 怎么测；统计过规则命中比例吗 | How is this metric defined? How did you get the X% improvement? |
+| `TX-P08` 关键字段、数据结构与存储 | 6 | 关键字段为什么这样设计；枚举字段如何设计；冷热数据怎么划分；数据存本地还是云端 | What are the key fields, data structures and storage? |
+| `TX-P09` 业务理解：数据从哪来、结果怎么用、解决什么问题 | 6 | 特征的含义与数据源；仅用于训练还是实时请求也用；逻辑在客户端还是后台 | Where does the data come from, how are results used, and what problem does it solve? |
+| `TX-P10` 扩展与重做：改多机、上线高并发会出什么问题 | 5 | 单机改多机怎么做；上线高并发会暴露哪些 P0/P1 问题；为何用主备而非弹性扩容 | If you moved to multiple machines or real high traffic, what would break? |
+| `TX-P11` 论文/科研/实验室项目 | 5 | 论文创新点与可延伸方向；卷积与 Transformer 区别；模型在项目中的性能 | Tell me about your paper, research or lab project. |
+| `TX-P12` 个人边界：哪部分是你做的、是否独立完成、团队定位 | 5 | 这些工作是否独立完成，主要负责哪项；基础设施是本团队做的还是面向其他业务方；另外两个项目是否独立完成 | Which part did you build yourself? Did you do it alone? What is your role in the team? |
+| `TX-P13` Agent 项目实现细节（记忆、工具注册、实验） | 4 | 会话记忆如何设计、有什么问题；新建工具如何注册且保持灵活；消融实验的结论 | How does your agent implement memory, tool registration and experiments? |
+| `TX-P14` 瓶颈定位与性能优化 | 4 | 真实瓶颈在哪、哪些不是；几项优化哪项收益最大；SQL 写入为何成为瓶颈 | How did you locate the bottleneck and optimize performance? |
+| `TX-P15` 异常、失败兜底与线上排查 | 4 | 模型调用成功但未写库怎么办；解析 Excel 中途报错如何续传；程序崩溃/上线后如何调试 | How do you handle exceptions and failures, and how do you troubleshoot in production? |
+| `TX-P16` 与同类产品/开源方案对比 | 4 | 你的实现与 Docker 比如何；你的 Agent 与 Claude Code、Codex 的区别 | How does it compare with similar products or open-source solutions? |
+| `TX-P17` 缓存方案设计（分级缓存、TTL 分档） | 4 | 分级缓存如何实现；缓存是本地的吗；不同 TTL 档位对应哪类数据 | How did you design the cache (tiers, TTL levels)? |
+| `TX-P18` 项目技术栈与开发语言 | 3 | 项目是不是 C++/Python 写的；用了什么向量数据库；是手写还是 vibe coding | What is the tech stack and language of the project? |
+| `TX-P19` 项目中大模型的接入、选型与数据 | 3 | 接入的哪家模型；大模型数据存哪；能否兼容多模型 | How did you integrate and choose the LLM, and what data did you use? |
+| `TX-P20` 需求来源：为什么要做、谁提的 | 3 | 为什么要自研；是否自主规划；需求是现成拿到还是自己提出 | Where did the requirement come from, and why build it? |
+| `TX-P21` 团队业务与研发流程 | 3 | 团队的研发流程与节奏；团队在做什么 | What does your team do, and what is the development process? |
+| `TX-P22` AI 在团队/实习中如何提效 | 3 | AI 代码评审的交互流程与提示词；检测出过什么问题；实习中 AI 参与度多少 | How does AI improve productivity in your team or internship? |
+| `TX-P23` 项目里的线程池与并发控制 | 2 | 线程池用来做什么；多线程导出如何保证有序；某线程迟迟不返回怎么办；锁竞争频繁如何解决 | How do you use thread pools and control concurrency in the project? |
+| `TX-P24` 项目里用到的 Redis/MySQL 知识 | 2 | 秒杀里哪些场景用了索引优化；从实习业务中学到了哪些 Redis 知识 | What Redis/MySQL knowledge did you use in the project? |
+
+### 百度：面灵百度后端题单的项目追问模式（53 篇）
+
+| 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |
+|---|---:|---|---|
+| `BD-P01` 挑一段项目/实习讲清楚：背景、目标、做了什么 | 9 | 介绍项目一、项目二；讲讲在腾讯的实习；介绍内存池项目、自研 AI 项目 | Pick one project or internship and explain the background, goals and what you built. |
+| `BD-P02` 为什么选这个技术/方案，有哪些替代，是不是重复造轮子 | 7 | 为什么一定要用 Flowable，有哪些替代；项目为什么用 Netty；protobuf 之外考虑过别的吗 | Why this technology or approach? What were the alternatives? Are you reinventing the wheel? |
+| `BD-P03` 核心机制具体怎么实现（细到算法/字段/规则） | 6 | 审批节点如何找下一个审批人；会签“五人至少三人同意”怎么做；导出自适应步长分块、无主键怎么切 | How exactly is the core mechanism implemented, down to the algorithm, fields and rules? |
+| `BD-P04` 最难 / 最有挑战的点，怎么解决的 | 6 | 实习中最有挑战的功能你具体做了什么；这段实习最大的难点；实习遇到的难点如何处理 | What was the hardest part, and how did you solve it? |
+| `BD-P05` 业务背景与合理性：平台做什么、用户是谁、为什么需要这个模块 | 5 | 项目中的平台是做什么的、主要用户是谁；面向政企的平台为什么还需要优惠券模块；飞书 Agent 主要做什么 | What does the platform do, who are the users, and why is this module needed? |
+| `BD-P06` 整体架构与完整链路 | 5 | 项目完整链路如何实现；从发消息到收消息的整体架构；服务端如何拆模块 | Walk me through the overall architecture and the full request flow. |
+| `BD-P07` 规模与数字：用户量、QPS、数据量、资源占用 | 5 | 平台用户数如何统计；内存索引存多少账户、占多少内存；日请求量和 QPS | What is the scale: users, QPS, data volume, resource usage? |
+| `BD-P08` 效果和性能怎么度量：优化前后对比、压测、长尾 | 5 | 内存溢出问题优化前后如何对比；提速三分之一减少了哪些步骤；整体 RT 多少、测过长尾吗 | How did you measure effect and performance: before/after, load tests, tail latency? |
+| `BD-P09` AI 项目的模型选择与训练细节 | 4 | 每个环节如何选最优模型；意图节点如何打分；后训练优化什么能力、推理轨迹怎么构造 | How did you choose and train the model in your AI project? |
+| `BD-P10` 项目来源与真实性：自学还是业务、科研还是企业合作、有没有上线开源 | 3 | 简历上另外两个项目是自学时做的吗；研究生项目是科研还是企业合作；是否部署到公网或发布到 GitHub | Is it self-study or real business, research or industry? Is it launched or open-sourced? |
+| `BD-P11` 会话与状态管理 | 3 | 会话 Session 生命周期与状态维护；AI 平台会话管理用什么数据结构；对话数据在 MySQL 里怎么存 | How do you manage sessions and state? |
+| `BD-P12` 项目里的缓存、DB、并发具体怎么用 | 3 | 项目如何做到高并发；Redis 与 MySQL 在 Agent 项目中的用途；知识树查询的一致性与性能优化 | How exactly do you use cache, the database and concurrency in the project? |
+| `BD-P13` 重构与上线怎么验证，生产问题怎么发现和定位 | 3 | 如何用空跑、灰度和 diff 验证重构；字段迁移遗漏为何上线才暴露；挑一个生产 bug 讲定位过程 | How did you verify the refactor and release, and how do you find production issues? |
+| `BD-P14` 你本人负责哪部分 | 2 | 智能客服系统你负责哪些部分；RAG 项目里你负责哪些；导师的项目你负责哪些 | Which part were you personally responsible for? |
+| `BD-P15` 设计模式与代码组织 | 2 | 工厂模式、策略模式解决了什么问题；责任链和 AOP 各解决什么，为什么抽责任链 | Which design patterns did you use, and how is the code organized? |
+| `BD-P16` 底层轮子项目逐层拷问（内存池/Tcmalloc） | 2 | 为什么做内存池；三层结构改两层或四层会怎样；去掉中心缓存会怎样 | (Low-level project) Explain each layer of your memory pool / tcmalloc in detail. |
+| `BD-P17` 对标成熟产品与部署细节 | 2 | 你的 IM 和微信相比做了哪些、没做什么；Netty server 里做了什么；Netty 端口是否单独部署 | How does it compare with mature products, and how is it deployed? |
+| `BD-P18` 新技术与研发范式落地 | 2 | 实习中是否把创新技术落地到项目；实习任务中有 Agent 参与吗，为什么开发诊断工具 | How did you adopt new technology or a new way of working? |
+| `BD-P19` Agent 项目里的工程细节：比对容差、审批失效、反馈归因 | 1 | 双路比对时浮点/时间戳/JSON 容差怎么配；文件补丁为何不能只靠行号校验；用户改文件后审批怎么失效 | In your agent project, how do you handle tolerance in comparison, approval expiry and feedback attribution? |
+| `BD-P20` 还能怎么改进 | 1 | 若继续负责该项目还有哪些可提升之处 | How would you improve it further? |
 
 ## 二、按问题类型
 

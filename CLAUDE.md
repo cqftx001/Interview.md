@@ -31,6 +31,7 @@ Kevin（陈启帆）准备国内大厂后端 / Agent 开发实习的知识库。
 CLAUDE.md               本文件
 PROGRESS.md             进度和待办，每次先读
 raw/面经.md             原始面经库 v12（只读）
+raw/面经_2026-12.md     面灵腾讯/百度后端题单 + 字节增量，2026-12-16（只读）
 index/topics.md         知识点索引：频率、涉及公司、分类、状态（由脚本生成，状态列手动维护）
 index/topics-detail.md  每个知识点合并了哪些原始问法 + 中英代表问法（脚本生成）
 index/project-questions.md  项目类问题：追问模式、按类型、原题追问链、知识点→项目（脚本生成）
@@ -51,7 +52,7 @@ tools/                  重新生成 index 的脚本和归类表
 
 ## 重新生成 index
 
-`index/topics.md`、`topics-detail.md`、`project-questions.md` 都由 `tools/rebuild.sh` 从 `raw/面经.md` 生成，不要手改除状态列以外的内容。
+`index/topics.md`、`topics-detail.md`、`project-questions.md` 都由 `tools/rebuild.sh` 从 `raw/面经.md` 和 `raw/面经_*.md` 生成，不要手改除状态列以外的内容。
 
 - 归类表在 `tools/map/`：`exp.txt`、`web.txt`、`ml.txt`、`qb.txt` 是"题目 ID → 知识点 key"，`topics.tsv` 是"知识点 key → 中文名 → 英文代表问法"。
 - 调整归类或合并知识点：改 `tools/map/`，再跑 `tools/rebuild.sh`。
