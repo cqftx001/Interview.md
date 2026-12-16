@@ -1,6 +1,6 @@
 # 知识点索引（topics）
 
-> 由 `raw/面经.md`（v12，2026-12-11）生成，生成日期 2026-12-16。面经负责回答"考什么、考多少次"。
+> 由 `raw/面经.md`（v12，2026-12-11）和 `raw/面经_2026-12.md`（面灵腾讯/百度后端题单 + 字节增量，2026-12-16）生成，生成日期 2026-12-16。面经负责回答"考什么、考多少次"。
 > 每个知识点的全部原始问法、来源 ID 和中英对照问法见 [topics-detail.md](topics-detail.md)。
 
 ## 统计口径（只数原文实际出现的次数，不估算）
@@ -11,14 +11,16 @@
 |---|---|---|
 | 原题场次 | 有几套原始面经问到这个知识点（同一套里问多次只算 1） | `EXP-001`～`EXP-014`，14 套，348 条原题 |
 | 网页篇数 | 有几篇网页面经提要问到这个知识点 | `WEB-BYTE-001`～`187`，187 篇，373 条改写题 |
-| 面灵题次 | 面灵字节后端题单里，归到这个知识点的各题"篇数"之和 | `ML-BYTE` 429 条 + 已并入 `QB-BYTE` 主题的 64 条 |
+| 面灵题次 | 面灵各公司后端题单里，归到这个知识点的各题"篇数"之和 | 字节：`ML-BYTE` 431 条 + 已并入 `QB-BYTE` 主题的 64 条 + 12-16 增量 `ML-BYTE-U` 37 条（只计本次新增篇数）；腾讯：`ML-TX` 395 条；百度：`ML-BD` 295 条 |
 | 合计 | 上面三列相加，用于排序 | |
 
 需要知道的边界：
 - 网页提要和面灵题单都来自面灵网站，同一篇面经可能同时出现在两批里，所以"合计"对字节题可能有重复，偏高。
+- `ML-BYTE-U` 是 12-16 字节增量里"已有题又出现了"的记录，篇数只记这次新增的部分，和原条目相加就是累计篇数，不会重复计。
+- 腾讯题单 69 篇、百度题单 53 篇，各公司题单内部已去重；面灵上转载同一篇的少数情况可能让个别题篇数差 1。
 - 面灵题次是"题的出现篇数之和"：同一篇面经在同一知识点下问了两道题，会算 2。
 - `QB-BYTE` 表里的"考察次数（跨公司）"是平台统计，不是本库原文出现次数，没有计入，只在 topics-detail.md 里作参考。
-- 涉及公司：网页提要和面灵题单都是字节；原题里 EXP-005 是腾讯，EXP-001/002/004/010/012 原文没写公司，记为"未注明"，不做推断。
+- 涉及公司：网页提要和 `ML-BYTE`/`QB-BYTE` 是字节，`ML-TX` 是腾讯，`ML-BD` 是百度；原题里 EXP-005 是腾讯，EXP-001/002/004/010/012 原文没写公司，记为"未注明"，不做推断。
 - 排序：合计 → 涉及公司数（不含未注明）→ 原题场次。
 - 一道题同时考两个知识点时，两个知识点都计 1 次。
 
@@ -28,84 +30,84 @@
 
 | 分类 | 知识点数 | 合计次数 | 原题场次之和 | 最高频知识点 |
 |---|---:|---:|---:|---|
-| [Java基础](#java基础) | 17 | 81 | 12 | HashMap 底层：结构、冲突、扩容、树化、2 的幂（21） |
-| [并发](#并发) | 15 | 111 | 11 | 线程池：参数、提交流程、队列、拒绝策略、调优（20） |
-| [JVM](#jvm) | 5 | 40 | 1 | GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW（14） |
-| [Spring](#spring) | 8 | 31 | 2 | Spring Boot 自动配置、常用注解、设计模式（9） |
-| [MySQL](#mysql) | 19 | 241 | 33 | 隔离级别、并发问题、RR 与幻读（29） |
-| [Redis](#redis) | 14 | 166 | 18 | 缓存与数据库一致性：更新顺序、删除失败补偿（23） |
-| [网络](#网络) | 22 | 97 | 7 | 输入 URL 到页面显示（11） |
-| [OS](#os) | 18 | 69 | 9 | 进程 / 线程 / 协程，内核线程与用户线程（14） |
-| [分布式](#分布式) | 54 | 347 | 23 | MQ 作用、选型、Kafka 架构与高性能（29） |
-| [AI Agent](#ai-agent) | 34 | 354 | 49 | AI Coding 实践：工具、流程、人工介入、利弊（31） |
-| [项目](#项目) | 16 | 367 | 48 | 项目 / 实习介绍：背景、目标、做了什么（63） |
-| [算法](#算法) | 57 | 188 | 15 | 数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS（12） |
-| [其他](#其他) | 17 | 168 | 17 | HR / 行为面：背景、到岗、语言、求职动机、自我评价（86） |
+| [Java基础](#java基础) | 17 | 146 | 12 | HashMap 底层：结构、冲突、扩容、树化、2 的幂（38） |
+| [并发](#并发) | 15 | 173 | 11 | 线程池：参数、提交流程、队列、拒绝策略、调优（36） |
+| [JVM](#jvm) | 5 | 98 | 1 | GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW（34） |
+| [Spring](#spring) | 8 | 56 | 2 | Spring Boot 自动配置、常用注解、设计模式（13） |
+| [MySQL](#mysql) | 19 | 417 | 33 | 隔离级别、并发问题、RR 与幻读（48） |
+| [Redis](#redis) | 14 | 300 | 18 | 缓存穿透 / 击穿 / 雪崩、布隆过滤器（41） |
+| [网络](#网络) | 35 | 247 | 7 | TCP 三次握手：状态、标志位、为什么不能两次（30） |
+| [OS](#os) | 23 | 197 | 9 | 进程 / 线程 / 协程，内核线程与用户线程（51） |
+| [分布式](#分布式) | 65 | 542 | 23 | MQ 作用、选型、Kafka 架构与高性能（46） |
+| [AI Agent](#ai-agent) | 34 | 588 | 49 | AI Coding 实践：工具、流程、人工介入、利弊（85） |
+| [项目](#项目) | 16 | 585 | 48 | 项目 / 实习介绍：背景、目标、做了什么（103） |
+| [算法](#算法) | 109 | 342 | 15 | LRU 缓存（含 TTL、线程安全）（26） |
+| [其他](#其他) | 27 | 337 | 17 | HR / 行为面：背景、到岗、语言、求职动机、自我评价（146） |
 
 ## 总榜 Top 60（不含"项目"和"其他"分类，二者另见下方）
 
 | # | 知识点 | 分类 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---|---:|---:|---:|---:|---|---|
-| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 31 | 3 | 3 | 25 | 字节（原题2/网页3/面灵25）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 29 | 3 | 3 | 23 | 字节（原题1/网页3/面灵23）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 分布式 | 29 | 2 | 2 | 25 | 字节（原题1/网页2/面灵25）、未注明（原题1） | ⬜ 未开始 |
-| 4 | [RPC 框架、注册发现、负载均衡、一致性哈希、序列化](topics-detail.md#ds-rpc) | 分布式 | 27 | 1 | 4 | 22 | 字节（原题1/网页4/面灵22） | ⬜ 未开始 |
-| 5 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | AI Agent | 25 | 0 | 10 | 15 | 字节（网页10/面灵15） | ⬜ 未开始 |
-| 6 | [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 分布式 | 24 | 2 | 5 | 17 | 字节（原题1/网页5/面灵17）、未注明（原题1） | ⬜ 未开始 |
-| 7 | [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 分布式 | 23 | 2 | 6 | 15 | 字节（原题1/网页6/面灵15）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | Redis | 23 | 2 | 7 | 14 | 字节（原题2/网页7/面灵14） | ⬜ 未开始 |
-| 9 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 22 | 6 | 2 | 14 | 字节（原题3/网页2/面灵14）、腾讯（原题1）、未注明（原题2） | ⬜ 未开始 |
-| 10 | [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 22 | 4 | 2 | 16 | 字节（原题3/网页2/面灵16）、腾讯（原题1） | ⬜ 未开始 |
-| 11 | [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 22 | 3 | 1 | 18 | 字节（原题2/网页1/面灵18）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 21 | 2 | 1 | 18 | 字节（原题1/网页1/面灵18）、未注明（原题1） | ⬜ 未开始 |
-| 13 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 21 | 1 | 3 | 17 | 字节（网页3/面灵17）、未注明（原题1） | ⬜ 未开始 |
-| 14 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 分布式 | 21 | 0 | 6 | 15 | 字节（网页6/面灵15） | ⬜ 未开始 |
-| 15 | [线程池：参数、提交流程、队列、拒绝策略、调优](topics-detail.md#cc-threadpool) | 并发 | 20 | 0 | 4 | 16 | 字节（网页4/面灵16） | ⬜ 未开始 |
-| 16 | [ReAct / Plan-Execute：循环、终止条件、防死循环](topics-detail.md#ag-react) | AI Agent | 19 | 0 | 10 | 9 | 字节（网页10/面灵9） | ⬜ 未开始 |
-| 17 | [混合检索：BM25 + 向量、RRF 融合、权重](topics-detail.md#ag-hybrid) | AI Agent | 18 | 3 | 3 | 12 | 字节（原题2/网页3/面灵12）、未注明（原题1） | ⬜ 未开始 |
-| 18 | [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | AI Agent | 18 | 3 | 10 | 5 | 字节（原题1/网页10/面灵5）、未注明（原题2） | ⬜ 未开始 |
-| 19 | [慢查询定位与优化（EXPLAIN、执行计划）](topics-detail.md#db-slow) | MySQL | 18 | 1 | 5 | 12 | 字节（原题1/网页5/面灵12） | ⬜ 未开始 |
-| 20 | [分布式事务：TCC / Saga / 消息最终一致](topics-detail.md#ds-tx) | 分布式 | 18 | 0 | 6 | 12 | 字节（网页6/面灵12） | ⬜ 未开始 |
-| 21 | [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | AI Agent | 17 | 3 | 9 | 5 | 字节（原题1/网页9/面灵5）、未注明（原题2） | ⬜ 未开始 |
-| 22 | [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | MySQL | 17 | 2 | 2 | 13 | 字节（原题1/网页2/面灵13）、未注明（原题1） | ⬜ 未开始 |
-| 23 | [Harness / Agent Runtime：职责、自研 vs 框架](topics-detail.md#ag-harness) | AI Agent | 17 | 1 | 7 | 9 | 字节（原题1/网页7/面灵9） | ⬜ 未开始 |
-| 24 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 17 | 1 | 6 | 10 | 字节（网页6/面灵10）、未注明（原题1） | ⬜ 未开始 |
-| 25 | [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 16 | 4 | 0 | 12 | 字节（原题2/面灵12）、未注明（原题2） | ⬜ 未开始 |
-| 26 | [并发安全综合：count++、转账代码审查、共享状态](topics-detail.md#cc-safety) | 并发 | 16 | 1 | 5 | 10 | 字节（原题1/网页5/面灵10） | ⬜ 未开始 |
-| 27 | [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | MySQL | 15 | 2 | 3 | 10 | 字节（原题2/网页3/面灵10） | ⬜ 未开始 |
-| 28 | [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | AI Agent | 15 | 1 | 10 | 4 | 字节（网页10/面灵4）、未注明（原题1） | ⬜ 未开始 |
-| 29 | [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 分布式 | 15 | 1 | 7 | 7 | 字节（网页7/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 30 | [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | MySQL | 14 | 2 | 2 | 10 | 字节（原题1/网页2/面灵10）、腾讯（原题1） | ⬜ 未开始 |
-| 31 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 14 | 1 | 1 | 12 | 字节（网页1/面灵12）、腾讯（原题1） | ⬜ 未开始 |
-| 32 | [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | MySQL | 14 | 3 | 1 | 10 | 字节（原题1/网页1/面灵10）、未注明（原题2） | ⬜ 未开始 |
-| 33 | [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | Redis | 14 | 3 | 1 | 10 | 字节（原题3/网页1/面灵10） | ⬜ 未开始 |
-| 34 | [RAG 文档切块：chunk 大小、父子块、重叠、语义完整](topics-detail.md#ag-chunk) | AI Agent | 14 | 2 | 3 | 9 | 字节（原题1/网页3/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 35 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 14 | 1 | 0 | 13 | 字节（面灵13）、未注明（原题1） | ⬜ 未开始 |
-| 36 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 13 | 2 | 2 | 9 | 字节（网页2/面灵9）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 37 | [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | Redis | 13 | 1 | 4 | 8 | 字节（网页4/面灵8）、未注明（原题1） | ⬜ 未开始 |
-| 38 | [ZSet 与跳表](topics-detail.md#rd-zset) | Redis | 13 | 1 | 1 | 11 | 字节（网页1/面灵11）、未注明（原题1） | ⬜ 未开始 |
-| 39 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | MySQL | 13 | 0 | 3 | 10 | 字节（网页3/面灵10） | ⬜ 未开始 |
-| 40 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | JVM | 13 | 0 | 1 | 12 | 字节（网页1/面灵12） | ⬜ 未开始 |
-| 41 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 12 | 2 | 2 | 8 | 字节（网页2/面灵8）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 42 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 12 | 3 | 0 | 9 | 字节（原题2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 43 | [数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS](topics-detail.md#al-ds-basic) | 算法 | 12 | 2 | 0 | 10 | 字节（原题2/面灵10） | ⬜ 未开始 |
-| 44 | [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | Java基础 | 12 | 2 | 1 | 9 | 字节（原题1/网页1/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 45 | [异步/定时任务宕机恢复、续跑、防重](topics-detail.md#ds-async-recovery) | 分布式 | 12 | 1 | 4 | 7 | 字节（原题1/网页4/面灵7） | ⬜ 未开始 |
-| 46 | [重复消费与消费幂等](topics-detail.md#ds-mq-dup) | 分布式 | 12 | 1 | 2 | 9 | 字节（网页2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 47 | [Redis 为什么快 / 线程模型 / IO 线程](topics-detail.md#rd-perf) | Redis | 12 | 1 | 2 | 9 | 字节（网页2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 48 | [LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏](topics-detail.md#ag-llm-basic) | AI Agent | 12 | 0 | 1 | 11 | 字节（网页1/面灵11） | ⬜ 未开始 |
-| 49 | [过期删除与内存淘汰策略](topics-detail.md#rd-expire) | Redis | 12 | 0 | 2 | 10 | 字节（网页2/面灵10） | ⬜ 未开始 |
-| 50 | [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 算法 | 11 | 1 | 2 | 8 | 字节（网页2/面灵8）、腾讯（原题1） | ⬜ 未开始 |
-| 51 | [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 11 | 3 | 1 | 7 | 字节（原题2/网页1/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 52 | [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 11 | 3 | 1 | 7 | 字节（原题2/网页1/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 53 | [知识库建设：入库流程、增量更新、运维、时效性](topics-detail.md#ag-kb-ingest) | AI Agent | 11 | 2 | 6 | 3 | 字节（原题1/网页6/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 54 | [手写 SQL：分组聚合、HAVING、TopN](topics-detail.md#db-sql) | MySQL | 11 | 1 | 2 | 8 | 字节（原题1/网页2/面灵8） | ⬜ 未开始 |
-| 55 | [滑动窗口：无重复最长子串及变体](topics-detail.md#al-window) | 算法 | 11 | 0 | 2 | 9 | 字节（网页2/面灵9） | ⬜ 未开始 |
-| 56 | [排行榜 / 点赞 / 直播评论等高频计数设计](topics-detail.md#ds-rank-like) | 分布式 | 11 | 0 | 6 | 5 | 字节（网页6/面灵5） | ⬜ 未开始 |
-| 57 | [输入 URL 到页面显示](topics-detail.md#nw-url) | 网络 | 11 | 0 | 0 | 11 | 字节（面灵11） | ⬜ 未开始 |
-| 58 | [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 10 | 2 | 1 | 7 | 字节（网页1/面灵7）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 59 | [AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理](topics-detail.md#ag-ai-open) | AI Agent | 10 | 3 | 1 | 6 | 字节（原题1/网页1/面灵6）、未注明（原题2） | ⬜ 未开始 |
-| 60 | [Agent 中断恢复：重启、断网、取消、状态持久化](topics-detail.md#ag-recovery) | AI Agent | 10 | 3 | 4 | 3 | 字节（原题1/网页4/面灵3）、未注明（原题2） | ⬜ 未开始 |
+| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 85 | 3 | 3 | 79 | 字节（原题2/网页3/面灵26）、腾讯（面灵36）、百度（面灵17）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 51 | 1 | 1 | 49 | 字节（网页1/面灵13）、腾讯（原题1/面灵25）、百度（面灵11） | ⬜ 未开始 |
+| 3 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 48 | 3 | 3 | 42 | 字节（原题1/网页3/面灵23）、腾讯（原题1/面灵11）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | AI Agent | 48 | 0 | 10 | 38 | 字节（网页10/面灵15）、腾讯（面灵16）、百度（面灵7） | ⬜ 未开始 |
+| 5 | [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 分布式 | 46 | 2 | 2 | 42 | 字节（原题1/网页2/面灵25）、腾讯（面灵12）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 6 | [RPC 框架、注册发现、负载均衡、一致性哈希、序列化](topics-detail.md#ds-rpc) | 分布式 | 43 | 1 | 4 | 38 | 字节（原题1/网页4/面灵22）、腾讯（面灵13）、百度（面灵3） | ⬜ 未开始 |
+| 7 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 42 | 6 | 2 | 34 | 字节（原题3/网页2/面灵15）、腾讯（原题1/面灵13）、百度（面灵6）、未注明（原题2） | ⬜ 未开始 |
+| 8 | [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 分布式 | 42 | 2 | 5 | 35 | 字节（原题1/网页5/面灵17）、腾讯（面灵14）、百度（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 9 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 41 | 1 | 3 | 37 | 字节（网页3/面灵17）、腾讯（面灵13）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 10 | [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 39 | 3 | 1 | 35 | 字节（原题2/网页1/面灵18）、腾讯（面灵13）、百度（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 11 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 38 | 2 | 1 | 35 | 字节（原题1/网页1/面灵18）、腾讯（面灵8）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 12 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 分布式 | 38 | 0 | 6 | 32 | 字节（网页6/面灵15）、腾讯（面灵11）、百度（面灵6） | ⬜ 未开始 |
+| 13 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 37 | 1 | 6 | 30 | 字节（网页6/面灵10）、腾讯（面灵10）、百度（面灵10）、未注明（原题1） | ⬜ 未开始 |
+| 14 | [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 分布式 | 36 | 2 | 6 | 28 | 字节（原题1/网页6/面灵16）、腾讯（面灵5）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 15 | [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | Redis | 36 | 2 | 7 | 27 | 字节（原题2/网页7/面灵14）、腾讯（面灵8）、百度（面灵5） | ⬜ 未开始 |
+| 16 | [线程池：参数、提交流程、队列、拒绝策略、调优](topics-detail.md#cc-threadpool) | 并发 | 36 | 0 | 4 | 32 | 字节（网页4/面灵16）、腾讯（面灵5）、百度（面灵11） | ⬜ 未开始 |
+| 17 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 34 | 1 | 0 | 33 | 字节（面灵13）、腾讯（面灵11）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 18 | [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 33 | 4 | 2 | 27 | 字节（原题3/网页2/面灵18）、腾讯（原题1/面灵4）、百度（面灵5） | ⬜ 未开始 |
+| 19 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 33 | 2 | 2 | 29 | 字节（网页2/面灵8）、腾讯（原题1/面灵10）、百度（面灵11）、未注明（原题1） | ⬜ 未开始 |
+| 20 | [慢查询定位与优化（EXPLAIN、执行计划）](topics-detail.md#db-slow) | MySQL | 33 | 1 | 5 | 27 | 字节（原题1/网页5/面灵12）、腾讯（面灵11）、百度（面灵4） | ⬜ 未开始 |
+| 21 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | JVM | 33 | 0 | 1 | 32 | 字节（网页1/面灵13）、腾讯（面灵12）、百度（面灵7） | ⬜ 未开始 |
+| 22 | [ReAct / Plan-Execute：循环、终止条件、防死循环](topics-detail.md#ag-react) | AI Agent | 32 | 0 | 10 | 22 | 字节（网页10/面灵9）、腾讯（面灵11）、百度（面灵2） | ⬜ 未开始 |
+| 23 | [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 30 | 2 | 1 | 27 | 字节（网页1/面灵8）、腾讯（原题1/面灵14）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 24 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 30 | 2 | 2 | 26 | 字节（网页2/面灵9）、腾讯（原题1/面灵10）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 25 | [分布式事务：TCC / Saga / 消息最终一致](topics-detail.md#ds-tx) | 分布式 | 29 | 0 | 6 | 23 | 字节（网页6/面灵14）、腾讯（面灵2）、百度（面灵7） | ⬜ 未开始 |
+| 26 | [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 网络 | 28 | 1 | 0 | 27 | 字节（面灵7）、腾讯（面灵12）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 27 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | MySQL | 28 | 0 | 3 | 25 | 字节（网页3/面灵10）、腾讯（面灵8）、百度（面灵7） | ⬜ 未开始 |
+| 28 | [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | AI Agent | 27 | 3 | 9 | 15 | 字节（原题1/网页9/面灵5）、腾讯（面灵5）、百度（面灵5）、未注明（原题2） | ⬜ 未开始 |
+| 29 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 27 | 3 | 0 | 24 | 字节（原题2/面灵9）、腾讯（面灵8）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 30 | [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | MySQL | 27 | 3 | 1 | 23 | 字节（原题1/网页1/面灵10）、腾讯（面灵4）、百度（面灵9）、未注明（原题2） | ⬜ 未开始 |
+| 31 | [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | OS | 27 | 1 | 2 | 24 | 字节（网页2/面灵3）、腾讯（原题1/面灵11）、百度（面灵10） | ⬜ 未开始 |
+| 32 | [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | AI Agent | 26 | 3 | 10 | 13 | 字节（原题1/网页10/面灵5）、腾讯（面灵7）、百度（面灵1）、未注明（原题2） | ⬜ 未开始 |
+| 33 | [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 算法 | 26 | 1 | 2 | 23 | 字节（网页2/面灵9）、腾讯（原题1/面灵12）、百度（面灵2） | ⬜ 未开始 |
+| 34 | [TCP 四次挥手、TIME_WAIT](topics-detail.md#nw-wave) | 网络 | 26 | 0 | 1 | 25 | 字节（网页1/面灵8）、腾讯（面灵15）、百度（面灵2） | ⬜ 未开始 |
+| 35 | [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | Java基础 | 25 | 2 | 1 | 22 | 字节（原题1/网页1/面灵10）、腾讯（面灵4）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 36 | [ZSet 与跳表](topics-detail.md#rd-zset) | Redis | 25 | 1 | 1 | 23 | 字节（网页1/面灵11）、腾讯（面灵9）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 37 | [HTTPS / TLS 握手 / 版本协商（ALPN）](topics-detail.md#nw-https) | 网络 | 25 | 0 | 1 | 24 | 字节（网页1/面灵6）、腾讯（面灵12）、百度（面灵6） | ⬜ 未开始 |
+| 38 | [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | Redis | 24 | 3 | 1 | 20 | 字节（原题3/网页1/面灵10）、腾讯（面灵5）、百度（面灵5） | ⬜ 未开始 |
+| 39 | [Harness / Agent Runtime：职责、自研 vs 框架](topics-detail.md#ag-harness) | AI Agent | 24 | 1 | 7 | 16 | 字节（原题1/网页7/面灵9）、腾讯（面灵1）、百度（面灵6） | ⬜ 未开始 |
+| 40 | [LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏](topics-detail.md#ag-llm-basic) | AI Agent | 24 | 0 | 1 | 23 | 字节（网页1/面灵11）、腾讯（面灵10）、百度（面灵2） | ⬜ 未开始 |
+| 41 | [运行时数据区 / 对象创建 / JNI](topics-detail.md#jvm-memory) | JVM | 24 | 0 | 0 | 24 | 字节（面灵9）、腾讯（面灵11）、百度（面灵4） | ⬜ 未开始 |
+| 42 | [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 23 | 4 | 0 | 19 | 字节（原题2/面灵12）、腾讯（面灵4）、百度（面灵3）、未注明（原题2） | ⬜ 未开始 |
+| 43 | [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | MySQL | 23 | 2 | 3 | 18 | 字节（原题2/网页3/面灵10）、腾讯（面灵1）、百度（面灵7） | ⬜ 未开始 |
+| 44 | [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | AI Agent | 23 | 1 | 10 | 12 | 字节（网页10/面灵4）、腾讯（面灵3）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 45 | [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | Redis | 23 | 1 | 4 | 18 | 字节（网页4/面灵8）、腾讯（面灵7）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 46 | [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 22 | 3 | 1 | 18 | 字节（原题2/网页1/面灵8）、腾讯（面灵5）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 47 | [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 分布式 | 22 | 1 | 7 | 14 | 字节（网页7/面灵7）、腾讯（面灵4）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 48 | [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | MySQL | 21 | 2 | 2 | 17 | 字节（原题1/网页2/面灵13）、腾讯（面灵2）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 49 | [链表基础：判环、倒数第 K 个、相交、设计链表](topics-detail.md#al-linkedlist) | 算法 | 21 | 0 | 2 | 19 | 字节（网页2/面灵7）、腾讯（面灵11）、百度（面灵1） | ⬜ 未开始 |
+| 50 | [输入 URL 到页面显示](topics-detail.md#nw-url) | 网络 | 21 | 0 | 0 | 21 | 字节（面灵12）、腾讯（面灵4）、百度（面灵5） | ⬜ 未开始 |
+| 51 | [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | MySQL | 20 | 2 | 2 | 16 | 字节（原题1/网页2/面灵10）、腾讯（原题1/面灵2）、百度（面灵4） | ⬜ 未开始 |
+| 52 | [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | OS | 20 | 1 | 1 | 18 | 字节（网页1/面灵4）、腾讯（面灵5）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 53 | [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | OS | 20 | 1 | 2 | 17 | 字节（网页2/面灵4）、腾讯（原题1/面灵7）、百度（面灵6） | ⬜ 未开始 |
+| 54 | [持久化 RDB vs AOF](topics-detail.md#rd-persist) | Redis | 20 | 1 | 1 | 18 | 字节（网页1/面灵9）、腾讯（面灵4）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 55 | [并发安全综合：count++、转账代码审查、共享状态](topics-detail.md#cc-safety) | 并发 | 20 | 1 | 5 | 14 | 字节（原题1/网页5/面灵10）、腾讯（面灵4） | ⬜ 未开始 |
+| 56 | [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 19 | 3 | 1 | 15 | 字节（原题2/网页1/面灵7）、腾讯（面灵2）、百度（面灵6）、未注明（原题1） | ⬜ 未开始 |
+| 57 | [Lua 脚本原子性](topics-detail.md#rd-lua) | Redis | 19 | 2 | 1 | 16 | 字节（原题1/网页1/面灵5）、腾讯（面灵6）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 58 | [接口幂等：幂等键、唯一索引、请求级 vs 会话级](topics-detail.md#ds-idempotent) | 分布式 | 19 | 1 | 4 | 14 | 字节（原题1/网页4/面灵6）、腾讯（面灵5）、百度（面灵3） | ⬜ 未开始 |
+| 59 | [滑动窗口：无重复最长子串及变体](topics-detail.md#al-window) | 算法 | 19 | 0 | 2 | 17 | 字节（网页2/面灵9）、腾讯（面灵6）、百度（面灵2） | ⬜ 未开始 |
+| 60 | [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 并发 | 18 | 3 | 0 | 15 | 字节（原题2/面灵7）、腾讯（面灵3）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
 
 ## 按分类的完整清单
 
@@ -113,20 +115,20 @@
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | 21 | 2 | 1 | 18 | 字节（原题1/网页1/面灵18）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | 12 | 2 | 1 | 9 | 字节（原题1/网页1/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [Java 常用集合 / 栈与队列实现类](topics-detail.md#jb-collections) | 6 | 1 | 0 | 5 | 字节（原题1/面灵5） | ⬜ 未开始 |
-| 4 | [语言对比：Java vs Python / C++（编译、内存管理）](topics-detail.md#jb-lang-compare) | 6 | 0 | 1 | 5 | 字节（网页1/面灵5） | ⬜ 未开始 |
-| 5 | [反射 / 泛型（类型擦除）](topics-detail.md#jb-reflect-generic) | 6 | 0 | 1 | 5 | 字节（网页1/面灵5） | ⬜ 未开始 |
-| 6 | [动态代理：JDK vs CGLIB](topics-detail.md#jb-proxy) | 5 | 0 | 1 | 4 | 字节（网页1/面灵4） | ⬜ 未开始 |
-| 7 | [面向对象：三大特性、抽象类与接口、重载与重写](topics-detail.md#jb-oop) | 4 | 1 | 0 | 3 | 字节（面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [String / StringBuilder / StringBuffer](topics-detail.md#jb-string) | 4 | 1 | 1 | 2 | 字节（网页1/面灵2）、未注明（原题1） | ⬜ 未开始 |
-| 9 | [JDK 版本新特性 / JDK、JRE、JVM](topics-detail.md#jb-jdk) | 3 | 1 | 0 | 2 | 字节（原题1/面灵2） | ⬜ 未开始 |
-| 10 | [设计模式实战](topics-detail.md#jb-designpattern) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 11 | [值传递 vs 引用传递](topics-detail.md#jb-pass) | 2 | 2 | 0 | 0 | 腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [基本数据类型与包装类](topics-detail.md#jb-types) | 2 | 1 | 0 | 1 | 字节（原题1/面灵1） | ⬜ 未开始 |
-| 13 | [Lambda 与函数式接口](topics-detail.md#jb-lambda) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 14 | [本地缓存 Guava / Caffeine 淘汰策略](topics-detail.md#jb-local-cache) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
+| 1 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | 38 | 2 | 1 | 35 | 字节（原题1/网页1/面灵18）、腾讯（面灵8）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | 25 | 2 | 1 | 22 | 字节（原题1/网页1/面灵10）、腾讯（面灵4）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 3 | [语言对比：Java vs Python / C++（编译、内存管理）](topics-detail.md#jb-lang-compare) | 13 | 0 | 1 | 12 | 字节（网页1/面灵5）、腾讯（面灵7） | ⬜ 未开始 |
+| 4 | [Java 常用集合 / 栈与队列实现类](topics-detail.md#jb-collections) | 10 | 1 | 0 | 9 | 字节（原题1/面灵5）、腾讯（面灵1）、百度（面灵3） | ⬜ 未开始 |
+| 5 | [面向对象：三大特性、抽象类与接口、重载与重写](topics-detail.md#jb-oop) | 10 | 1 | 0 | 9 | 字节（面灵3）、腾讯（面灵6）、未注明（原题1） | ⬜ 未开始 |
+| 6 | [String / StringBuilder / StringBuffer](topics-detail.md#jb-string) | 9 | 1 | 1 | 7 | 字节（网页1/面灵2）、腾讯（面灵4）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 7 | [反射 / 泛型（类型擦除）](topics-detail.md#jb-reflect-generic) | 7 | 0 | 1 | 6 | 字节（网页1/面灵5）、腾讯（面灵1） | ⬜ 未开始 |
+| 8 | [设计模式实战](topics-detail.md#jb-designpattern) | 6 | 0 | 0 | 6 | 字节（面灵3）、腾讯（面灵3） | ⬜ 未开始 |
+| 9 | [本地缓存 Guava / Caffeine 淘汰策略](topics-detail.md#jb-local-cache) | 6 | 0 | 1 | 5 | 字节（网页1/面灵2）、腾讯（面灵3） | ⬜ 未开始 |
+| 10 | [JDK 版本新特性 / JDK、JRE、JVM](topics-detail.md#jb-jdk) | 5 | 1 | 0 | 4 | 字节（原题1/面灵2）、腾讯（面灵2） | ⬜ 未开始 |
+| 11 | [动态代理：JDK vs CGLIB](topics-detail.md#jb-proxy) | 5 | 0 | 1 | 4 | 字节（网页1/面灵4） | ⬜ 未开始 |
+| 12 | [值传递 vs 引用传递](topics-detail.md#jb-pass) | 4 | 2 | 0 | 2 | 腾讯（原题1/面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 13 | [基本数据类型与包装类](topics-detail.md#jb-types) | 3 | 1 | 0 | 2 | 字节（原题1/面灵1）、腾讯（面灵1） | ⬜ 未开始 |
+| 14 | [Lambda 与函数式接口](topics-detail.md#jb-lambda) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
 | 15 | [Java 异常体系](topics-detail.md#jb-exception) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
 | 16 | [hashCode 定义与实现](topics-detail.md#jb-hashcode) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
 | 17 | [深拷贝 vs 浅拷贝](topics-detail.md#jb-copy) | 1 | 1 | 0 | 0 | 未注明（原题1） | ⬜ 未开始 |
@@ -135,85 +137,85 @@
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [线程池：参数、提交流程、队列、拒绝策略、调优](topics-detail.md#cc-threadpool) | 20 | 0 | 4 | 16 | 字节（网页4/面灵16） | ⬜ 未开始 |
-| 2 | [并发安全综合：count++、转账代码审查、共享状态](topics-detail.md#cc-safety) | 16 | 1 | 5 | 10 | 字节（原题1/网页5/面灵10） | ⬜ 未开始 |
-| 3 | [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 10 | 3 | 0 | 7 | 字节（原题2/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 4 | [ThreadLocal 原理、线程池下泄漏、TraceId 传递](topics-detail.md#cc-threadlocal) | 9 | 0 | 2 | 7 | 字节（网页2/面灵7） | ⬜ 未开始 |
-| 5 | [虚拟线程：原理、Pinning、适用场景](topics-detail.md#cc-vthread) | 8 | 1 | 4 | 3 | 字节（网页4/面灵3）、腾讯（原题1） | ⬜ 未开始 |
-| 6 | [volatile、可见性、JMM、happens-before](topics-detail.md#cc-volatile) | 8 | 2 | 1 | 5 | 字节（原题2/网页1/面灵5） | ⬜ 未开始 |
-| 7 | [synchronized 原理、锁升级、与 ReentrantLock 对比](topics-detail.md#cc-sync) | 7 | 1 | 0 | 6 | 字节（面灵6）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [Java 锁分类：乐观/悲观、公平/非公平](topics-detail.md#cc-locks) | 7 | 0 | 0 | 7 | 字节（面灵7） | ⬜ 未开始 |
-| 9 | [并发度控制：信号量、会话内串行/会话间并行、异步调度器](topics-detail.md#cc-limit) | 6 | 2 | 2 | 2 | 字节（原题2/网页2/面灵2） | ⬜ 未开始 |
-| 10 | [CompletableFuture 异步编排与异常传播](topics-detail.md#cc-completable) | 6 | 0 | 1 | 5 | 字节（网页1/面灵5） | ⬜ 未开始 |
-| 11 | [AQS 原理与 ReentrantLock 实现](topics-detail.md#cc-aqs) | 5 | 0 | 1 | 4 | 字节（网页1/面灵4） | ⬜ 未开始 |
-| 12 | [请求合并 / singleflight](topics-detail.md#cc-singleflight) | 4 | 0 | 2 | 2 | 字节（网页2/面灵2） | ⬜ 未开始 |
-| 13 | [线程安全的延迟单例（DCL + volatile）](topics-detail.md#cc-singleton) | 4 | 0 | 2 | 2 | 字节（网页2/面灵2） | ⬜ 未开始 |
-| 14 | [Java 并发编程方式 / 创建线程的方式](topics-detail.md#cc-ways) | 1 | 1 | 0 | 0 | 未注明（原题1） | ⬜ 未开始 |
-| 15 | [wait vs sleep](topics-detail.md#cc-wait-sleep) | 0 | 0 | 0 | 0 |  | ⬜ 未开始 |
+| 1 | [线程池：参数、提交流程、队列、拒绝策略、调优](topics-detail.md#cc-threadpool) | 36 | 0 | 4 | 32 | 字节（网页4/面灵16）、腾讯（面灵5）、百度（面灵11） | ⬜ 未开始 |
+| 2 | [并发安全综合：count++、转账代码审查、共享状态](topics-detail.md#cc-safety) | 20 | 1 | 5 | 14 | 字节（原题1/网页5/面灵10）、腾讯（面灵4） | ⬜ 未开始 |
+| 3 | [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 18 | 3 | 0 | 15 | 字节（原题2/面灵7）、腾讯（面灵3）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [synchronized 原理、锁升级、与 ReentrantLock 对比](topics-detail.md#cc-sync) | 17 | 1 | 0 | 16 | 字节（面灵6）、腾讯（面灵4）、百度（面灵6）、未注明（原题1） | ⬜ 未开始 |
+| 5 | [volatile、可见性、JMM、happens-before](topics-detail.md#cc-volatile) | 14 | 2 | 1 | 11 | 字节（原题2/网页1/面灵5）、腾讯（面灵3）、百度（面灵3） | ⬜ 未开始 |
+| 6 | [ThreadLocal 原理、线程池下泄漏、TraceId 传递](topics-detail.md#cc-threadlocal) | 13 | 0 | 2 | 11 | 字节（网页2/面灵7）、腾讯（面灵1）、百度（面灵3） | ⬜ 未开始 |
+| 7 | [虚拟线程：原理、Pinning、适用场景](topics-detail.md#cc-vthread) | 11 | 1 | 4 | 6 | 字节（网页4/面灵3）、腾讯（原题1）、百度（面灵3） | ⬜ 未开始 |
+| 8 | [Java 锁分类：乐观/悲观、公平/非公平](topics-detail.md#cc-locks) | 11 | 0 | 0 | 11 | 字节（面灵7）、腾讯（面灵1）、百度（面灵3） | ⬜ 未开始 |
+| 9 | [AQS 原理与 ReentrantLock 实现](topics-detail.md#cc-aqs) | 7 | 0 | 1 | 6 | 字节（网页1/面灵4）、百度（面灵2） | ⬜ 未开始 |
+| 10 | [CompletableFuture 异步编排与异常传播](topics-detail.md#cc-completable) | 7 | 0 | 1 | 6 | 字节（网页1/面灵5）、百度（面灵1） | ⬜ 未开始 |
+| 11 | [并发度控制：信号量、会话内串行/会话间并行、异步调度器](topics-detail.md#cc-limit) | 6 | 2 | 2 | 2 | 字节（原题2/网页2/面灵2） | ⬜ 未开始 |
+| 12 | [线程安全的延迟单例（DCL + volatile）](topics-detail.md#cc-singleton) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
+| 13 | [请求合并 / singleflight](topics-detail.md#cc-singleflight) | 4 | 0 | 2 | 2 | 字节（网页2/面灵2） | ⬜ 未开始 |
+| 14 | [Java 并发编程方式 / 创建线程的方式](topics-detail.md#cc-ways) | 3 | 1 | 0 | 2 | 腾讯（面灵1）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 15 | [wait vs sleep](topics-detail.md#cc-wait-sleep) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
 
 ### JVM
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | 14 | 1 | 0 | 13 | 字节（面灵13）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | 13 | 0 | 1 | 12 | 字节（网页1/面灵12） | ⬜ 未开始 |
-| 3 | [运行时数据区 / 对象创建 / JNI](topics-detail.md#jvm-memory) | 8 | 0 | 0 | 8 | 字节（面灵8） | ⬜ 未开始 |
+| 1 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | 34 | 1 | 0 | 33 | 字节（面灵13）、腾讯（面灵11）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | 33 | 0 | 1 | 32 | 字节（网页1/面灵13）、腾讯（面灵12）、百度（面灵7） | ⬜ 未开始 |
+| 3 | [运行时数据区 / 对象创建 / JNI](topics-detail.md#jvm-memory) | 24 | 0 | 0 | 24 | 字节（面灵9）、腾讯（面灵11）、百度（面灵4） | ⬜ 未开始 |
 | 4 | [JIT / GraalVM 原生镜像 / AOT](topics-detail.md#jvm-jit) | 4 | 0 | 1 | 3 | 字节（网页1/面灵3） | ⬜ 未开始 |
-| 5 | [类加载与双亲委派](topics-detail.md#jvm-classload) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 5 | [类加载与双亲委派](topics-detail.md#jvm-classload) | 3 | 0 | 0 | 3 | 字节（面灵1）、腾讯（面灵1）、百度（面灵1） | ⬜ 未开始 |
 
 ### Spring
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [Spring Boot 自动配置、常用注解、设计模式](topics-detail.md#sp-boot) | 9 | 0 | 0 | 9 | 字节（面灵9） | ⬜ 未开始 |
-| 2 | [Bean 生命周期与扩展点](topics-detail.md#sp-bean) | 5 | 1 | 1 | 3 | 字节（网页1/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [循环依赖与三级缓存](topics-detail.md#sp-circular) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 4 | [IoC / DI、三层架构协作](topics-detail.md#sp-ioc) | 4 | 1 | 1 | 2 | 字节（网页1/面灵2）、未注明（原题1） | ⬜ 未开始 |
-| 5 | [@Transactional 原理与失效场景](topics-detail.md#sp-tx) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 6 | [Spring MVC 请求处理流程](topics-detail.md#sp-mvc) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 7 | [MyBatis 与 Spring Boot 集成](topics-detail.md#sp-mybatis) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 8 | [AOP 底层原理](topics-detail.md#sp-aop) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 1 | [Spring Boot 自动配置、常用注解、设计模式](topics-detail.md#sp-boot) | 13 | 0 | 0 | 13 | 字节（面灵10）、腾讯（面灵3） | ⬜ 未开始 |
+| 2 | [IoC / DI、三层架构协作](topics-detail.md#sp-ioc) | 11 | 1 | 1 | 9 | 字节（网页1/面灵2）、腾讯（面灵4）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 3 | [Bean 生命周期与扩展点](topics-detail.md#sp-bean) | 7 | 1 | 1 | 5 | 字节（网页1/面灵3）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [AOP 底层原理](topics-detail.md#sp-aop) | 6 | 0 | 0 | 6 | 字节（面灵1）、腾讯（面灵3）、百度（面灵2） | ⬜ 未开始 |
+| 5 | [循环依赖与三级缓存](topics-detail.md#sp-circular) | 6 | 0 | 2 | 4 | 字节（网页2/面灵3）、百度（面灵1） | ⬜ 未开始 |
+| 6 | [MyBatis 与 Spring Boot 集成](topics-detail.md#sp-mybatis) | 5 | 0 | 1 | 4 | 字节（网页1/面灵1）、腾讯（面灵3） | ⬜ 未开始 |
+| 7 | [@Transactional 原理与失效场景](topics-detail.md#sp-tx) | 5 | 0 | 0 | 5 | 字节（面灵3）、腾讯（面灵2） | ⬜ 未开始 |
+| 8 | [Spring MVC 请求处理流程](topics-detail.md#sp-mvc) | 3 | 0 | 0 | 3 | 字节（面灵2）、腾讯（面灵1） | ⬜ 未开始 |
 
 ### MySQL
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | 29 | 3 | 3 | 23 | 字节（原题1/网页3/面灵23）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | 22 | 6 | 2 | 14 | 字节（原题3/网页2/面灵14）、腾讯（原题1）、未注明（原题2） | ⬜ 未开始 |
-| 3 | [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | 22 | 4 | 2 | 16 | 字节（原题3/网页2/面灵16）、腾讯（原题1） | ⬜ 未开始 |
-| 4 | [慢查询定位与优化（EXPLAIN、执行计划）](topics-detail.md#db-slow) | 18 | 1 | 5 | 12 | 字节（原题1/网页5/面灵12） | ⬜ 未开始 |
-| 5 | [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | 17 | 2 | 2 | 13 | 字节（原题1/网页2/面灵13）、未注明（原题1） | ⬜ 未开始 |
-| 6 | [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | 15 | 2 | 3 | 10 | 字节（原题2/网页3/面灵10） | ⬜ 未开始 |
-| 7 | [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | 14 | 2 | 2 | 10 | 字节（原题1/网页2/面灵10）、腾讯（原题1） | ⬜ 未开始 |
-| 8 | [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | 14 | 3 | 1 | 10 | 字节（原题1/网页1/面灵10）、未注明（原题2） | ⬜ 未开始 |
-| 9 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | 13 | 0 | 3 | 10 | 字节（网页3/面灵10） | ⬜ 未开始 |
-| 10 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | 12 | 3 | 0 | 9 | 字节（原题2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 11 | [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | 11 | 3 | 1 | 7 | 字节（原题2/网页1/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [手写 SQL：分组聚合、HAVING、TopN](topics-detail.md#db-sql) | 11 | 1 | 2 | 8 | 字节（原题1/网页2/面灵8） | ⬜ 未开始 |
-| 13 | [索引失效场景](topics-detail.md#db-index-fail) | 9 | 0 | 0 | 9 | 字节（面灵9） | ⬜ 未开始 |
-| 14 | [MySQL 索引类型](topics-detail.md#db-index-types) | 9 | 0 | 0 | 9 | 字节（面灵9） | ⬜ 未开始 |
-| 15 | [存储引擎：InnoDB 特性、MyISAM、LSM、Server 层](topics-detail.md#db-engine) | 8 | 1 | 1 | 6 | 字节（网页1/面灵6）、未注明（原题1） | ⬜ 未开始 |
-| 16 | [深分页优化与游标分页](topics-detail.md#db-pagination) | 6 | 0 | 2 | 4 | 字节（网页2/面灵4） | ⬜ 未开始 |
-| 17 | [数据类型：CHAR/VARCHAR、INT 字节、大文本](topics-detail.md#db-types) | 5 | 0 | 0 | 5 | 字节（面灵5） | ⬜ 未开始 |
-| 18 | [Elasticsearch 原理与 MySQL 对比 / 读写分离](topics-detail.md#db-es) | 3 | 1 | 0 | 2 | 字节（面灵2）、未注明（原题1） | ⬜ 未开始 |
-| 19 | [分库分表与跨片查询/分页](topics-detail.md#db-sharding) | 3 | 1 | 0 | 2 | 字节（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 1 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | 48 | 3 | 3 | 42 | 字节（原题1/网页3/面灵23）、腾讯（原题1/面灵11）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | 42 | 6 | 2 | 34 | 字节（原题3/网页2/面灵15）、腾讯（原题1/面灵13）、百度（面灵6）、未注明（原题2） | ⬜ 未开始 |
+| 3 | [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | 33 | 4 | 2 | 27 | 字节（原题3/网页2/面灵18）、腾讯（原题1/面灵4）、百度（面灵5） | ⬜ 未开始 |
+| 4 | [慢查询定位与优化（EXPLAIN、执行计划）](topics-detail.md#db-slow) | 33 | 1 | 5 | 27 | 字节（原题1/网页5/面灵12）、腾讯（面灵11）、百度（面灵4） | ⬜ 未开始 |
+| 5 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | 28 | 0 | 3 | 25 | 字节（网页3/面灵10）、腾讯（面灵8）、百度（面灵7） | ⬜ 未开始 |
+| 6 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | 27 | 3 | 0 | 24 | 字节（原题2/面灵9）、腾讯（面灵8）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 7 | [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | 27 | 3 | 1 | 23 | 字节（原题1/网页1/面灵10）、腾讯（面灵4）、百度（面灵9）、未注明（原题2） | ⬜ 未开始 |
+| 8 | [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | 23 | 2 | 3 | 18 | 字节（原题2/网页3/面灵10）、腾讯（面灵1）、百度（面灵7） | ⬜ 未开始 |
+| 9 | [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | 21 | 2 | 2 | 17 | 字节（原题1/网页2/面灵13）、腾讯（面灵2）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 10 | [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | 20 | 2 | 2 | 16 | 字节（原题1/网页2/面灵10）、腾讯（原题1/面灵2）、百度（面灵4） | ⬜ 未开始 |
+| 11 | [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | 19 | 3 | 1 | 15 | 字节（原题2/网页1/面灵7）、腾讯（面灵2）、百度（面灵6）、未注明（原题1） | ⬜ 未开始 |
+| 12 | [索引失效场景](topics-detail.md#db-index-fail) | 17 | 0 | 0 | 17 | 字节（面灵9）、腾讯（面灵3）、百度（面灵5） | ⬜ 未开始 |
+| 13 | [存储引擎：InnoDB 特性、MyISAM、LSM、Server 层](topics-detail.md#db-engine) | 16 | 1 | 1 | 14 | 字节（网页1/面灵6）、腾讯（面灵4）、百度（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 14 | [手写 SQL：分组聚合、HAVING、TopN](topics-detail.md#db-sql) | 15 | 1 | 2 | 12 | 字节（原题1/网页2/面灵8）、腾讯（面灵2）、百度（面灵2） | ⬜ 未开始 |
+| 15 | [MySQL 索引类型](topics-detail.md#db-index-types) | 14 | 0 | 0 | 14 | 字节（面灵10）、百度（面灵4） | ⬜ 未开始 |
+| 16 | [分库分表与跨片查询/分页](topics-detail.md#db-sharding) | 11 | 1 | 0 | 10 | 字节（面灵2）、腾讯（面灵3）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 17 | [深分页优化与游标分页](topics-detail.md#db-pagination) | 10 | 0 | 2 | 8 | 字节（网页2/面灵4）、腾讯（面灵2）、百度（面灵2） | ⬜ 未开始 |
+| 18 | [Elasticsearch 原理与 MySQL 对比 / 读写分离](topics-detail.md#db-es) | 8 | 1 | 0 | 7 | 字节（面灵2）、腾讯（面灵3）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 19 | [数据类型：CHAR/VARCHAR、INT 字节、大文本](topics-detail.md#db-types) | 5 | 0 | 0 | 5 | 字节（面灵5） | ⬜ 未开始 |
 
 ### Redis
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | 23 | 2 | 7 | 14 | 字节（原题2/网页7/面灵14） | ⬜ 未开始 |
-| 2 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | 21 | 1 | 3 | 17 | 字节（网页3/面灵17）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | 14 | 3 | 1 | 10 | 字节（原题3/网页1/面灵10） | ⬜ 未开始 |
-| 4 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | 13 | 2 | 2 | 9 | 字节（网页2/面灵9）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 5 | [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | 13 | 1 | 4 | 8 | 字节（网页4/面灵8）、未注明（原题1） | ⬜ 未开始 |
-| 6 | [ZSet 与跳表](topics-detail.md#rd-zset) | 13 | 1 | 1 | 11 | 字节（网页1/面灵11）、未注明（原题1） | ⬜ 未开始 |
-| 7 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | 12 | 2 | 2 | 8 | 字节（网页2/面灵8）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [Redis 为什么快 / 线程模型 / IO 线程](topics-detail.md#rd-perf) | 12 | 1 | 2 | 9 | 字节（网页2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 9 | [过期删除与内存淘汰策略](topics-detail.md#rd-expire) | 12 | 0 | 2 | 10 | 字节（网页2/面灵10） | ⬜ 未开始 |
-| 10 | [持久化 RDB vs AOF](topics-detail.md#rd-persist) | 10 | 1 | 1 | 8 | 字节（网页1/面灵8）、未注明（原题1） | ⬜ 未开始 |
-| 11 | [Lua 脚本原子性](topics-detail.md#rd-lua) | 8 | 2 | 1 | 5 | 字节（原题1/网页1/面灵5）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [多级缓存 / 本地缓存 / TTL 与命中率](topics-detail.md#rd-multilevel) | 7 | 1 | 1 | 5 | 字节（网页1/面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 1 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | 41 | 1 | 3 | 37 | 字节（网页3/面灵17）、腾讯（面灵13）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | 36 | 2 | 7 | 27 | 字节（原题2/网页7/面灵14）、腾讯（面灵8）、百度（面灵5） | ⬜ 未开始 |
+| 3 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | 33 | 2 | 2 | 29 | 字节（网页2/面灵8）、腾讯（原题1/面灵10）、百度（面灵11）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | 30 | 2 | 2 | 26 | 字节（网页2/面灵9）、腾讯（原题1/面灵10）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 5 | [ZSet 与跳表](topics-detail.md#rd-zset) | 25 | 1 | 1 | 23 | 字节（网页1/面灵11）、腾讯（面灵9）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 6 | [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | 24 | 3 | 1 | 20 | 字节（原题3/网页1/面灵10）、腾讯（面灵5）、百度（面灵5） | ⬜ 未开始 |
+| 7 | [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | 23 | 1 | 4 | 18 | 字节（网页4/面灵8）、腾讯（面灵7）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 8 | [持久化 RDB vs AOF](topics-detail.md#rd-persist) | 20 | 1 | 1 | 18 | 字节（网页1/面灵9）、腾讯（面灵4）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 9 | [Lua 脚本原子性](topics-detail.md#rd-lua) | 19 | 2 | 1 | 16 | 字节（原题1/网页1/面灵5）、腾讯（面灵6）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 10 | [过期删除与内存淘汰策略](topics-detail.md#rd-expire) | 18 | 0 | 2 | 16 | 字节（网页2/面灵10）、腾讯（面灵3）、百度（面灵3） | ⬜ 未开始 |
+| 11 | [Redis 为什么快 / 线程模型 / IO 线程](topics-detail.md#rd-perf) | 15 | 1 | 2 | 12 | 字节（网页2/面灵9）、腾讯（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 12 | [多级缓存 / 本地缓存 / TTL 与命中率](topics-detail.md#rd-multilevel) | 8 | 1 | 1 | 6 | 字节（网页1/面灵5）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
 | 13 | [Redis Key 设计与结构选择](topics-detail.md#rd-key-design) | 5 | 0 | 0 | 5 | 字节（面灵5） | ⬜ 未开始 |
 | 14 | [Redis Stream vs Pub/Sub、进度回放](topics-detail.md#rd-stream) | 3 | 1 | 0 | 2 | 字节（原题1/面灵2） | ⬜ 未开始 |
 
@@ -221,367 +223,548 @@
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [输入 URL 到页面显示](topics-detail.md#nw-url) | 11 | 0 | 0 | 11 | 字节（面灵11） | ⬜ 未开始 |
-| 2 | [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 10 | 2 | 1 | 7 | 字节（网页1/面灵7）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [TCP 可靠传输与拥塞控制](topics-detail.md#nw-reliable) | 10 | 0 | 3 | 7 | 字节（网页3/面灵7） | ⬜ 未开始 |
-| 4 | [WebSocket / SSE / 长轮询 / 直接用 TCP 的取舍](topics-detail.md#nw-ws-sse) | 9 | 3 | 2 | 4 | 字节（原题3/网页2/面灵4） | ⬜ 未开始 |
-| 5 | [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 8 | 1 | 0 | 7 | 字节（面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 6 | [TCP 四次挥手、TIME_WAIT](topics-detail.md#nw-wave) | 8 | 0 | 1 | 7 | 字节（网页1/面灵7） | ⬜ 未开始 |
-| 7 | [HTTPS / TLS 握手 / 版本协商（ALPN）](topics-detail.md#nw-https) | 7 | 0 | 1 | 6 | 字节（网页1/面灵6） | ⬜ 未开始 |
-| 8 | [登录认证：Cookie/Session、JWT、提前失效](topics-detail.md#nw-cookie-auth) | 6 | 0 | 2 | 4 | 字节（网页2/面灵4） | ⬜ 未开始 |
-| 9 | [网络分层、协议栈收发、ARP、抓包、跨网关寻址](topics-detail.md#nw-osi) | 6 | 0 | 4 | 2 | 字节（网页4/面灵2） | ⬜ 未开始 |
-| 10 | [HTTP/1.1、2、3 演进、多路复用、队头阻塞、QUIC](topics-detail.md#nw-http-ver) | 5 | 1 | 2 | 2 | 字节（原题1/网页2/面灵2） | ⬜ 未开始 |
-| 11 | [HTTP 报文、方法、状态码、GET vs POST](topics-detail.md#nw-http-basic) | 4 | 0 | 0 | 4 | 字节（面灵4） | ⬜ 未开始 |
-| 12 | [DNS 解析过程](topics-detail.md#nw-dns) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 13 | [计网综合深入追问](topics-detail.md#nw-general) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 14 | [断点续传如何实现？如何保证本地与远端一致？](topics-detail.md#nw-misc-ml-byte-q219) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 15 | [TCP 粘包/拆包问题及解决方案](topics-detail.md#nw-misc-ml-byte-q239) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 16 | [CDN 与负载均衡分别是什么](topics-detail.md#nw-misc-ml-byte-q241) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 17 | [断点续传：Range 请求与 206，分片大小由谁决定](topics-detail.md#nw-misc-ml-byte-q242) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 18 | [浏览器缓存：强缓存与协商缓存如何配合](topics-detail.md#nw-misc-ml-byte-q244) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 19 | [HTTP 服务器的阻塞点、缓冲区和跨线程队列如何分析？](topics-detail.md#nw-misc-web-byte-024-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 20 | [文件断点续传的分片与恢复职责应由哪一侧承担？](topics-detail.md#nw-misc-web-byte-031-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 21 | [浏览器强缓存和条件请求应怎样协同？](topics-detail.md#nw-misc-web-byte-080-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 22 | [长短连接如何影响请求交互与资源使用？](topics-detail.md#nw-misc-web-byte-153-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 1 | [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 30 | 2 | 1 | 27 | 字节（网页1/面灵8）、腾讯（原题1/面灵14）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 28 | 1 | 0 | 27 | 字节（面灵7）、腾讯（面灵12）、百度（面灵8）、未注明（原题1） | ⬜ 未开始 |
+| 3 | [TCP 四次挥手、TIME_WAIT](topics-detail.md#nw-wave) | 26 | 0 | 1 | 25 | 字节（网页1/面灵8）、腾讯（面灵15）、百度（面灵2） | ⬜ 未开始 |
+| 4 | [HTTPS / TLS 握手 / 版本协商（ALPN）](topics-detail.md#nw-https) | 25 | 0 | 1 | 24 | 字节（网页1/面灵6）、腾讯（面灵12）、百度（面灵6） | ⬜ 未开始 |
+| 5 | [输入 URL 到页面显示](topics-detail.md#nw-url) | 21 | 0 | 0 | 21 | 字节（面灵12）、腾讯（面灵4）、百度（面灵5） | ⬜ 未开始 |
+| 6 | [TCP 可靠传输与拥塞控制](topics-detail.md#nw-reliable) | 17 | 0 | 3 | 14 | 字节（网页3/面灵7）、腾讯（面灵6）、百度（面灵1） | ⬜ 未开始 |
+| 7 | [WebSocket / SSE / 长轮询 / 直接用 TCP 的取舍](topics-detail.md#nw-ws-sse) | 16 | 3 | 2 | 11 | 字节（原题3/网页2/面灵4）、腾讯（面灵6）、百度（面灵1） | ⬜ 未开始 |
+| 8 | [网络分层、协议栈收发、ARP、抓包、跨网关寻址](topics-detail.md#nw-osi) | 15 | 0 | 4 | 11 | 字节（网页4/面灵2）、腾讯（面灵3）、百度（面灵6） | ⬜ 未开始 |
+| 9 | [HTTP 报文、方法、状态码、GET vs POST](topics-detail.md#nw-http-basic) | 14 | 0 | 0 | 14 | 字节（面灵4）、腾讯（面灵4）、百度（面灵6） | ⬜ 未开始 |
+| 10 | [登录认证：Cookie/Session、JWT、提前失效](topics-detail.md#nw-cookie-auth) | 12 | 0 | 2 | 10 | 字节（网页2/面灵4）、腾讯（面灵6） | ⬜ 未开始 |
+| 11 | [HTTP/1.1、2、3 演进、多路复用、队头阻塞、QUIC](topics-detail.md#nw-http-ver) | 11 | 1 | 2 | 8 | 字节（原题1/网页2/面灵3）、腾讯（面灵2）、百度（面灵3） | ⬜ 未开始 |
+| 12 | [DNS 解析过程](topics-detail.md#nw-dns) | 4 | 0 | 0 | 4 | 字节（面灵3）、百度（面灵1） | ⬜ 未开始 |
+| 13 | [TCP 粘包、拆包怎么产生、怎么解决？UDP 有没有粘包](topics-detail.md#nw-misc-ml-tx-q173) | 3 | 0 | 0 | 3 | 腾讯（面灵3） | ⬜ 未开始 |
+| 14 | [TCP 粘包与半包](topics-detail.md#nw-misc-ml-bd-q139) | 2 | 0 | 0 | 2 | 百度（面灵2） | ⬜ 未开始 |
+| 15 | [同一台服务器多个服务，请求如何分发](topics-detail.md#nw-misc-ml-bd-q145) | 2 | 0 | 0 | 2 | 百度（面灵2） | ⬜ 未开始 |
+| 16 | [进程/服务之间如何用 socket 通信](topics-detail.md#nw-misc-ml-bd-q153) | 2 | 0 | 0 | 2 | 百度（面灵2） | ⬜ 未开始 |
+| 17 | [计网综合深入追问](topics-detail.md#nw-general) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 18 | [内网文件并发传输与串行传输哪个快，瓶颈在哪](topics-detail.md#nw-misc-ml-bd-q155) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 19 | [RDMA 远程读如何实现](topics-detail.md#nw-misc-ml-bd-q157) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 20 | [什么是字节序](topics-detail.md#nw-misc-ml-bd-q158) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 21 | [ICMP 的用途，ping 如何工作](topics-detail.md#nw-misc-ml-bd-q160) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 22 | [断点续传如何实现？如何保证本地与远端一致？](topics-detail.md#nw-misc-ml-byte-q219) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 23 | [TCP 粘包/拆包问题及解决方案](topics-detail.md#nw-misc-ml-byte-q239) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 24 | [CDN 与负载均衡分别是什么](topics-detail.md#nw-misc-ml-byte-q241) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 25 | [断点续传：Range 请求与 206，分片大小由谁决定](topics-detail.md#nw-misc-ml-byte-q242) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 26 | [浏览器缓存：强缓存与协商缓存如何配合](topics-detail.md#nw-misc-ml-byte-q244) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 27 | [设计一个 TCP 客户端和服务端](topics-detail.md#nw-misc-ml-tx-q177) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 28 | [TCP 一定比 UDP 慢吗？下载速度为何时快时慢，滑动窗口与带宽的关系](topics-detail.md#nw-misc-ml-tx-q179) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 29 | [服务端循环发 1 字节、客户端每次用 4 字节缓冲读，会发生什么](topics-detail.md#nw-misc-ml-tx-q180) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 30 | [iptables 原理；VLAN 是什么](topics-detail.md#nw-misc-ml-tx-q193) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 31 | [是否了解 SDN、网络路由协议](topics-detail.md#nw-misc-ml-tx-q194) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 32 | [HTTP 服务器的阻塞点、缓冲区和跨线程队列如何分析？](topics-detail.md#nw-misc-web-byte-024-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 33 | [文件断点续传的分片与恢复职责应由哪一侧承担？](topics-detail.md#nw-misc-web-byte-031-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 34 | [浏览器强缓存和条件请求应怎样协同？](topics-detail.md#nw-misc-web-byte-080-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 35 | [长短连接如何影响请求交互与资源使用？](topics-detail.md#nw-misc-web-byte-153-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
 
 ### OS
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | 14 | 1 | 1 | 12 | 字节（网页1/面灵12）、腾讯（原题1） | ⬜ 未开始 |
-| 2 | [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | 7 | 1 | 2 | 4 | 字节（网页2/面灵4）、腾讯（原题1） | ⬜ 未开始 |
-| 3 | [死锁：必要条件、避免、检测](topics-detail.md#os-deadlock) | 6 | 1 | 1 | 4 | 字节（网页1/面灵4）、腾讯（原题1） | ⬜ 未开始 |
-| 4 | [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | 6 | 1 | 2 | 3 | 字节（网页2/面灵3）、腾讯（原题1） | ⬜ 未开始 |
-| 5 | [用户态 vs 内核态、系统调用权限](topics-detail.md#os-kernel) | 6 | 1 | 1 | 4 | 字节（原题1/网页1/面灵4） | ⬜ 未开始 |
-| 6 | [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | 5 | 1 | 1 | 3 | 字节（网页1/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 7 | [进程间通信 / 线程间同步](topics-detail.md#os-ipc) | 5 | 0 | 0 | 5 | 字节（面灵5） | ⬜ 未开始 |
-| 8 | [互斥锁 vs 自旋锁、多核同步](topics-detail.md#os-locks) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 9 | [CPU 调度算法](topics-detail.md#os-sched) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 10 | [Linux 容器：Docker 隔离、文件共享、K8s](topics-detail.md#os-container) | 2 | 1 | 0 | 1 | 字节（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 1 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | 51 | 1 | 1 | 49 | 字节（网页1/面灵13）、腾讯（原题1/面灵25）、百度（面灵11） | ⬜ 未开始 |
+| 2 | [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | 27 | 1 | 2 | 24 | 字节（网页2/面灵3）、腾讯（原题1/面灵11）、百度（面灵10） | ⬜ 未开始 |
+| 3 | [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | 20 | 1 | 1 | 18 | 字节（网页1/面灵4）、腾讯（面灵5）、百度（面灵9）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | 20 | 1 | 2 | 17 | 字节（网页2/面灵4）、腾讯（原题1/面灵7）、百度（面灵6） | ⬜ 未开始 |
+| 5 | [Linux 容器：Docker 隔离、文件共享、K8s](topics-detail.md#os-container) | 18 | 1 | 0 | 17 | 字节（面灵1）、腾讯（面灵3）、百度（面灵13）、未注明（原题1） | ⬜ 未开始 |
+| 6 | [死锁：必要条件、避免、检测](topics-detail.md#os-deadlock) | 14 | 1 | 1 | 12 | 字节（网页1/面灵4）、腾讯（原题1/面灵6）、百度（面灵2） | ⬜ 未开始 |
+| 7 | [进程间通信 / 线程间同步](topics-detail.md#os-ipc) | 13 | 0 | 0 | 13 | 字节（面灵5）、腾讯（面灵5）、百度（面灵3） | ⬜ 未开始 |
+| 8 | [用户态 vs 内核态、系统调用权限](topics-detail.md#os-kernel) | 10 | 1 | 1 | 8 | 字节（原题1/网页1/面灵4）、腾讯（面灵2）、百度（面灵2） | ⬜ 未开始 |
+| 9 | [互斥锁 vs 自旋锁、多核同步](topics-detail.md#os-locks) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
+| 10 | [CPU 调度算法](topics-detail.md#os-sched) | 4 | 0 | 0 | 4 | 字节（面灵3）、腾讯（面灵1） | ⬜ 未开始 |
 | 11 | [操作系统体系化理解](topics-detail.md#os-general) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
 | 12 | [内存碎片：内部/外部碎片及内存池管理](topics-detail.md#os-misc-ml-byte-q250) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
 | 13 | [Windows 和 Linux 操作系统有哪些区别？](topics-detail.md#os-misc-exp-013-q10) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
 | 14 | [Windows 和 Linux 的线程创建机制有什么不同？](topics-detail.md#os-misc-exp-013-q11) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
-| 15 | [磁盘顺序读写快，为什么不都用顺序读写](topics-detail.md#os-misc-ml-byte-q253) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 16 | [了解网卡驱动吗](topics-detail.md#os-misc-ml-byte-q254) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 17 | [可执行文件从加载到执行经历哪些步骤](topics-detail.md#os-misc-ml-byte-q255) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 18 | [CPU 各级存储（寄存器/Cache/内存/磁盘）速度对比](topics-detail.md#os-misc-ml-byte-q256) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 15 | [Linux 中 LRU 的近似实现](topics-detail.md#os-misc-ml-bd-q173) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 16 | [寄存器的作用，与内存的区别](topics-detail.md#os-misc-ml-bd-q174) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 17 | [打开、读取、写入另一个文件、关闭的过程中会出什么问题](topics-detail.md#os-misc-ml-bd-q178) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 18 | [磁盘顺序读写快，为什么不都用顺序读写](topics-detail.md#os-misc-ml-byte-q253) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 19 | [了解网卡驱动吗](topics-detail.md#os-misc-ml-byte-q254) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 20 | [可执行文件从加载到执行经历哪些步骤](topics-detail.md#os-misc-ml-byte-q255) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 21 | [CPU 各级存储（寄存器/Cache/内存/磁盘）速度对比](topics-detail.md#os-misc-ml-byte-q256) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 22 | [NUMA 架构是什么，对性能有何影响](topics-detail.md#os-misc-ml-tx-q210) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 23 | [从键盘输入字符 A 到屏幕显示的全过程](topics-detail.md#os-misc-ml-tx-q215) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
 
 ### 分布式
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 29 | 2 | 2 | 25 | 字节（原题1/网页2/面灵25）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [RPC 框架、注册发现、负载均衡、一致性哈希、序列化](topics-detail.md#ds-rpc) | 27 | 1 | 4 | 22 | 字节（原题1/网页4/面灵22） | ⬜ 未开始 |
-| 3 | [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 24 | 2 | 5 | 17 | 字节（原题1/网页5/面灵17）、未注明（原题1） | ⬜ 未开始 |
-| 4 | [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 23 | 2 | 6 | 15 | 字节（原题1/网页6/面灵15）、未注明（原题1） | ⬜ 未开始 |
-| 5 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 21 | 0 | 6 | 15 | 字节（网页6/面灵15） | ⬜ 未开始 |
-| 6 | [分布式事务：TCC / Saga / 消息最终一致](topics-detail.md#ds-tx) | 18 | 0 | 6 | 12 | 字节（网页6/面灵12） | ⬜ 未开始 |
-| 7 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 17 | 1 | 6 | 10 | 字节（网页6/面灵10）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 15 | 1 | 7 | 7 | 字节（网页7/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 9 | [异步/定时任务宕机恢复、续跑、防重](topics-detail.md#ds-async-recovery) | 12 | 1 | 4 | 7 | 字节（原题1/网页4/面灵7） | ⬜ 未开始 |
-| 10 | [重复消费与消费幂等](topics-detail.md#ds-mq-dup) | 12 | 1 | 2 | 9 | 字节（网页2/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 11 | [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 11 | 3 | 1 | 7 | 字节（原题2/网页1/面灵7）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [排行榜 / 点赞 / 直播评论等高频计数设计](topics-detail.md#ds-rank-like) | 11 | 0 | 6 | 5 | 字节（网页6/面灵5） | ⬜ 未开始 |
-| 13 | [接口幂等：幂等键、唯一索引、请求级 vs 会话级](topics-detail.md#ds-idempotent) | 10 | 1 | 4 | 5 | 字节（原题1/网页4/面灵5） | ⬜ 未开始 |
-| 14 | [消息积压排查与处理](topics-detail.md#ds-mq-backlog) | 10 | 0 | 4 | 6 | 字节（网页4/面灵6） | ⬜ 未开始 |
-| 15 | [超时重试、退避、结果未知的恢复](topics-detail.md#ds-retry) | 9 | 0 | 3 | 6 | 字节（网页3/面灵6） | ⬜ 未开始 |
-| 16 | [推送/流式断线续传与补发](topics-detail.md#ds-push-resume) | 8 | 1 | 5 | 2 | 字节（原题1/网页5/面灵2） | ⬜ 未开始 |
-| 17 | [稳定性设计：资损防护、故障隔离、流量突增](topics-detail.md#ds-stability) | 8 | 1 | 1 | 6 | 字节（网页1/面灵6）、未注明（原题1） | ⬜ 未开始 |
-| 18 | [顺序消费](topics-detail.md#ds-mq-order) | 7 | 1 | 2 | 4 | 字节（网页2/面灵4）、未注明（原题1） | ⬜ 未开始 |
-| 19 | [Raft / ZAB / ZooKeeper](topics-detail.md#ds-consensus) | 7 | 0 | 0 | 7 | 字节（面灵7） | ⬜ 未开始 |
-| 20 | [微服务拆分 / DDD / 部署](topics-detail.md#ds-microservice) | 7 | 0 | 2 | 5 | 字节（网页2/面灵5） | ⬜ 未开始 |
-| 21 | [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 6 | 2 | 0 | 4 | 字节（面灵4）、腾讯（原题1）、未注明（原题1） | ⬜ 未开始 |
-| 22 | [电商系统设计：商品/订单/大促](topics-detail.md#ds-ecommerce) | 5 | 1 | 1 | 3 | 字节（原题1/网页1/面灵3） | ⬜ 未开始 |
-| 23 | [延迟任务 / 超时取消订单 / 定时任务重叠](topics-detail.md#ds-delay-task) | 5 | 0 | 4 | 1 | 字节（网页4/面灵1） | ⬜ 未开始 |
-| 24 | [延迟消息 / 死信队列 / 消费失败重试](topics-detail.md#ds-mq-delay) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 25 | [多 Worker 抢任务：行锁、租约、心跳](topics-detail.md#ds-task-claim) | 4 | 1 | 2 | 1 | 字节（原题1/网页2/面灵1） | ⬜ 未开始 |
-| 26 | [Feed 推拉模式 / 亿级关注关系](topics-detail.md#ds-feed-social) | 4 | 0 | 2 | 2 | 字节（网页2/面灵2） | ⬜ 未开始 |
-| 27 | [抢红包系统设计](topics-detail.md#ds-redpacket) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 28 | [长视频分片处理 / 播放流畅](topics-detail.md#ds-video) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 29 | [设计背包接口 Bag.addItem(itemid, count, maxcou…](topics-detail.md#ds-design-other-ml-byte-q191) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 30 | [注册流程中布隆过滤器、分布式锁、唯一索引各解决什么？](topics-detail.md#ds-design-other-ml-byte-q196) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 31 | [十万人抢一千座位且优先长途乘客的购票系统](topics-detail.md#ds-design-other-ml-byte-q197) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 32 | [商家创建券模板后 C 端如何知道有哪些券可领？](topics-detail.md#ds-design-other-ml-byte-q200) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 33 | [平台要支持多用户并发，哪些地方要改？](topics-detail.md#ds-design-other-ml-byte-q210) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 34 | [每段生成内容都写库，量大后如何处理？](topics-detail.md#ds-design-other-ml-byte-q211) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 35 | [同步日志如何改为异步？丢失如何兜底？](topics-detail.md#ds-design-other-ml-byte-q218) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 36 | [设计高可用分布式文件存储系统](topics-detail.md#ds-design-other-ml-byte-q221) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 37 | [如何抽象统一的业务执行流程？](topics-detail.md#ds-design-other-ml-byte-q225) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 38 | [规则从几十条增到上万条，架构如何调整？](topics-detail.md#ds-design-other-ml-byte-q227) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 39 | [设计支持百万并发的 Serverless 函数平台](topics-detail.md#ds-design-other-ml-byte-q228) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 40 | [设计支持多模型混合部署的 AI 推理平台](topics-detail.md#ds-design-other-ml-byte-q229) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 41 | [设计 AIGC 内容审核系统](topics-detail.md#ds-design-other-ml-byte-q230) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 42 | [设计信息流自动化测试工具](topics-detail.md#ds-design-other-ml-byte-q231) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 43 | [多租户架构如何设计？](topics-detail.md#ds-design-other-ml-byte-q232) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 44 | [业务场景分析：接口设计与请求处理流程](topics-detail.md#ds-design-other-ml-byte-q234) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 45 | [怎样把重复业务步骤抽象为可复用的执行流程？](topics-detail.md#ds-design-other-web-byte-013-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 46 | [带堆叠上限的背包写入接口，应怎样处理容量与累加？](topics-detail.md#ds-design-other-web-byte-026-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 47 | [注册流程中的过滤器、锁与唯一约束各防哪类问题？](topics-detail.md#ds-design-other-web-byte-061-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 48 | [预约服务怎样协调 Redis、数据库与并发请求？](topics-detail.md#ds-design-other-web-byte-110-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 49 | [百万并发函数平台如何拆解冷启动与资源调度？](topics-detail.md#ds-design-other-web-byte-139-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 50 | [多模型推理平台怎样安排动态批处理与部署？](topics-detail.md#ds-design-other-web-byte-149-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 51 | [内容审核平台如何兼顾模型输出与服务可靠性？](topics-detail.md#ds-design-other-web-byte-149-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 52 | [多租户系统怎样划分数据与业务边界？](topics-detail.md#ds-design-other-web-byte-169-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 53 | [全局 ID / 雪花算法](topics-detail.md#ds-id) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 54 | [短链系统设计](topics-detail.md#ds-shortlink) | 1 | 1 | 0 | 0 | 未注明（原题1） | ⬜ 未开始 |
+| 1 | [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 46 | 2 | 2 | 42 | 字节（原题1/网页2/面灵25）、腾讯（面灵12）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [RPC 框架、注册发现、负载均衡、一致性哈希、序列化](topics-detail.md#ds-rpc) | 43 | 1 | 4 | 38 | 字节（原题1/网页4/面灵22）、腾讯（面灵13）、百度（面灵3） | ⬜ 未开始 |
+| 3 | [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 42 | 2 | 5 | 35 | 字节（原题1/网页5/面灵17）、腾讯（面灵14）、百度（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 38 | 0 | 6 | 32 | 字节（网页6/面灵15）、腾讯（面灵11）、百度（面灵6） | ⬜ 未开始 |
+| 5 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 37 | 1 | 6 | 30 | 字节（网页6/面灵10）、腾讯（面灵10）、百度（面灵10）、未注明（原题1） | ⬜ 未开始 |
+| 6 | [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 36 | 2 | 6 | 28 | 字节（原题1/网页6/面灵16）、腾讯（面灵5）、百度（面灵7）、未注明（原题1） | ⬜ 未开始 |
+| 7 | [分布式事务：TCC / Saga / 消息最终一致](topics-detail.md#ds-tx) | 29 | 0 | 6 | 23 | 字节（网页6/面灵14）、腾讯（面灵2）、百度（面灵7） | ⬜ 未开始 |
+| 8 | [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 22 | 3 | 1 | 18 | 字节（原题2/网页1/面灵8）、腾讯（面灵5）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 9 | [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 22 | 1 | 7 | 14 | 字节（网页7/面灵7）、腾讯（面灵4）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 10 | [接口幂等：幂等键、唯一索引、请求级 vs 会话级](topics-detail.md#ds-idempotent) | 19 | 1 | 4 | 14 | 字节（原题1/网页4/面灵6）、腾讯（面灵5）、百度（面灵3） | ⬜ 未开始 |
+| 11 | [稳定性设计：资损防护、故障隔离、流量突增](topics-detail.md#ds-stability) | 16 | 1 | 1 | 14 | 字节（网页1/面灵6）、腾讯（面灵6）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 12 | [排行榜 / 点赞 / 直播评论等高频计数设计](topics-detail.md#ds-rank-like) | 15 | 0 | 6 | 9 | 字节（网页6/面灵5）、腾讯（面灵2）、百度（面灵2） | ⬜ 未开始 |
+| 13 | [重复消费与消费幂等](topics-detail.md#ds-mq-dup) | 14 | 1 | 2 | 11 | 字节（网页2/面灵9）、腾讯（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 14 | [消息积压排查与处理](topics-detail.md#ds-mq-backlog) | 12 | 0 | 4 | 8 | 字节（网页4/面灵6）、百度（面灵2） | ⬜ 未开始 |
+| 15 | [异步/定时任务宕机恢复、续跑、防重](topics-detail.md#ds-async-recovery) | 12 | 1 | 4 | 7 | 字节（原题1/网页4/面灵7） | ⬜ 未开始 |
+| 16 | [Raft / ZAB / ZooKeeper](topics-detail.md#ds-consensus) | 11 | 0 | 0 | 11 | 字节（面灵7）、腾讯（面灵4） | ⬜ 未开始 |
+| 17 | [微服务拆分 / DDD / 部署](topics-detail.md#ds-microservice) | 11 | 0 | 2 | 9 | 字节（网页2/面灵6）、腾讯（面灵3） | ⬜ 未开始 |
+| 18 | [顺序消费](topics-detail.md#ds-mq-order) | 10 | 1 | 2 | 7 | 字节（网页2/面灵4）、腾讯（面灵2）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 19 | [超时重试、退避、结果未知的恢复](topics-detail.md#ds-retry) | 10 | 0 | 3 | 7 | 字节（网页3/面灵6）、腾讯（面灵1） | ⬜ 未开始 |
+| 20 | [推送/流式断线续传与补发](topics-detail.md#ds-push-resume) | 9 | 1 | 5 | 3 | 字节（原题1/网页5/面灵2）、百度（面灵1） | ⬜ 未开始 |
+| 21 | [延迟任务 / 超时取消订单 / 定时任务重叠](topics-detail.md#ds-delay-task) | 8 | 0 | 4 | 4 | 字节（网页4/面灵2）、腾讯（面灵2） | ⬜ 未开始 |
+| 22 | [延迟消息 / 死信队列 / 消费失败重试](topics-detail.md#ds-mq-delay) | 8 | 0 | 2 | 6 | 字节（网页2/面灵3）、腾讯（面灵3） | ⬜ 未开始 |
+| 23 | [电商系统设计：商品/订单/大促](topics-detail.md#ds-ecommerce) | 7 | 1 | 1 | 5 | 字节（原题1/网页1/面灵3）、腾讯（面灵1）、百度（面灵1） | ⬜ 未开始 |
+| 24 | [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 7 | 2 | 0 | 5 | 字节（面灵4）、腾讯（原题1/面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 25 | [Feed 推拉模式 / 亿级关注关系](topics-detail.md#ds-feed-social) | 5 | 0 | 2 | 3 | 字节（网页2/面灵2）、百度（面灵1） | ⬜ 未开始 |
+| 26 | [全局 ID / 雪花算法](topics-detail.md#ds-id) | 4 | 0 | 0 | 4 | 字节（面灵1）、腾讯（面灵3） | ⬜ 未开始 |
+| 27 | [多 Worker 抢任务：行锁、租约、心跳](topics-detail.md#ds-task-claim) | 4 | 1 | 2 | 1 | 字节（原题1/网页2/面灵1） | ⬜ 未开始 |
+| 28 | [抢红包系统设计](topics-detail.md#ds-redpacket) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
+| 29 | [长视频分片处理 / 播放流畅](topics-detail.md#ds-video) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
+| 30 | [短链系统设计](topics-detail.md#ds-shortlink) | 2 | 1 | 0 | 1 | 腾讯（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 31 | [分片上传与断点续传](topics-detail.md#ds-design-other-ml-bd-q124) | 2 | 0 | 0 | 2 | 百度（面灵2） | ⬜ 未开始 |
+| 32 | [设计消息/任务队列（MPSC）：有锁和无锁怎么做，满了怎么办](topics-detail.md#ds-design-other-ml-tx-q158) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 33 | [活动预热；5 分钟内给 1000 万用户推送活动消息](topics-detail.md#ds-design-other-ml-bd-q114) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 34 | [从零设计高并发、高可靠的视频评论服务](topics-detail.md#ds-design-other-ml-bd-q119) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 35 | [百万级数据展示怎么做，LRU 用在哪](topics-detail.md#ds-design-other-ml-bd-q120) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 36 | [IM 消息的缓存与落库：近期消息放 Redis、写入顺序、回源时机](topics-detail.md#ds-design-other-ml-bd-q122) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 37 | [实现拉模式、无锁消费的消息队列，保证不重复消费](topics-detail.md#ds-design-other-ml-bd-q206) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 38 | [设计背包接口 Bag.addItem(itemid, count, maxcou…](topics-detail.md#ds-design-other-ml-byte-q191) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 39 | [注册流程中布隆过滤器、分布式锁、唯一索引各解决什么？](topics-detail.md#ds-design-other-ml-byte-q196) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 40 | [十万人抢一千座位且优先长途乘客的购票系统](topics-detail.md#ds-design-other-ml-byte-q197) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 41 | [商家创建券模板后 C 端如何知道有哪些券可领？](topics-detail.md#ds-design-other-ml-byte-q200) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 42 | [平台要支持多用户并发，哪些地方要改？](topics-detail.md#ds-design-other-ml-byte-q210) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 43 | [每段生成内容都写库，量大后如何处理？](topics-detail.md#ds-design-other-ml-byte-q211) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 44 | [同步日志如何改为异步？丢失如何兜底？](topics-detail.md#ds-design-other-ml-byte-q218) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 45 | [设计高可用分布式文件存储系统](topics-detail.md#ds-design-other-ml-byte-q221) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 46 | [如何抽象统一的业务执行流程？](topics-detail.md#ds-design-other-ml-byte-q225) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 47 | [规则从几十条增到上万条，架构如何调整？](topics-detail.md#ds-design-other-ml-byte-q227) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 48 | [设计支持百万并发的 Serverless 函数平台](topics-detail.md#ds-design-other-ml-byte-q228) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 49 | [设计支持多模型混合部署的 AI 推理平台](topics-detail.md#ds-design-other-ml-byte-q229) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 50 | [设计 AIGC 内容审核系统](topics-detail.md#ds-design-other-ml-byte-q230) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 51 | [设计信息流自动化测试工具](topics-detail.md#ds-design-other-ml-byte-q231) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 52 | [多租户架构如何设计？](topics-detail.md#ds-design-other-ml-byte-q232) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 53 | [业务场景分析：接口设计与请求处理流程](topics-detail.md#ds-design-other-ml-byte-q234) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 54 | [微信扫码支付：用户、商家、微信三方如何交互？付款码为何动态，断网还能否扣款](topics-detail.md#ds-design-other-ml-tx-q155) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 55 | [设计搜索框按人名搜索的数据结构（字典树）；做简易 QQ 会用到哪些数据结构](topics-detail.md#ds-design-other-ml-tx-q156) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 56 | [单线程收 10 万个计算请求，如何设计任务队列与 worker](topics-detail.md#ds-design-other-ml-tx-q161) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 57 | [高性能日志与计数：日志落盘如何不乱序、多线程写内存池、不借助外部组件做统一计数](topics-detail.md#ds-design-other-ml-tx-q168) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 58 | [怎样把重复业务步骤抽象为可复用的执行流程？](topics-detail.md#ds-design-other-web-byte-013-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 59 | [带堆叠上限的背包写入接口，应怎样处理容量与累加？](topics-detail.md#ds-design-other-web-byte-026-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 60 | [注册流程中的过滤器、锁与唯一约束各防哪类问题？](topics-detail.md#ds-design-other-web-byte-061-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 61 | [预约服务怎样协调 Redis、数据库与并发请求？](topics-detail.md#ds-design-other-web-byte-110-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 62 | [百万并发函数平台如何拆解冷启动与资源调度？](topics-detail.md#ds-design-other-web-byte-139-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 63 | [多模型推理平台怎样安排动态批处理与部署？](topics-detail.md#ds-design-other-web-byte-149-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 64 | [内容审核平台如何兼顾模型输出与服务可靠性？](topics-detail.md#ds-design-other-web-byte-149-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 65 | [多租户系统怎样划分数据与业务边界？](topics-detail.md#ds-design-other-web-byte-169-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
 
 ### AI Agent
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | 31 | 3 | 3 | 25 | 字节（原题2/网页3/面灵25）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | 25 | 0 | 10 | 15 | 字节（网页10/面灵15） | ⬜ 未开始 |
-| 3 | [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | 22 | 3 | 1 | 18 | 字节（原题2/网页1/面灵18）、未注明（原题1） | ⬜ 未开始 |
-| 4 | [ReAct / Plan-Execute：循环、终止条件、防死循环](topics-detail.md#ag-react) | 19 | 0 | 10 | 9 | 字节（网页10/面灵9） | ⬜ 未开始 |
-| 5 | [混合检索：BM25 + 向量、RRF 融合、权重](topics-detail.md#ag-hybrid) | 18 | 3 | 3 | 12 | 字节（原题2/网页3/面灵12）、未注明（原题1） | ⬜ 未开始 |
-| 6 | [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | 18 | 3 | 10 | 5 | 字节（原题1/网页10/面灵5）、未注明（原题2） | ⬜ 未开始 |
-| 7 | [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | 17 | 3 | 9 | 5 | 字节（原题1/网页9/面灵5）、未注明（原题2） | ⬜ 未开始 |
-| 8 | [Harness / Agent Runtime：职责、自研 vs 框架](topics-detail.md#ag-harness) | 17 | 1 | 7 | 9 | 字节（原题1/网页7/面灵9） | ⬜ 未开始 |
-| 9 | [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | 16 | 4 | 0 | 12 | 字节（原题2/面灵12）、未注明（原题2） | ⬜ 未开始 |
-| 10 | [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | 15 | 1 | 10 | 4 | 字节（网页10/面灵4）、未注明（原题1） | ⬜ 未开始 |
-| 11 | [RAG 文档切块：chunk 大小、父子块、重叠、语义完整](topics-detail.md#ag-chunk) | 14 | 2 | 3 | 9 | 字节（原题1/网页3/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏](topics-detail.md#ag-llm-basic) | 12 | 0 | 1 | 11 | 字节（网页1/面灵11） | ⬜ 未开始 |
-| 13 | [知识库建设：入库流程、增量更新、运维、时效性](topics-detail.md#ag-kb-ingest) | 11 | 2 | 6 | 3 | 字节（原题1/网页6/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 14 | [AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理](topics-detail.md#ag-ai-open) | 10 | 3 | 1 | 6 | 字节（原题1/网页1/面灵6）、未注明（原题2） | ⬜ 未开始 |
-| 15 | [Agent 中断恢复：重启、断网、取消、状态持久化](topics-detail.md#ag-recovery) | 10 | 3 | 4 | 3 | 字节（原题1/网页4/面灵3）、未注明（原题2） | ⬜ 未开始 |
-| 16 | [多 Agent：必要性、分工、通信、上下文传递](topics-detail.md#ag-multi) | 10 | 2 | 5 | 3 | 字节（原题1/网页5/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 17 | [工具调用机制：谁决定、并行/串行、选错工具、工具多时准确率](topics-detail.md#ag-tool) | 10 | 1 | 3 | 6 | 字节（原题1/网页3/面灵6） | ⬜ 未开始 |
-| 18 | [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | 9 | 3 | 3 | 3 | 字节（原题2/网页3/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 19 | [RAG 检索评测：Hit@K、Recall、MRR、评测集代表性](topics-detail.md#ag-rag-eval) | 9 | 1 | 5 | 3 | 字节（网页5/面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 20 | [Agent 场景设计：客服、会议纪要、资金操作、风控](topics-detail.md#ag-scenario) | 9 | 0 | 5 | 4 | 字节（网页5/面灵4） | ⬜ 未开始 |
-| 21 | [Agent 安全：提示词注入、沙箱、权限隔离](topics-detail.md#ag-security) | 6 | 1 | 3 | 2 | 字节（网页3/面灵2）、未注明（原题1） | ⬜ 未开始 |
-| 22 | [Rerank 重排：为什么需要、怎么做](topics-detail.md#ag-rerank) | 5 | 3 | 2 | 0 | 字节（原题3/网页2） | ⬜ 未开始 |
-| 23 | [模型调用成本与限流：Token 限额、429、重复计费](topics-detail.md#ag-llm-cost) | 5 | 2 | 2 | 1 | 字节（原题2/网页2/面灵1） | ⬜ 未开始 |
-| 24 | [向量检索原理：相似度、HNSW/IVF、Embedding 选型](topics-detail.md#ag-vector) | 5 | 1 | 0 | 4 | 字节（面灵4）、未注明（原题1） | ⬜ 未开始 |
-| 25 | [Prompt 设计与结构化输出约束](topics-detail.md#ag-prompt) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 26 | [RAG 回答错误排查：召回 vs 生成](topics-detail.md#ag-rag-debug) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 27 | [流式输出：SSE 选型、断线续流、中间过程与最终答案](topics-detail.md#ag-stream) | 5 | 0 | 3 | 2 | 字节（网页3/面灵2） | ⬜ 未开始 |
-| 28 | [知识图谱 / GraphRAG：实体去重、多跳](topics-detail.md#ag-graphrag) | 4 | 0 | 1 | 3 | 字节（网页1/面灵3） | ⬜ 未开始 |
-| 29 | [Agent 链路追踪与可观测性：字段、存储、索引](topics-detail.md#ag-observability) | 3 | 2 | 1 | 0 | 字节（原题2/网页1） | ⬜ 未开始 |
-| 30 | [LangChain vs LangGraph 等框架选型](topics-detail.md#ag-framework) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 31 | [Agent 端到端延迟优化](topics-detail.md#ag-perf) | 2 | 1 | 0 | 1 | 字节（原题1/面灵1） | ⬜ 未开始 |
-| 32 | [工具返回动态 UI / 结构化输出失败兜底](topics-detail.md#ag-genui) | 2 | 0 | 2 | 0 | 字节（网页2） | ⬜ 未开始 |
-| 33 | [Python GIL 对 Agent 并发的影响](topics-detail.md#ag-concurrency) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | 85 | 3 | 3 | 79 | 字节（原题2/网页3/面灵26）、腾讯（面灵36）、百度（面灵17）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | 48 | 0 | 10 | 38 | 字节（网页10/面灵15）、腾讯（面灵16）、百度（面灵7） | ⬜ 未开始 |
+| 3 | [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | 39 | 3 | 1 | 35 | 字节（原题2/网页1/面灵18）、腾讯（面灵13）、百度（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [ReAct / Plan-Execute：循环、终止条件、防死循环](topics-detail.md#ag-react) | 32 | 0 | 10 | 22 | 字节（网页10/面灵9）、腾讯（面灵11）、百度（面灵2） | ⬜ 未开始 |
+| 5 | [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | 27 | 3 | 9 | 15 | 字节（原题1/网页9/面灵5）、腾讯（面灵5）、百度（面灵5）、未注明（原题2） | ⬜ 未开始 |
+| 6 | [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | 26 | 3 | 10 | 13 | 字节（原题1/网页10/面灵5）、腾讯（面灵7）、百度（面灵1）、未注明（原题2） | ⬜ 未开始 |
+| 7 | [Harness / Agent Runtime：职责、自研 vs 框架](topics-detail.md#ag-harness) | 24 | 1 | 7 | 16 | 字节（原题1/网页7/面灵9）、腾讯（面灵1）、百度（面灵6） | ⬜ 未开始 |
+| 8 | [LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏](topics-detail.md#ag-llm-basic) | 24 | 0 | 1 | 23 | 字节（网页1/面灵11）、腾讯（面灵10）、百度（面灵2） | ⬜ 未开始 |
+| 9 | [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | 23 | 4 | 0 | 19 | 字节（原题2/面灵12）、腾讯（面灵4）、百度（面灵3）、未注明（原题2） | ⬜ 未开始 |
+| 10 | [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | 23 | 1 | 10 | 12 | 字节（网页10/面灵4）、腾讯（面灵3）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 11 | [工具调用机制：谁决定、并行/串行、选错工具、工具多时准确率](topics-detail.md#ag-tool) | 18 | 1 | 3 | 14 | 字节（原题1/网页3/面灵6）、腾讯（面灵2）、百度（面灵6） | ⬜ 未开始 |
+| 12 | [RAG 文档切块：chunk 大小、父子块、重叠、语义完整](topics-detail.md#ag-chunk) | 18 | 2 | 3 | 13 | 字节（原题1/网页3/面灵9）、腾讯（面灵4）、未注明（原题1） | ⬜ 未开始 |
+| 13 | [混合检索：BM25 + 向量、RRF 融合、权重](topics-detail.md#ag-hybrid) | 18 | 3 | 3 | 12 | 字节（原题2/网页3/面灵12）、未注明（原题1） | ⬜ 未开始 |
+| 14 | [AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理](topics-detail.md#ag-ai-open) | 17 | 3 | 1 | 13 | 字节（原题1/网页1/面灵6）、腾讯（面灵7）、未注明（原题2） | ⬜ 未开始 |
+| 15 | [多 Agent：必要性、分工、通信、上下文传递](topics-detail.md#ag-multi) | 17 | 2 | 5 | 10 | 字节（原题1/网页5/面灵4）、百度（面灵6）、未注明（原题1） | ⬜ 未开始 |
+| 16 | [Agent 场景设计：客服、会议纪要、资金操作、风控](topics-detail.md#ag-scenario) | 16 | 0 | 5 | 11 | 字节（网页5/面灵4）、腾讯（面灵4）、百度（面灵3） | ⬜ 未开始 |
+| 17 | [向量检索原理：相似度、HNSW/IVF、Embedding 选型](topics-detail.md#ag-vector) | 15 | 1 | 0 | 14 | 字节（面灵4）、腾讯（面灵9）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 18 | [知识库建设：入库流程、增量更新、运维、时效性](topics-detail.md#ag-kb-ingest) | 13 | 2 | 6 | 5 | 字节（原题1/网页6/面灵3）、腾讯（面灵1）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 19 | [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | 11 | 3 | 3 | 5 | 字节（原题2/网页3/面灵3）、腾讯（面灵1）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 20 | [Agent 中断恢复：重启、断网、取消、状态持久化](topics-detail.md#ag-recovery) | 11 | 3 | 4 | 4 | 字节（原题1/网页4/面灵3）、百度（面灵1）、未注明（原题2） | ⬜ 未开始 |
+| 21 | [Agent 安全：提示词注入、沙箱、权限隔离](topics-detail.md#ag-security) | 10 | 1 | 3 | 6 | 字节（网页3/面灵2）、腾讯（面灵1）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
+| 22 | [RAG 检索评测：Hit@K、Recall、MRR、评测集代表性](topics-detail.md#ag-rag-eval) | 10 | 1 | 5 | 4 | 字节（网页5/面灵3）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 23 | [LangChain vs LangGraph 等框架选型](topics-detail.md#ag-framework) | 9 | 0 | 1 | 8 | 字节（网页1/面灵2）、腾讯（面灵3）、百度（面灵3） | ⬜ 未开始 |
+| 24 | [流式输出：SSE 选型、断线续流、中间过程与最终答案](topics-detail.md#ag-stream) | 9 | 0 | 3 | 6 | 字节（网页3/面灵2）、腾讯（面灵3）、百度（面灵1） | ⬜ 未开始 |
+| 25 | [Prompt 设计与结构化输出约束](topics-detail.md#ag-prompt) | 8 | 0 | 2 | 6 | 字节（网页2/面灵3）、腾讯（面灵3） | ⬜ 未开始 |
+| 26 | [RAG 回答错误排查：召回 vs 生成](topics-detail.md#ag-rag-debug) | 8 | 0 | 2 | 6 | 字节（网页2/面灵3）、百度（面灵3） | ⬜ 未开始 |
+| 27 | [模型调用成本与限流：Token 限额、429、重复计费](topics-detail.md#ag-llm-cost) | 6 | 2 | 2 | 2 | 字节（原题2/网页2/面灵1）、腾讯（面灵1） | ⬜ 未开始 |
+| 28 | [Rerank 重排：为什么需要、怎么做](topics-detail.md#ag-rerank) | 5 | 3 | 2 | 0 | 字节（原题3/网页2） | ⬜ 未开始 |
+| 29 | [Agent 链路追踪与可观测性：字段、存储、索引](topics-detail.md#ag-observability) | 4 | 2 | 1 | 1 | 字节（原题2/网页1）、百度（面灵1） | ⬜ 未开始 |
+| 30 | [Agent 端到端延迟优化](topics-detail.md#ag-perf) | 4 | 1 | 0 | 3 | 字节（原题1/面灵1）、百度（面灵2） | ⬜ 未开始 |
+| 31 | [知识图谱 / GraphRAG：实体去重、多跳](topics-detail.md#ag-graphrag) | 4 | 0 | 1 | 3 | 字节（网页1/面灵3） | ⬜ 未开始 |
+| 32 | [Python GIL 对 Agent 并发的影响](topics-detail.md#ag-concurrency) | 3 | 0 | 1 | 2 | 字节（网页1）、腾讯（面灵2） | ⬜ 未开始 |
+| 33 | [工具返回动态 UI / 结构化输出失败兜底](topics-detail.md#ag-genui) | 2 | 0 | 2 | 0 | 字节（网页2） | ⬜ 未开始 |
 | 34 | [强化学习优化 Agent：过程奖励、轨迹采样](topics-detail.md#ag-rl) | 1 | 1 | 0 | 0 | 未注明（原题1） | ⬜ 未开始 |
 
 ### 项目
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 63 | 7 | 2 | 54 | 字节（原题3/网页2/面灵54）、未注明（原题4） | ⬜ 未开始 |
-| 2 | [项目难点与解决过程](topics-detail.md#pj-difficulty) | 47 | 7 | 1 | 39 | 字节（原题3/网页1/面灵39）、未注明（原题4） | ⬜ 未开始 |
-| 3 | [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 40 | 10 | 7 | 23 | 字节（原题7/网页7/面灵23）、未注明（原题3） | ⬜ 未开始 |
-| 4 | [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 36 | 5 | 2 | 29 | 字节（原题2/网页2/面灵29）、未注明（原题3） | ⬜ 未开始 |
-| 5 | [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 36 | 3 | 12 | 21 | 字节（原题1/网页12/面灵21）、未注明（原题2） | ⬜ 未开始 |
-| 6 | [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 34 | 6 | 5 | 23 | 字节（原题4/网页5/面灵23）、未注明（原题2） | ⬜ 未开始 |
-| 7 | [项目整体架构 / 按一次请求讲完整链路](topics-detail.md#pj-arch) | 26 | 1 | 4 | 21 | 字节（网页4/面灵21）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [数据存储、表设计、数据规模](topics-detail.md#pj-data) | 17 | 1 | 1 | 15 | 字节（网页1/面灵15）、未注明（原题1） | ⬜ 未开始 |
-| 9 | [项目里缓存/线程池/锁/MQ 的作用与前后对比](topics-detail.md#pj-middleware) | 14 | 0 | 0 | 14 | 字节（面灵14） | ⬜ 未开始 |
-| 10 | [异常、失败与边界场景兜底](topics-detail.md#pj-fallback) | 12 | 1 | 0 | 11 | 字节（面灵11）、未注明（原题1） | ⬜ 未开始 |
-| 11 | [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 11 | 3 | 0 | 8 | 字节（原题2/面灵8）、未注明（原题1） | ⬜ 未开始 |
-| 12 | [是否上线、真实用户与业务收益](topics-detail.md#pj-landing) | 11 | 2 | 0 | 9 | 字节（原题1/面灵9）、未注明（原题1） | ⬜ 未开始 |
-| 13 | [项目动机、商业化、与竞品/通用 AI 对比](topics-detail.md#pj-why) | 11 | 1 | 0 | 10 | 字节（原题1/面灵10） | ⬜ 未开始 |
+| 1 | [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 103 | 7 | 2 | 94 | 字节（原题3/网页2/面灵55）、腾讯（面灵30）、百度（面灵9）、未注明（原题4） | ⬜ 未开始 |
+| 2 | [项目难点与解决过程](topics-detail.md#pj-difficulty) | 69 | 7 | 1 | 61 | 字节（原题3/网页1/面灵40）、腾讯（面灵15）、百度（面灵6）、未注明（原题4） | ⬜ 未开始 |
+| 3 | [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 66 | 10 | 7 | 49 | 字节（原题7/网页7/面灵24）、腾讯（面灵14）、百度（面灵11）、未注明（原题3） | ⬜ 未开始 |
+| 4 | [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 62 | 6 | 5 | 51 | 字节（原题4/网页5/面灵24）、腾讯（面灵13）、百度（面灵14）、未注明（原题2） | ⬜ 未开始 |
+| 5 | [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 55 | 3 | 12 | 40 | 字节（原题1/网页12/面灵22）、腾讯（面灵13）、百度（面灵5）、未注明（原题2） | ⬜ 未开始 |
+| 6 | [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 44 | 5 | 2 | 37 | 字节（原题2/网页2/面灵30）、腾讯（面灵5）、百度（面灵2）、未注明（原题3） | ⬜ 未开始 |
+| 7 | [项目整体架构 / 按一次请求讲完整链路](topics-detail.md#pj-arch) | 39 | 1 | 4 | 34 | 字节（网页4/面灵22）、腾讯（面灵7）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 8 | [项目动机、商业化、与竞品/通用 AI 对比](topics-detail.md#pj-why) | 31 | 1 | 0 | 30 | 字节（原题1/面灵10）、腾讯（面灵13）、百度（面灵7） | ⬜ 未开始 |
+| 9 | [数据存储、表设计、数据规模](topics-detail.md#pj-data) | 28 | 1 | 1 | 26 | 字节（网页1/面灵15）、腾讯（面灵6）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 10 | [项目里缓存/线程池/锁/MQ 的作用与前后对比](topics-detail.md#pj-middleware) | 26 | 0 | 0 | 26 | 字节（面灵15）、腾讯（面灵8）、百度（面灵3） | ⬜ 未开始 |
+| 11 | [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 18 | 3 | 0 | 15 | 字节（原题2/面灵9）、腾讯（面灵5）、百度（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 12 | [是否上线、真实用户与业务收益](topics-detail.md#pj-landing) | 16 | 2 | 0 | 14 | 字节（原题1/面灵9）、百度（面灵5）、未注明（原题1） | ⬜ 未开始 |
+| 13 | [异常、失败与边界场景兜底](topics-detail.md#pj-fallback) | 16 | 1 | 0 | 15 | 字节（面灵11）、腾讯（面灵4）、未注明（原题1） | ⬜ 未开始 |
 | 14 | [项目里的并发、一致性、幂等怎么保证](topics-detail.md#pj-consistency) | 6 | 0 | 0 | 6 | 字节（面灵6） | ⬜ 未开始 |
-| 15 | [测试与上线质量保障](topics-detail.md#pj-test) | 2 | 1 | 1 | 0 | 字节（网页1）、未注明（原题1） | ⬜ 未开始 |
+| 15 | [测试与上线质量保障](topics-detail.md#pj-test) | 5 | 1 | 1 | 3 | 字节（网页1）、百度（面灵3）、未注明（原题1） | ⬜ 未开始 |
 | 16 | [基于原项目约束做场景扩展](topics-detail.md#pj-scene-extend) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
 
 ### 算法
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS](topics-detail.md#al-ds-basic) | 12 | 2 | 0 | 10 | 字节（原题2/面灵10） | ⬜ 未开始 |
-| 2 | [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 11 | 1 | 2 | 8 | 字节（网页2/面灵8）、腾讯（原题1） | ⬜ 未开始 |
-| 3 | [滑动窗口：无重复最长子串及变体](topics-detail.md#al-window) | 11 | 0 | 2 | 9 | 字节（网页2/面灵9） | ⬜ 未开始 |
-| 4 | [K 个一组翻转链表（LC 25）](topics-detail.md#al-reverse-k) | 9 | 1 | 1 | 7 | 字节（原题1/网页1/面灵7） | ⬜ 未开始 |
-| 5 | [链表基础：判环、倒数第 K 个、相交、设计链表](topics-detail.md#al-linkedlist) | 9 | 0 | 2 | 7 | 字节（网页2/面灵7） | ⬜ 未开始 |
-| 6 | [二叉树层序遍历 / 右视图](topics-detail.md#al-levelorder) | 7 | 1 | 1 | 5 | 字节（原题1/网页1/面灵5） | ⬜ 未开始 |
-| 7 | [最大子数组和 / 乘积最大子数组（LC 53 / 152）](topics-detail.md#al-maxsub) | 7 | 1 | 1 | 5 | 字节（网页1/面灵5）、未注明（原题1） | ⬜ 未开始 |
-| 8 | [Top K / 第 K 大 / 前 K 高频](topics-detail.md#al-topk) | 6 | 1 | 3 | 2 | 字节（网页3/面灵2）、腾讯（原题1） | ⬜ 未开始 |
-| 9 | [LC 200 岛屿数量](topics-detail.md#al-island) | 6 | 0 | 0 | 6 | 字节（面灵6） | ⬜ 未开始 |
-| 10 | [题目未公开的现场算法题](topics-detail.md#al-unknown) | 6 | 0 | 0 | 6 | 字节（面灵6） | ⬜ 未开始 |
-| 11 | [最长公共子序列 / 子串（输出具体序列）](topics-detail.md#al-lcs) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 12 | [用给定数字组成 ≤ n 的最大数（类 LC 902）](topics-detail.md#al-maxnum) | 5 | 0 | 1 | 4 | 字节（网页1/面灵4） | ⬜ 未开始 |
-| 13 | [用栈实现队列 / 最小(大)栈](topics-detail.md#al-stack-queue) | 5 | 0 | 0 | 5 | 字节（面灵5） | ⬜ 未开始 |
-| 14 | [买卖股票系列（LC 121 / 123 / 188）](topics-detail.md#al-stock) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 15 | [LC 198 打家劫舍](topics-detail.md#al-rob) | 4 | 1 | 0 | 3 | 字节（面灵3）、未注明（原题1） | ⬜ 未开始 |
-| 16 | [全排列 / 第 k 个排列 / 分割回文串（回溯）](topics-detail.md#al-permutation) | 4 | 0 | 1 | 3 | 字节（网页1/面灵3） | ⬜ 未开始 |
-| 17 | [红黑树：规则、复杂度、与哈希表/AVL 的取舍](topics-detail.md#al-rbtree) | 3 | 1 | 0 | 2 | 字节（面灵2）、腾讯（原题1） | ⬜ 未开始 |
-| 18 | [括号类：有效括号 / 最长有效括号 / 括号生成](topics-detail.md#al-bracket) | 3 | 1 | 0 | 2 | 字节（原题1/面灵2） | ⬜ 未开始 |
-| 19 | [LC 206 反转链表（递归 + 迭代）](topics-detail.md#al-reverse-list) | 3 | 1 | 0 | 2 | 字节（面灵2）、未注明（原题1） | ⬜ 未开始 |
-| 20 | [树的子结构（剑指 26）](topics-detail.md#al-subtree) | 3 | 1 | 1 | 1 | 字节（原题1/网页1/面灵1） | ⬜ 未开始 |
-| 21 | [LC 2 / 445 两数相加](topics-detail.md#al-addtwo) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 22 | [有向图判环 / 服务循环依赖检测](topics-detail.md#al-graph) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 23 | [超运算 / 大数字符串模拟](topics-detail.md#al-hyperop) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 24 | [LC 236 二叉树最近公共祖先](topics-detail.md#al-lca) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 25 | [LC 300 最长递增子序列](topics-detail.md#al-lis) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 26 | [日志 / 数组频次统计（O(n)）](topics-detail.md#al-logcount) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 27 | [合并有序链表（LC 21 / 23）](topics-detail.md#al-merge-list) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 28 | [数字与字符串互转（符号、小数）](topics-detail.md#al-num2str) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 29 | [LC 31 下一个排列](topics-detail.md#al-other-ml-byte-q284) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 30 | [排序算法与快排](topics-detail.md#al-sort) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
-| 31 | [LC 169 多数元素](topics-detail.md#al-majority) | 2 | 1 | 0 | 1 | 字节（面灵1）、未注明（原题1） | ⬜ 未开始 |
-| 32 | [旋转排序数组二分（LC 33 / 153）](topics-detail.md#al-binsearch) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 33 | [网格路径计数（LC 62 不同路径）](topics-detail.md#al-dp-grid) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 34 | [两个降序数组找第 K 大（LC 4 变体）](topics-detail.md#al-kth) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 35 | [质数：LC 204 计数质数 / 求第 n 个素数](topics-detail.md#al-other-ml-byte-q287) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 36 | [LC 437 路径总和 III](topics-detail.md#al-other-ml-byte-q296) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 37 | [不调库实现洗牌（Fisher-Yates）](topics-detail.md#al-shuffle) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 38 | [LC 88 合并两个有序数组](topics-detail.md#al-merge-array) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
-| 39 | [一个非 hot100 哈希表相关的](topics-detail.md#al-other-exp-009-q25) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
-| 40 | [LC 3195 包含所有 1 的最小面积矩形](topics-detail.md#al-other-ml-byte-q298) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 41 | [LC 108 有序数组转高度平衡 BST](topics-detail.md#al-other-ml-byte-q299) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 42 | [LC 543 二叉树的直径](topics-detail.md#al-other-ml-byte-q300) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 43 | [LC 45 跳跃游戏 II](topics-detail.md#al-other-ml-byte-q301) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 44 | [LC 253 会议室 II](topics-detail.md#al-other-ml-byte-q309) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 45 | [LC 867 矩阵转置](topics-detail.md#al-other-ml-byte-q310) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 46 | [LC 5 变形：输出所有最长回文子串](topics-detail.md#al-other-ml-byte-q312) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 47 | [LC 127 单词接龙](topics-detail.md#al-other-ml-byte-q313) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 48 | [LC 287 寻找重复数](topics-detail.md#al-other-ml-byte-q314) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 49 | [求二叉树的第二大节点](topics-detail.md#al-other-ml-byte-q318) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 50 | [LC 221 最大正方形](topics-detail.md#al-other-ml-byte-q319) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 51 | [十六进制大数相乘](topics-detail.md#al-other-ml-byte-q320) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 52 | [LC 739 每日温度 / 下一个更大元素（单调栈）](topics-detail.md#al-other-ml-byte-q325) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 53 | [用 rand10 实现 rand7（类 LC 470）](topics-detail.md#al-other-ml-byte-q331) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 54 | [嵌套 JSON 合并时，如何定义冲突与列表处理规则？](topics-detail.md#al-other-web-byte-038-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 55 | [嵌套重复串展开后再压缩，应怎样定义两阶段算法？](topics-detail.md#al-other-web-byte-183-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 56 | [LC 42 接雨水](topics-detail.md#al-trap) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
-| 57 | [前缀树（LC 208）](topics-detail.md#al-trie) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 1 | [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 26 | 1 | 2 | 23 | 字节（网页2/面灵9）、腾讯（原题1/面灵12）、百度（面灵2） | ⬜ 未开始 |
+| 2 | [链表基础：判环、倒数第 K 个、相交、设计链表](topics-detail.md#al-linkedlist) | 21 | 0 | 2 | 19 | 字节（网页2/面灵7）、腾讯（面灵11）、百度（面灵1） | ⬜ 未开始 |
+| 3 | [滑动窗口：无重复最长子串及变体](topics-detail.md#al-window) | 19 | 0 | 2 | 17 | 字节（网页2/面灵9）、腾讯（面灵6）、百度（面灵2） | ⬜ 未开始 |
+| 4 | [数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS](topics-detail.md#al-ds-basic) | 18 | 2 | 0 | 16 | 字节（原题2/面灵10）、腾讯（面灵6） | ⬜ 未开始 |
+| 5 | [Top K / 第 K 大 / 前 K 高频](topics-detail.md#al-topk) | 12 | 1 | 3 | 8 | 字节（网页3/面灵3）、腾讯（原题1/面灵4）、百度（面灵1） | ⬜ 未开始 |
+| 6 | [LC 206 反转链表（递归 + 迭代）](topics-detail.md#al-reverse-list) | 11 | 1 | 0 | 10 | 字节（面灵3）、腾讯（面灵5）、百度（面灵2）、未注明（原题1） | ⬜ 未开始 |
+| 7 | [排序算法与快排](topics-detail.md#al-sort) | 11 | 0 | 0 | 11 | 字节（面灵3）、腾讯（面灵4）、百度（面灵4） | ⬜ 未开始 |
+| 8 | [二叉树层序遍历 / 右视图](topics-detail.md#al-levelorder) | 10 | 1 | 1 | 8 | 字节（原题1/网页1/面灵5）、腾讯（面灵2）、百度（面灵1） | ⬜ 未开始 |
+| 9 | [K 个一组翻转链表（LC 25）](topics-detail.md#al-reverse-k) | 10 | 1 | 1 | 8 | 字节（原题1/网页1/面灵7）、百度（面灵1） | ⬜ 未开始 |
+| 10 | [红黑树：规则、复杂度、与哈希表/AVL 的取舍](topics-detail.md#al-rbtree) | 9 | 1 | 0 | 8 | 字节（面灵2）、腾讯（原题1/面灵3）、百度（面灵3） | ⬜ 未开始 |
+| 11 | [合并有序链表（LC 21 / 23）](topics-detail.md#al-merge-list) | 8 | 0 | 1 | 7 | 字节（网页1/面灵2）、腾讯（面灵2）、百度（面灵3） | ⬜ 未开始 |
+| 12 | [最大子数组和 / 乘积最大子数组（LC 53 / 152）](topics-detail.md#al-maxsub) | 8 | 1 | 1 | 6 | 字节（网页1/面灵5）、腾讯（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 13 | [全排列 / 第 k 个排列 / 分割回文串（回溯）](topics-detail.md#al-permutation) | 7 | 0 | 1 | 6 | 字节（网页1/面灵3）、腾讯（面灵2）、百度（面灵1） | ⬜ 未开始 |
+| 14 | [题目未公开的现场算法题](topics-detail.md#al-unknown) | 7 | 0 | 0 | 7 | 字节（面灵6）、腾讯（面灵1） | ⬜ 未开始 |
+| 15 | [用栈实现队列 / 最小(大)栈](topics-detail.md#al-stack-queue) | 6 | 0 | 0 | 6 | 字节（面灵5）、腾讯（面灵1） | ⬜ 未开始 |
+| 16 | [LC 200 岛屿数量](topics-detail.md#al-island) | 6 | 0 | 0 | 6 | 字节（面灵6） | ⬜ 未开始 |
+| 17 | [有向图判环 / 服务循环依赖检测](topics-detail.md#al-graph) | 5 | 0 | 1 | 4 | 字节（网页1/面灵2）、腾讯（面灵1）、百度（面灵1） | ⬜ 未开始 |
+| 18 | [LC 198 打家劫舍](topics-detail.md#al-rob) | 5 | 1 | 0 | 4 | 字节（面灵3）、腾讯（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 19 | [最长公共子序列 / 子串（输出具体序列）](topics-detail.md#al-lcs) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
+| 20 | [用给定数字组成 ≤ n 的最大数（类 LC 902）](topics-detail.md#al-maxnum) | 5 | 0 | 1 | 4 | 字节（网页1/面灵4） | ⬜ 未开始 |
+| 21 | [买卖股票系列（LC 121 / 123 / 188）](topics-detail.md#al-stock) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
+| 22 | [括号类：有效括号 / 最长有效括号 / 括号生成](topics-detail.md#al-bracket) | 4 | 1 | 0 | 3 | 字节（原题1/面灵2）、腾讯（面灵1） | ⬜ 未开始 |
+| 23 | [网格路径计数（LC 62 不同路径）](topics-detail.md#al-dp-grid) | 4 | 0 | 1 | 3 | 字节（网页1/面灵1）、腾讯（面灵2） | ⬜ 未开始 |
+| 24 | [超运算 / 大数字符串模拟](topics-detail.md#al-hyperop) | 4 | 0 | 1 | 3 | 字节（网页1/面灵2）、腾讯（面灵1） | ⬜ 未开始 |
+| 25 | [LC 300 最长递增子序列](topics-detail.md#al-lis) | 4 | 0 | 0 | 4 | 字节（面灵3）、百度（面灵1） | ⬜ 未开始 |
+| 26 | [日志 / 数组频次统计（O(n)）](topics-detail.md#al-logcount) | 4 | 0 | 1 | 3 | 字节（网页1/面灵2）、腾讯（面灵1） | ⬜ 未开始 |
+| 27 | [数字与字符串互转（符号、小数）](topics-detail.md#al-num2str) | 4 | 0 | 1 | 3 | 字节（网页1/面灵2）、腾讯（面灵1） | ⬜ 未开始 |
+| 28 | [树的子结构（剑指 26）](topics-detail.md#al-subtree) | 3 | 1 | 1 | 1 | 字节（原题1/网页1/面灵1） | ⬜ 未开始 |
+| 29 | [LC 2 / 445 两数相加](topics-detail.md#al-addtwo) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
+| 30 | [LC 236 二叉树最近公共祖先](topics-detail.md#al-lca) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
+| 31 | [LC 31 下一个排列](topics-detail.md#al-other-ml-byte-q284) | 3 | 0 | 0 | 3 | 字节（面灵3） | ⬜ 未开始 |
+| 32 | [找数组中重复的元素 / 数组去重](topics-detail.md#al-other-ml-tx-q242) | 3 | 0 | 0 | 3 | 腾讯（面灵3） | ⬜ 未开始 |
+| 33 | [LC 88 合并两个有序数组](topics-detail.md#al-merge-array) | 2 | 1 | 0 | 1 | 字节（原题1）、腾讯（面灵1） | ⬜ 未开始 |
+| 34 | [LC 42 接雨水](topics-detail.md#al-trap) | 2 | 0 | 1 | 1 | 字节（网页1）、百度（面灵1） | ⬜ 未开始 |
+| 35 | [LC 169 多数元素](topics-detail.md#al-majority) | 2 | 1 | 0 | 1 | 字节（面灵1）、未注明（原题1） | ⬜ 未开始 |
+| 36 | [旋转排序数组二分（LC 33 / 153）](topics-detail.md#al-binsearch) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
+| 37 | [两个降序数组找第 K 大（LC 4 变体）](topics-detail.md#al-kth) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
+| 38 | [质数：LC 204 计数质数 / 求第 n 个素数](topics-detail.md#al-other-ml-byte-q287) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
+| 39 | [LC 437 路径总和 III](topics-detail.md#al-other-ml-byte-q296) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
+| 40 | [大数相乘（LC 43 字符串相乘）](topics-detail.md#al-other-ml-tx-q244) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 41 | [IP 地址（加端口）转无符号整数](topics-detail.md#al-other-ml-tx-q246) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 42 | [用随机数等概率抽样（rand16 从 30 万人中抽 1 万、rand5 实现 …](topics-detail.md#al-other-ml-tx-q247) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 43 | [KMP / 字符串匹配](topics-detail.md#al-other-ml-tx-q249) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 44 | [不调库实现洗牌（Fisher-Yates）](topics-detail.md#al-shuffle) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
+| 45 | [一个非 hot100 哈希表相关的](topics-detail.md#al-other-exp-009-q25) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
+| 46 | [数组中 3 个数只出现一次、其余出现两次，找出这 3 个数](topics-detail.md#al-other-ml-bd-q201) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 47 | [微信红包随机分配算法（每人概率均等）](topics-detail.md#al-other-ml-bd-q202) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 48 | [LC 24 两两交换链表节点](topics-detail.md#al-other-ml-bd-q203) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 49 | [LC 15 三数之和](topics-detail.md#al-other-ml-bd-q204) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 50 | [二分查找](topics-detail.md#al-other-ml-bd-q205) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 51 | [有序数组中统计 k 出现的次数（LC 34）](topics-detail.md#al-other-ml-bd-q208) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 52 | [LC 54 螺旋矩阵（变体：反向）](topics-detail.md#al-other-ml-bd-q210) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 53 | [马走日最短步数（BFS）](topics-detail.md#al-other-ml-bd-q212) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 54 | [3 个协程交替打印 1 到 100](topics-detail.md#al-other-ml-bd-q213) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 55 | [用条件变量实现线程安全的生产者-消费者队列](topics-detail.md#al-other-ml-bd-q214) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 56 | [笔试：反复删除相邻 01/10 能否清空二进制串](topics-detail.md#al-other-ml-bd-q215) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 57 | [笔试：矩阵中被城墙完全围住的村庄数](topics-detail.md#al-other-ml-bd-q216) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 58 | [笔试：B 进制第 K 个长度为 L 的回文串](topics-detail.md#al-other-ml-bd-q217) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 59 | [笔试：至多升级 K 条边的最大瓶颈带宽](topics-detail.md#al-other-ml-bd-q218) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 60 | [求正整数二进制中 1 的个数](topics-detail.md#al-other-ml-bd-q221) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 61 | [块存储中实现 read(offset, length)（C++）](topics-detail.md#al-other-ml-bd-q223) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 62 | [LC 3195 包含所有 1 的最小面积矩形](topics-detail.md#al-other-ml-byte-q298) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 63 | [LC 108 有序数组转高度平衡 BST](topics-detail.md#al-other-ml-byte-q299) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 64 | [LC 543 二叉树的直径](topics-detail.md#al-other-ml-byte-q300) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 65 | [LC 45 跳跃游戏 II](topics-detail.md#al-other-ml-byte-q301) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 66 | [LC 253 会议室 II](topics-detail.md#al-other-ml-byte-q309) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 67 | [LC 867 矩阵转置](topics-detail.md#al-other-ml-byte-q310) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 68 | [LC 5 变形：输出所有最长回文子串](topics-detail.md#al-other-ml-byte-q312) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 69 | [LC 127 单词接龙](topics-detail.md#al-other-ml-byte-q313) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 70 | [LC 287 寻找重复数](topics-detail.md#al-other-ml-byte-q314) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 71 | [求二叉树的第二大节点](topics-detail.md#al-other-ml-byte-q318) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 72 | [LC 221 最大正方形](topics-detail.md#al-other-ml-byte-q319) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 73 | [十六进制大数相乘](topics-detail.md#al-other-ml-byte-q320) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 74 | [LC 739 每日温度 / 下一个更大元素（单调栈）](topics-detail.md#al-other-ml-byte-q325) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 75 | [用 rand10 实现 rand7（类 LC 470）](topics-detail.md#al-other-ml-byte-q331) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 76 | [LC 5 变形：输出所有最长回文子串](topics-detail.md#al-other-ml-byte-u24) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 77 | [可被三整除的最大和](topics-detail.md#al-other-ml-tx-q255) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 78 | [字符串压缩与解压（aaabbbc→a3b3c）](topics-detail.md#al-other-ml-tx-q256) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 79 | [两个线程交替打印奇偶数](topics-detail.md#al-other-ml-tx-q257) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 80 | [文件读写与 HTTP 请求解析小题（写文件再读取求和、请求 URL 解析 JSO…](topics-detail.md#al-other-ml-tx-q258) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 81 | [矩阵对角线 Z 字形遍历](topics-detail.md#al-other-ml-tx-q259) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 82 | [人口最多的年份（差分数组）](topics-detail.md#al-other-ml-tx-q260) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 83 | [每日温度（单调栈）](topics-detail.md#al-other-ml-tx-q261) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 84 | [字符串解码变体（额外处理 \| 分隔符）](topics-detail.md#al-other-ml-tx-q264) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 85 | [快速幂取模（O(log n)）](topics-detail.md#al-other-ml-tx-q265) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 86 | [N 个有序数组多路归并（堆里只放 N 个头元素）](topics-detail.md#al-other-ml-tx-q266) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 87 | [实现 BitMap 的 Get/Set/Delete](topics-detail.md#al-other-ml-tx-q268) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 88 | [有序数组中查找 target 的第一个和最后一个位置](topics-detail.md#al-other-ml-tx-q271) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 89 | [二叉树的最大路径和](topics-detail.md#al-other-ml-tx-q272) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 90 | [数组中只出现一次的数（其余出现 k 次）](topics-detail.md#al-other-ml-tx-q278) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 91 | [数组中能组成三角形的三元组个数](topics-detail.md#al-other-ml-tx-q279) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 92 | [最短路径；俄罗斯套娃信封（LC 354）](topics-detail.md#al-other-ml-tx-q281) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 93 | [树的最长路径（直径）](topics-detail.md#al-other-ml-tx-q283) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 94 | [顺时针打印矩阵](topics-detail.md#al-other-ml-tx-q285) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 95 | [任务调度器](topics-detail.md#al-other-ml-tx-q286) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 96 | [LC 162 寻找峰值（二分）](topics-detail.md#al-other-ml-tx-q289) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 97 | [设计快照数组](topics-detail.md#al-other-ml-tx-q291) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 98 | [判断两个压缩字符串（如 2a3b）是否相等](topics-detail.md#al-other-ml-tx-q294) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 99 | [二维递增矩阵中查找元素](topics-detail.md#al-other-ml-tx-q295) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 100 | [二叉搜索树节点间的最小差值](topics-detail.md#al-other-ml-tx-q296) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 101 | [LC 56 合并区间](topics-detail.md#al-other-ml-tx-q297) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 102 | [LC 402 移掉 K 位数字](topics-detail.md#al-other-ml-tx-q298) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 103 | [LC 233 数字 1 的个数](topics-detail.md#al-other-ml-tx-q300) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 104 | [柱状图中最大的矩形](topics-detail.md#al-other-ml-tx-q302) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 105 | [比特翻转](topics-detail.md#al-other-ml-tx-q303) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 106 | [原地删除字符串中的空格并计数](topics-detail.md#al-other-ml-tx-q304) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 107 | [嵌套 JSON 合并时，如何定义冲突与列表处理规则？](topics-detail.md#al-other-web-byte-038-q02) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 108 | [嵌套重复串展开后再压缩，应怎样定义两阶段算法？](topics-detail.md#al-other-web-byte-183-q01) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 109 | [前缀树（LC 208）](topics-detail.md#al-trie) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
 
 ### 其他
 
 | # | 知识点 | 合计 | 原题场次 | 网页篇数 | 面灵题次 | 涉及公司 | 状态 |
 |---:|---|---:|---:|---:|---:|---|---|
-| 1 | [HR / 行为面：背景、到岗、语言、求职动机、自我评价](topics-detail.md#ot-hr) | 86 | 2 | 2 | 82 | 字节（原题1/网页2/面灵82）、未注明（原题1） | ⬜ 未开始 |
-| 2 | [Go 八股：GMP、GC、channel、slice、context、pprof](topics-detail.md#ot-go) | 18 | 1 | 6 | 11 | 字节（网页6/面灵11）、未注明（原题1） | ⬜ 未开始 |
-| 3 | [C++ 八股](topics-detail.md#ot-cpp) | 18 | 0 | 2 | 16 | 字节（网页2/面灵16） | ⬜ 未开始 |
-| 4 | [学习方法：怎么学新技术、最近在学什么](topics-detail.md#ot-learning) | 13 | 2 | 0 | 11 | 字节（面灵11）、未注明（原题2） | ⬜ 未开始 |
-| 5 | [自我介绍](topics-detail.md#ot-intro) | 6 | 6 | 0 | 0 | 字节（原题3）、未注明（原题3） | ⬜ 未开始 |
-| 6 | [实时数据链路 / ClickHouse / 时序数据库](topics-detail.md#ot-olap) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
-| 7 | [反问](topics-detail.md#ot-reverse) | 4 | 4 | 0 | 0 | 字节（原题2）、未注明（原题2） | ⬜ 未开始 |
-| 8 | [智力 / 概率题](topics-detail.md#ot-brain) | 4 | 1 | 0 | 3 | 字节（原题1/面灵3） | ⬜ 未开始 |
-| 9 | [现场代码审查 / 重构](topics-detail.md#ot-cr) | 3 | 0 | 1 | 2 | 字节（网页1/面灵2） | ⬜ 未开始 |
-| 10 | [Git 与 CI/CD](topics-detail.md#ot-git) | 2 | 0 | 0 | 2 | 字节（面灵2） | ⬜ 未开始 |
-| 11 | [SOLID 原则](topics-detail.md#ot-solid) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 12 | [Spark 数据倾斜](topics-detail.md#ot-spark) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
-| 13 | [英语水平](topics-detail.md#ot-english) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
-| 14 | [APScheduler 是什么](topics-detail.md#ot-misc-ml-byte-q264) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 15 | [了解编译原理吗](topics-detail.md#ot-misc-ml-byte-q266) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 16 | [JVM 了解吗（原文作“JEV”）](topics-detail.md#ot-misc-ml-byte-q273) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
-| 17 | [资源访问鉴权（越权校验）](topics-detail.md#ot-security) | 1 | 0 | 1 | 0 | 字节（网页1） | ⬜ 未开始 |
+| 1 | [HR / 行为面：背景、到岗、语言、求职动机、自我评价](topics-detail.md#ot-hr) | 146 | 2 | 2 | 142 | 字节（原题1/网页2/面灵85）、腾讯（面灵31）、百度（面灵26）、未注明（原题1） | ⬜ 未开始 |
+| 2 | [C++ 八股](topics-detail.md#ot-cpp) | 61 | 0 | 2 | 59 | 字节（网页2/面灵16）、腾讯（面灵33）、百度（面灵10） | ⬜ 未开始 |
+| 3 | [Go 八股：GMP、GC、channel、slice、context、pprof](topics-detail.md#ot-go) | 51 | 1 | 6 | 44 | 字节（网页6/面灵11）、腾讯（面灵20）、百度（面灵13）、未注明（原题1） | ⬜ 未开始 |
+| 4 | [学习方法：怎么学新技术、最近在学什么](topics-detail.md#ot-learning) | 21 | 2 | 0 | 19 | 字节（面灵11）、腾讯（面灵8）、未注明（原题2） | ⬜ 未开始 |
+| 5 | [Git 与 CI/CD](topics-detail.md#ot-git) | 7 | 0 | 0 | 7 | 字节（面灵2）、腾讯（面灵3）、百度（面灵2） | ⬜ 未开始 |
+| 6 | [智力 / 概率题](topics-detail.md#ot-brain) | 6 | 1 | 0 | 5 | 字节（原题1/面灵3）、腾讯（面灵2） | ⬜ 未开始 |
+| 7 | [自我介绍](topics-detail.md#ot-intro) | 6 | 6 | 0 | 0 | 字节（原题3）、未注明（原题3） | ⬜ 未开始 |
+| 8 | [现场代码审查 / 重构](topics-detail.md#ot-cr) | 5 | 0 | 1 | 4 | 字节（网页1/面灵2）、腾讯（面灵1）、百度（面灵1） | ⬜ 未开始 |
+| 9 | [资源访问鉴权（越权校验）](topics-detail.md#ot-security) | 5 | 0 | 1 | 4 | 字节（网页1）、腾讯（面灵1）、百度（面灵3） | ⬜ 未开始 |
+| 10 | [实时数据链路 / ClickHouse / 时序数据库](topics-detail.md#ot-olap) | 5 | 0 | 2 | 3 | 字节（网页2/面灵3） | ⬜ 未开始 |
+| 11 | [反问](topics-detail.md#ot-reverse) | 4 | 4 | 0 | 0 | 字节（原题2）、未注明（原题2） | ⬜ 未开始 |
+| 12 | [位运算与编码基础：原码反码补码、不用取余判奇偶、为什么用十六进制](topics-detail.md#ot-misc-ml-tx-q224) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 13 | [了解哪些大数据组件（HDFS NameNode 的 fsimage 与 edit…](topics-detail.md#ot-misc-ml-tx-q226) | 2 | 0 | 0 | 2 | 腾讯（面灵2） | ⬜ 未开始 |
+| 14 | [SOLID 原则](topics-detail.md#ot-solid) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
+| 15 | [Spark 数据倾斜](topics-detail.md#ot-spark) | 2 | 0 | 1 | 1 | 字节（网页1/面灵1） | ⬜ 未开始 |
+| 16 | [英语水平](topics-detail.md#ot-english) | 1 | 1 | 0 | 0 | 字节（原题1） | ⬜ 未开始 |
+| 17 | [密码学实现“五人中至少三人签名才通过”](topics-detail.md#ot-misc-ml-bd-q190) | 1 | 0 | 0 | 1 | 百度（面灵1） | ⬜ 未开始 |
+| 18 | [APScheduler 是什么](topics-detail.md#ot-misc-ml-byte-q264) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 19 | [了解编译原理吗](topics-detail.md#ot-misc-ml-byte-q266) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 20 | [JVM 了解吗（原文作“JEV”）](topics-detail.md#ot-misc-ml-byte-q273) | 1 | 0 | 0 | 1 | 字节（面灵1） | ⬜ 未开始 |
+| 21 | [FastAPI 是什么、主要做什么](topics-detail.md#ot-misc-ml-tx-q086) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 22 | [传统搜索引擎和推荐系统（协同过滤）怎么实现](topics-detail.md#ot-misc-ml-tx-q229) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 23 | [游戏里的衰减函数怎么写，游戏引擎如何实现这类功能](topics-detail.md#ot-misc-ml-tx-q231) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 24 | [Nginx 和 Tomcat 在项目中分别起什么作用](topics-detail.md#ot-misc-ml-tx-q232) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 25 | [除限流、IP 限制外还如何防 DDoS](topics-detail.md#ot-misc-ml-tx-q233) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 26 | [OpenCL 底层原理](topics-detail.md#ot-misc-ml-tx-q234) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
+| 27 | [前端基础：React Diff 算法、Vue、JS 原型链、读 JS 代码猜输出](topics-detail.md#ot-misc-ml-tx-q236) | 1 | 0 | 0 | 1 | 腾讯（面灵1） | ⬜ 未开始 |
 
 ## 按公司看
 
 字节的数据量远大于其他公司，下面分开列，方便看非字节面经问了什么。
 
+### 腾讯：面灵腾讯后端题单（69 篇），面灵题次前 40
+
+| # | 知识点 | 分类 | 腾讯面灵题次 | 全库合计 | 状态 |
+|---:|---|---|---:|---:|---|
+| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 36 | 85 | ⬜ 未开始 |
+| 2 | [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 30 | 103 | ⬜ 未开始 |
+| 3 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 25 | 51 | ⬜ 未开始 |
+| 4 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | AI Agent | 16 | 48 | ⬜ 未开始 |
+| 5 | [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 15 | 69 | ⬜ 未开始 |
+| 6 | [TCP 四次挥手、TIME_WAIT](topics-detail.md#nw-wave) | 网络 | 15 | 26 | ⬜ 未开始 |
+| 7 | [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 14 | 66 | ⬜ 未开始 |
+| 8 | [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 分布式 | 14 | 42 | ⬜ 未开始 |
+| 9 | [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 14 | 30 | ⬜ 未开始 |
+| 10 | [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 13 | 62 | ⬜ 未开始 |
+| 11 | [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 项目 | 13 | 55 | ⬜ 未开始 |
+| 12 | [RPC 框架、注册发现、负载均衡、一致性哈希、序列化](topics-detail.md#ds-rpc) | 分布式 | 13 | 43 | ⬜ 未开始 |
+| 13 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 13 | 42 | ⬜ 未开始 |
+| 14 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 13 | 41 | ⬜ 未开始 |
+| 15 | [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 13 | 39 | ⬜ 未开始 |
+| 16 | [项目动机、商业化、与竞品/通用 AI 对比](topics-detail.md#pj-why) | 项目 | 13 | 31 | ⬜ 未开始 |
+| 17 | [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 分布式 | 12 | 46 | ⬜ 未开始 |
+| 18 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | JVM | 12 | 33 | ⬜ 未开始 |
+| 19 | [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 网络 | 12 | 28 | ⬜ 未开始 |
+| 20 | [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 算法 | 12 | 26 | ⬜ 未开始 |
+| 21 | [HTTPS / TLS 握手 / 版本协商（ALPN）](topics-detail.md#nw-https) | 网络 | 12 | 25 | ⬜ 未开始 |
+| 22 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 11 | 48 | ⬜ 未开始 |
+| 23 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 分布式 | 11 | 38 | ⬜ 未开始 |
+| 24 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 11 | 34 | ⬜ 未开始 |
+| 25 | [慢查询定位与优化（EXPLAIN、执行计划）](topics-detail.md#db-slow) | MySQL | 11 | 33 | ⬜ 未开始 |
+| 26 | [ReAct / Plan-Execute：循环、终止条件、防死循环](topics-detail.md#ag-react) | AI Agent | 11 | 32 | ⬜ 未开始 |
+| 27 | [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | OS | 11 | 27 | ⬜ 未开始 |
+| 28 | [运行时数据区 / 对象创建 / JNI](topics-detail.md#jvm-memory) | JVM | 11 | 24 | ⬜ 未开始 |
+| 29 | [链表基础：判环、倒数第 K 个、相交、设计链表](topics-detail.md#al-linkedlist) | 算法 | 11 | 21 | ⬜ 未开始 |
+| 30 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 10 | 37 | ⬜ 未开始 |
+| 31 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 10 | 33 | ⬜ 未开始 |
+| 32 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 10 | 30 | ⬜ 未开始 |
+| 33 | [LLM 基础：下一个词预测、注意力、Prefill/Decode、幻觉、蒸馏](topics-detail.md#ag-llm-basic) | AI Agent | 10 | 24 | ⬜ 未开始 |
+| 34 | [ZSet 与跳表](topics-detail.md#rd-zset) | Redis | 9 | 25 | ⬜ 未开始 |
+| 35 | [向量检索原理：相似度、HNSW/IVF、Embedding 选型](topics-detail.md#ag-vector) | AI Agent | 9 | 15 | ⬜ 未开始 |
+| 36 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 8 | 38 | ⬜ 未开始 |
+| 37 | [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | Redis | 8 | 36 | ⬜ 未开始 |
+| 38 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | MySQL | 8 | 28 | ⬜ 未开始 |
+| 39 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 8 | 27 | ⬜ 未开始 |
+| 40 | [项目里缓存/线程池/锁/MQ 的作用与前后对比](topics-detail.md#pj-middleware) | 项目 | 8 | 26 | ⬜ 未开始 |
+
+### 百度：面灵百度后端题单（53 篇），面灵题次前 40
+
+| # | 知识点 | 分类 | 百度面灵题次 | 全库合计 | 状态 |
+|---:|---|---|---:|---:|---|
+| 1 | [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 17 | 85 | ⬜ 未开始 |
+| 2 | [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 14 | 62 | ⬜ 未开始 |
+| 3 | [Linux 容器：Docker 隔离、文件共享、K8s](topics-detail.md#os-container) | OS | 13 | 18 | ⬜ 未开始 |
+| 4 | [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 11 | 66 | ⬜ 未开始 |
+| 5 | [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 11 | 51 | ⬜ 未开始 |
+| 6 | [线程池：参数、提交流程、队列、拒绝策略、调优](topics-detail.md#cc-threadpool) | 并发 | 11 | 36 | ⬜ 未开始 |
+| 7 | [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 11 | 33 | ⬜ 未开始 |
+| 8 | [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 10 | 37 | ⬜ 未开始 |
+| 9 | [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | OS | 10 | 27 | ⬜ 未开始 |
+| 10 | [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 9 | 103 | ⬜ 未开始 |
+| 11 | [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 9 | 38 | ⬜ 未开始 |
+| 12 | [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 9 | 34 | ⬜ 未开始 |
+| 13 | [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | MySQL | 9 | 27 | ⬜ 未开始 |
+| 14 | [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | OS | 9 | 20 | ⬜ 未开始 |
+| 15 | [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 8 | 48 | ⬜ 未开始 |
+| 16 | [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 网络 | 8 | 28 | ⬜ 未开始 |
+| 17 | [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | Java基础 | 8 | 25 | ⬜ 未开始 |
+| 18 | [MCP / Skill / Function Call / A2A / Workflow 的区别与选型](topics-detail.md#ag-mcp-skill) | AI Agent | 7 | 48 | ⬜ 未开始 |
+| 19 | [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 7 | 41 | ⬜ 未开始 |
+| 20 | [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 分布式 | 7 | 36 | ⬜ 未开始 |
+| 21 | [OOM、内存泄漏、Full GC 频繁、线上排查](topics-detail.md#jvm-tuning) | JVM | 7 | 33 | ⬜ 未开始 |
+| 22 | [项目动机、商业化、与竞品/通用 AI 对比](topics-detail.md#pj-why) | 项目 | 7 | 31 | ⬜ 未开始 |
+| 23 | [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 7 | 30 | ⬜ 未开始 |
+| 24 | [分布式事务：TCC / Saga / 消息最终一致](topics-detail.md#ds-tx) | 分布式 | 7 | 29 | ⬜ 未开始 |
+| 25 | [redo / undo / binlog 与两阶段提交](topics-detail.md#db-log) | MySQL | 7 | 28 | ⬜ 未开始 |
+| 26 | [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 7 | 27 | ⬜ 未开始 |
+| 27 | [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | MySQL | 7 | 23 | ⬜ 未开始 |
+| 28 | [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 6 | 69 | ⬜ 未开始 |
+| 29 | [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 6 | 42 | ⬜ 未开始 |
+| 30 | [分布式锁：Redis/ZK 实现、续期、RedLock 边界](topics-detail.md#ds-lock) | 分布式 | 6 | 38 | ⬜ 未开始 |
+| 31 | [HTTPS / TLS 握手 / 版本协商（ALPN）](topics-detail.md#nw-https) | 网络 | 6 | 25 | ⬜ 未开始 |
+| 32 | [Harness / Agent Runtime：职责、自研 vs 框架](topics-detail.md#ag-harness) | AI Agent | 6 | 24 | ⬜ 未开始 |
+| 33 | [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | OS | 6 | 20 | ⬜ 未开始 |
+| 34 | [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 6 | 19 | ⬜ 未开始 |
+| 35 | [工具调用机制：谁决定、并行/串行、选错工具、工具多时准确率](topics-detail.md#ag-tool) | AI Agent | 6 | 18 | ⬜ 未开始 |
+| 36 | [synchronized 原理、锁升级、与 ReentrantLock 对比](topics-detail.md#cc-sync) | 并发 | 6 | 17 | ⬜ 未开始 |
+| 37 | [多 Agent：必要性、分工、通信、上下文传递](topics-detail.md#ag-multi) | AI Agent | 6 | 17 | ⬜ 未开始 |
+| 38 | [网络分层、协议栈收发、ARP、抓包、跨网关寻址](topics-detail.md#nw-osi) | 网络 | 6 | 15 | ⬜ 未开始 |
+| 39 | [HTTP 报文、方法、状态码、GET vs POST](topics-detail.md#nw-http-basic) | 网络 | 6 | 14 | ⬜ 未开始 |
+| 40 | [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 项目 | 5 | 55 | ⬜ 未开始 |
+
 ### 腾讯（EXP-005，腾讯 IEG 后端一面，22 题）
 
 | 知识点 | 分类 | 该公司原题场次 | 全库合计 |
 |---|---|---:|---:|
-| [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 1 | 29 |
-| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 1 | 22 |
-| [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 1 | 22 |
-| [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | MySQL | 1 | 14 |
-| [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 1 | 14 |
-| [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 1 | 13 |
-| [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 1 | 12 |
-| [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 算法 | 1 | 11 |
-| [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 1 | 10 |
-| [虚拟线程：原理、Pinning、适用场景](topics-detail.md#cc-vthread) | 并发 | 1 | 8 |
-| [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | OS | 1 | 7 |
-| [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 分布式 | 1 | 6 |
-| [Top K / 第 K 大 / 前 K 高频](topics-detail.md#al-topk) | 算法 | 1 | 6 |
-| [死锁：必要条件、避免、检测](topics-detail.md#os-deadlock) | OS | 1 | 6 |
-| [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | OS | 1 | 6 |
-| [红黑树：规则、复杂度、与哈希表/AVL 的取舍](topics-detail.md#al-rbtree) | 算法 | 1 | 3 |
-| [值传递 vs 引用传递](topics-detail.md#jb-pass) | Java基础 | 1 | 2 |
+| [进程 / 线程 / 协程，内核线程与用户线程](topics-detail.md#os-proc-thread) | OS | 1 | 51 |
+| [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 1 | 48 |
+| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 1 | 42 |
+| [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 1 | 33 |
+| [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 1 | 33 |
+| [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 1 | 30 |
+| [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 1 | 30 |
+| [IO 模型与多路复用：select / poll / epoll、ET/LT](topics-detail.md#os-io) | OS | 1 | 27 |
+| [LRU 缓存（含 TTL、线程安全）](topics-detail.md#al-lru) | 算法 | 1 | 26 |
+| [联合索引与最左前缀（含范围/排序场景）](topics-detail.md#db-composite) | MySQL | 1 | 20 |
+| [虚拟内存、进程地址空间、栈与堆](topics-detail.md#os-vm) | OS | 1 | 20 |
+| [死锁：必要条件、避免、检测](topics-detail.md#os-deadlock) | OS | 1 | 14 |
+| [Top K / 第 K 大 / 前 K 高频](topics-detail.md#al-topk) | 算法 | 1 | 12 |
+| [虚拟线程：原理、Pinning、适用场景](topics-detail.md#cc-vthread) | 并发 | 1 | 11 |
+| [红黑树：规则、复杂度、与哈希表/AVL 的取舍](topics-detail.md#al-rbtree) | 算法 | 1 | 9 |
+| [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 分布式 | 1 | 7 |
+| [值传递 vs 引用传递](topics-detail.md#jb-pass) | Java基础 | 1 | 4 |
 
 ### 公司未注明（EXP-001/002/004/010/012，共 149 题）
 
 | 知识点 | 分类 | 该公司原题场次 | 全库合计 |
 |---|---|---:|---:|
-| [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 4 | 63 |
-| [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 4 | 47 |
-| [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 3 | 40 |
-| [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 项目 | 3 | 36 |
+| [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 4 | 103 |
+| [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 4 | 69 |
+| [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 3 | 66 |
+| [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 项目 | 3 | 44 |
 | [自我介绍](topics-detail.md#ot-intro) | 其他 | 3 | 6 |
-| [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 项目 | 2 | 36 |
-| [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 2 | 34 |
-| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 2 | 22 |
-| [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | AI Agent | 2 | 18 |
-| [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | AI Agent | 2 | 17 |
-| [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 2 | 16 |
-| [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | MySQL | 2 | 14 |
-| [学习方法：怎么学新技术、最近在学什么](topics-detail.md#ot-learning) | 其他 | 2 | 13 |
-| [AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理](topics-detail.md#ag-ai-open) | AI Agent | 2 | 10 |
-| [Agent 中断恢复：重启、断网、取消、状态持久化](topics-detail.md#ag-recovery) | AI Agent | 2 | 10 |
+| [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 2 | 62 |
+| [指标口径、基线、测试条件](topics-detail.md#pj-metrics) | 项目 | 2 | 55 |
+| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 2 | 42 |
+| [上下文工程：超长上下文、压缩、滑窗/摘要、超大工具结果](topics-detail.md#ag-context) | AI Agent | 2 | 27 |
+| [MVCC 与 ReadView、快照读 vs 当前读](topics-detail.md#db-mvcc) | MySQL | 2 | 27 |
+| [Agent 记忆：短期/长期分层、存储、抽取、冲突、召回](topics-detail.md#ag-memory) | AI Agent | 2 | 26 |
+| [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 2 | 23 |
+| [学习方法：怎么学新技术、最近在学什么](topics-detail.md#ot-learning) | 其他 | 2 | 21 |
+| [AI 开放题：最近学的 AI 技术、行业方向、Codex/DeepSeek 等产品原理](topics-detail.md#ag-ai-open) | AI Agent | 2 | 17 |
+| [Agent 中断恢复：重启、断网、取消、状态持久化](topics-detail.md#ag-recovery) | AI Agent | 2 | 11 |
 | [反问](topics-detail.md#ot-reverse) | 其他 | 2 | 4 |
-| [HR / 行为面：背景、到岗、语言、求职动机、自我评价](topics-detail.md#ot-hr) | 其他 | 1 | 86 |
-| [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 1 | 31 |
-| [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 1 | 29 |
-| [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 分布式 | 1 | 29 |
-| [项目整体架构 / 按一次请求讲完整链路](topics-detail.md#pj-arch) | 项目 | 1 | 26 |
-| [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 分布式 | 1 | 24 |
-| [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 分布式 | 1 | 23 |
-| [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 1 | 22 |
-| [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 1 | 21 |
-| [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 1 | 21 |
+| [HR / 行为面：背景、到岗、语言、求职动机、自我评价](topics-detail.md#ot-hr) | 其他 | 1 | 146 |
+| [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 1 | 85 |
+| [Go 八股：GMP、GC、channel、slice、context、pprof](topics-detail.md#ot-go) | 其他 | 1 | 51 |
+| [隔离级别、并发问题、RR 与幻读](topics-detail.md#db-isolation) | MySQL | 1 | 48 |
+| [MQ 作用、选型、Kafka 架构与高性能](topics-detail.md#ds-mq-basic) | 分布式 | 1 | 46 |
+| [限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流）](topics-detail.md#ds-ratelimit) | 分布式 | 1 | 42 |
+| [缓存穿透 / 击穿 / 雪崩、布隆过滤器](topics-detail.md#rd-cache-problems) | Redis | 1 | 41 |
+| [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 1 | 39 |
+| [项目整体架构 / 按一次请求讲完整链路](topics-detail.md#pj-arch) | 项目 | 1 | 39 |
+| [HashMap 底层：结构、冲突、扩容、树化、2 的幂](topics-detail.md#jb-hashmap) | Java基础 | 1 | 38 |
+| [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 1 | 37 |
+| [秒杀：防超卖、一人一单、Redis 预扣与补偿](topics-detail.md#ds-seckill) | 分布式 | 1 | 36 |
+| [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 1 | 34 |
+| [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 1 | 33 |
+| [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 1 | 30 |
+| [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 1 | 30 |
+| [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 网络 | 1 | 28 |
+| [数据存储、表设计、数据规模](topics-detail.md#pj-data) | 项目 | 1 | 28 |
+| [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 1 | 27 |
+| [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | Java基础 | 1 | 25 |
+| [ZSet 与跳表](topics-detail.md#rd-zset) | Redis | 1 | 25 |
+| [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | AI Agent | 1 | 23 |
+| [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | Redis | 1 | 23 |
+| [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 1 | 22 |
+| [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 分布式 | 1 | 22 |
+| [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | MySQL | 1 | 21 |
+| [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | OS | 1 | 20 |
+| [持久化 RDB vs AOF](topics-detail.md#rd-persist) | Redis | 1 | 20 |
+| [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 1 | 19 |
+| [Lua 脚本原子性](topics-detail.md#rd-lua) | Redis | 1 | 19 |
+| [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 并发 | 1 | 18 |
+| [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 项目 | 1 | 18 |
+| [Linux 容器：Docker 隔离、文件共享、K8s](topics-detail.md#os-container) | OS | 1 | 18 |
+| [RAG 文档切块：chunk 大小、父子块、重叠、语义完整](topics-detail.md#ag-chunk) | AI Agent | 1 | 18 |
 | [混合检索：BM25 + 向量、RRF 融合、权重](topics-detail.md#ag-hybrid) | AI Agent | 1 | 18 |
-| [Go 八股：GMP、GC、channel、slice、context、pprof](topics-detail.md#ot-go) | 其他 | 1 | 18 |
-| [MySQL 锁：行/表/页锁、共享/排他、间隙锁/临键锁](topics-detail.md#db-locks) | MySQL | 1 | 17 |
-| [性能指标、RT 升高排查、监控、压测（P99）](topics-detail.md#ds-perf-monitor) | 分布式 | 1 | 17 |
-| [数据存储、表设计、数据规模](topics-detail.md#pj-data) | 项目 | 1 | 17 |
-| [Agent 评测：指标、评测集、LLM Judge、回归验证](topics-detail.md#ag-eval) | AI Agent | 1 | 15 |
-| [海量数据：Top K、超内存排序/统计、去重](topics-detail.md#ds-massive) | 分布式 | 1 | 15 |
-| [RAG 文档切块：chunk 大小、父子块、重叠、语义完整](topics-detail.md#ag-chunk) | AI Agent | 1 | 14 |
-| [GC：对象存活判定、回收算法、收集器（G1/CMS/ZGC）、STW](topics-detail.md#jvm-gc) | JVM | 1 | 14 |
-| [主从复制、哨兵、Cluster、槽迁移](topics-detail.md#rd-cluster) | Redis | 1 | 13 |
-| [大 Key / 热 Key 发现与治理](topics-detail.md#rd-bigkey) | Redis | 1 | 13 |
-| [ZSet 与跳表](topics-detail.md#rd-zset) | Redis | 1 | 13 |
-| [Redis 数据结构底层（SDS、Hash、Set、GEO）](topics-detail.md#rd-ds) | Redis | 1 | 12 |
-| [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 1 | 12 |
-| [ConcurrentHashMap 线程安全实现（JDK7/8）](topics-detail.md#jb-chm) | Java基础 | 1 | 12 |
-| [重复消费与消费幂等](topics-detail.md#ds-mq-dup) | 分布式 | 1 | 12 |
-| [异常、失败与边界场景兜底](topics-detail.md#pj-fallback) | 项目 | 1 | 12 |
-| [Redis 为什么快 / 线程模型 / IO 线程](topics-detail.md#rd-perf) | Redis | 1 | 12 |
-| [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 1 | 11 |
-| [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 1 | 11 |
-| [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 项目 | 1 | 11 |
-| [知识库建设：入库流程、增量更新、运维、时效性](topics-detail.md#ag-kb-ingest) | AI Agent | 1 | 11 |
-| [是否上线、真实用户与业务收益](topics-detail.md#pj-landing) | 项目 | 1 | 11 |
-| [TCP 三次握手：状态、标志位、为什么不能两次](topics-detail.md#nw-handshake) | 网络 | 1 | 10 |
-| [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 并发 | 1 | 10 |
-| [多 Agent：必要性、分工、通信、上下文传递](topics-detail.md#ag-multi) | AI Agent | 1 | 10 |
-| [持久化 RDB vs AOF](topics-detail.md#rd-persist) | Redis | 1 | 10 |
-| [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | AI Agent | 1 | 9 |
-| [RAG 检索评测：Hit@K、Recall、MRR、评测集代表性](topics-detail.md#ag-rag-eval) | AI Agent | 1 | 9 |
-| [Lua 脚本原子性](topics-detail.md#rd-lua) | Redis | 1 | 8 |
-| [存储引擎：InnoDB 特性、MyISAM、LSM、Server 层](topics-detail.md#db-engine) | MySQL | 1 | 8 |
-| [稳定性设计：资损防护、故障隔离、流量突增](topics-detail.md#ds-stability) | 分布式 | 1 | 8 |
-| [TCP vs UDP、UDP 场景、UDP 上做可靠](topics-detail.md#nw-tcp-udp) | 网络 | 1 | 8 |
-| [最大子数组和 / 乘积最大子数组（LC 53 / 152）](topics-detail.md#al-maxsub) | 算法 | 1 | 7 |
-| [synchronized 原理、锁升级、与 ReentrantLock 对比](topics-detail.md#cc-sync) | 并发 | 1 | 7 |
-| [顺序消费](topics-detail.md#ds-mq-order) | 分布式 | 1 | 7 |
-| [多级缓存 / 本地缓存 / TTL 与命中率](topics-detail.md#rd-multilevel) | Redis | 1 | 7 |
-| [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 分布式 | 1 | 6 |
-| [Agent 安全：提示词注入、沙箱、权限隔离](topics-detail.md#ag-security) | AI Agent | 1 | 6 |
-| [向量检索原理：相似度、HNSW/IVF、Embedding 选型](topics-detail.md#ag-vector) | AI Agent | 1 | 5 |
-| [Linux 命令、文件系统、软硬链接、CPU 100% 排查](topics-detail.md#os-linux) | OS | 1 | 5 |
-| [Bean 生命周期与扩展点](topics-detail.md#sp-bean) | Spring | 1 | 5 |
-| [LC 198 打家劫舍](topics-detail.md#al-rob) | 算法 | 1 | 4 |
-| [面向对象：三大特性、抽象类与接口、重载与重写](topics-detail.md#jb-oop) | Java基础 | 1 | 4 |
-| [String / StringBuilder / StringBuffer](topics-detail.md#jb-string) | Java基础 | 1 | 4 |
-| [IoC / DI、三层架构协作](topics-detail.md#sp-ioc) | Spring | 1 | 4 |
-| [LC 206 反转链表（递归 + 迭代）](topics-detail.md#al-reverse-list) | 算法 | 1 | 3 |
-| [Elasticsearch 原理与 MySQL 对比 / 读写分离](topics-detail.md#db-es) | MySQL | 1 | 3 |
-| [分库分表与跨片查询/分页](topics-detail.md#db-sharding) | MySQL | 1 | 3 |
-| [值传递 vs 引用传递](topics-detail.md#jb-pass) | Java基础 | 1 | 2 |
+| [synchronized 原理、锁升级、与 ReentrantLock 对比](topics-detail.md#cc-sync) | 并发 | 1 | 17 |
+| [多 Agent：必要性、分工、通信、上下文传递](topics-detail.md#ag-multi) | AI Agent | 1 | 17 |
+| [存储引擎：InnoDB 特性、MyISAM、LSM、Server 层](topics-detail.md#db-engine) | MySQL | 1 | 16 |
+| [稳定性设计：资损防护、故障隔离、流量突增](topics-detail.md#ds-stability) | 分布式 | 1 | 16 |
+| [是否上线、真实用户与业务收益](topics-detail.md#pj-landing) | 项目 | 1 | 16 |
+| [异常、失败与边界场景兜底](topics-detail.md#pj-fallback) | 项目 | 1 | 16 |
+| [向量检索原理：相似度、HNSW/IVF、Embedding 选型](topics-detail.md#ag-vector) | AI Agent | 1 | 15 |
+| [Redis 为什么快 / 线程模型 / IO 线程](topics-detail.md#rd-perf) | Redis | 1 | 15 |
+| [重复消费与消费幂等](topics-detail.md#ds-mq-dup) | 分布式 | 1 | 14 |
+| [知识库建设：入库流程、增量更新、运维、时效性](topics-detail.md#ag-kb-ingest) | AI Agent | 1 | 13 |
+| [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | AI Agent | 1 | 11 |
+| [LC 206 反转链表（递归 + 迭代）](topics-detail.md#al-reverse-list) | 算法 | 1 | 11 |
+| [分库分表与跨片查询/分页](topics-detail.md#db-sharding) | MySQL | 1 | 11 |
+| [IoC / DI、三层架构协作](topics-detail.md#sp-ioc) | Spring | 1 | 11 |
+| [Agent 安全：提示词注入、沙箱、权限隔离](topics-detail.md#ag-security) | AI Agent | 1 | 10 |
+| [顺序消费](topics-detail.md#ds-mq-order) | 分布式 | 1 | 10 |
+| [RAG 检索评测：Hit@K、Recall、MRR、评测集代表性](topics-detail.md#ag-rag-eval) | AI Agent | 1 | 10 |
+| [面向对象：三大特性、抽象类与接口、重载与重写](topics-detail.md#jb-oop) | Java基础 | 1 | 10 |
+| [String / StringBuilder / StringBuffer](topics-detail.md#jb-string) | Java基础 | 1 | 9 |
+| [Elasticsearch 原理与 MySQL 对比 / 读写分离](topics-detail.md#db-es) | MySQL | 1 | 8 |
+| [最大子数组和 / 乘积最大子数组（LC 53 / 152）](topics-detail.md#al-maxsub) | 算法 | 1 | 8 |
+| [多级缓存 / 本地缓存 / TTL 与命中率](topics-detail.md#rd-multilevel) | Redis | 1 | 8 |
+| [CAP、强一致 vs 最终一致、Redis 是 CP 还是 AP](topics-detail.md#ds-cap) | 分布式 | 1 | 7 |
+| [Bean 生命周期与扩展点](topics-detail.md#sp-bean) | Spring | 1 | 7 |
+| [LC 198 打家劫舍](topics-detail.md#al-rob) | 算法 | 1 | 5 |
+| [测试与上线质量保障](topics-detail.md#pj-test) | 项目 | 1 | 5 |
+| [值传递 vs 引用传递](topics-detail.md#jb-pass) | Java基础 | 1 | 4 |
+| [Java 并发编程方式 / 创建线程的方式](topics-detail.md#cc-ways) | 并发 | 1 | 3 |
 | [LC 169 多数元素](topics-detail.md#al-majority) | 算法 | 1 | 2 |
-| [Linux 容器：Docker 隔离、文件共享、K8s](topics-detail.md#os-container) | OS | 1 | 2 |
-| [测试与上线质量保障](topics-detail.md#pj-test) | 项目 | 1 | 2 |
+| [短链系统设计](topics-detail.md#ds-shortlink) | 分布式 | 1 | 2 |
 | [强化学习优化 Agent：过程奖励、轨迹采样](topics-detail.md#ag-rl) | AI Agent | 1 | 1 |
-| [Java 并发编程方式 / 创建线程的方式](topics-detail.md#cc-ways) | 并发 | 1 | 1 |
-| [短链系统设计](topics-detail.md#ds-shortlink) | 分布式 | 1 | 1 |
 | [深拷贝 vs 浅拷贝](topics-detail.md#jb-copy) | Java基础 | 1 | 1 |
 
 ### 字节：原题场次 ≥ 2 的知识点
@@ -590,33 +773,33 @@
 
 | 知识点 | 分类 | 字节原题场次 | 网页篇数 | 面灵题次 |
 |---|---|---:|---:|---:|
-| [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 7 | 7 | 23 |
-| [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 4 | 5 | 23 |
-| [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 3 | 2 | 54 |
-| [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 3 | 1 | 39 |
-| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 3 | 2 | 14 |
-| [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 3 | 2 | 16 |
-| [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | Redis | 3 | 1 | 10 |
-| [WebSocket / SSE / 长轮询 / 直接用 TCP 的取舍](topics-detail.md#nw-ws-sse) | 网络 | 3 | 2 | 4 |
+| [技术选型：为什么选 A 不选 B](topics-detail.md#pj-choice) | 项目 | 7 | 7 | 49 |
+| [简历名词具体怎么实现（细到字段/协议）](topics-detail.md#pj-impl) | 项目 | 4 | 5 | 51 |
+| [项目 / 实习介绍：背景、目标、做了什么](topics-detail.md#pj-intro) | 项目 | 3 | 2 | 94 |
+| [项目难点与解决过程](topics-detail.md#pj-difficulty) | 项目 | 3 | 1 | 61 |
+| [索引底层：为什么用 B+ 树（vs B 树/哈希/二叉树/跳表）](topics-detail.md#db-bplus) | MySQL | 3 | 2 | 34 |
+| [事务 ACID 及实现（undo/redo/锁/MVCC）](topics-detail.md#db-acid) | MySQL | 3 | 2 | 27 |
+| [何时引入 Redis、缓存与数据库职责边界](topics-detail.md#rd-why) | Redis | 3 | 1 | 20 |
+| [WebSocket / SSE / 长轮询 / 直接用 TCP 的取舍](topics-detail.md#nw-ws-sse) | 网络 | 3 | 2 | 11 |
 | [自我介绍](topics-detail.md#ot-intro) | 其他 | 3 | 0 | 0 |
 | [Rerank 重排：为什么需要、怎么做](topics-detail.md#ag-rerank) | AI Agent | 3 | 2 | 0 |
-| [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 项目 | 2 | 2 | 29 |
-| [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 2 | 3 | 25 |
-| [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | Redis | 2 | 7 | 14 |
-| [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 2 | 1 | 18 |
+| [AI Coding 实践：工具、流程、人工介入、利弊](topics-detail.md#ag-ai-coding) | AI Agent | 2 | 3 | 79 |
+| [个人职责、独立/协作、项目真实性](topics-detail.md#pj-role) | 项目 | 2 | 2 | 37 |
+| [RAG 全链路：解决什么问题、一次请求从输入到输出](topics-detail.md#ag-rag-pipeline) | AI Agent | 2 | 1 | 35 |
+| [缓存与数据库一致性：更新顺序、删除失败补偿](topics-detail.md#rd-consistency) | Redis | 2 | 7 | 27 |
+| [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 2 | 0 | 24 |
+| [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 2 | 0 | 19 |
+| [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | MySQL | 2 | 3 | 18 |
+| [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 2 | 1 | 18 |
+| [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 2 | 1 | 15 |
+| [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 并发 | 2 | 0 | 15 |
+| [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 项目 | 2 | 0 | 15 |
+| [数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS](topics-detail.md#al-ds-basic) | 算法 | 2 | 0 | 16 |
 | [混合检索：BM25 + 向量、RRF 融合、权重](topics-detail.md#ag-hybrid) | AI Agent | 2 | 3 | 12 |
-| [召回优化：查询改写、元数据过滤、阈值拒答](topics-detail.md#ag-recall-opt) | AI Agent | 2 | 0 | 12 |
-| [索引设计原则、成本与验证（EXPLAIN、ICP）](topics-detail.md#db-index-design) | MySQL | 2 | 3 | 10 |
-| [聚簇索引 / 二级索引 / 回表 / 覆盖索引](topics-detail.md#db-cluster) | MySQL | 2 | 0 | 9 |
-| [数据结构基础：数组/链表、栈/队列、二叉树、复杂度、BFS/DFS](topics-detail.md#al-ds-basic) | 算法 | 2 | 0 | 10 |
-| [数据库乐观锁 vs 悲观锁（版本号/CAS）](topics-detail.md#db-optimistic) | MySQL | 2 | 1 | 7 |
-| [消息不丢 / 可靠投递](topics-detail.md#ds-mq-reliable) | 分布式 | 2 | 1 | 7 |
-| [优化点、重做会怎么改、方案演进](topics-detail.md#pj-improve) | 项目 | 2 | 0 | 8 |
-| [CAS 原理、ABA、与加锁对比](topics-detail.md#cc-cas) | 并发 | 2 | 0 | 7 |
-| [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | AI Agent | 2 | 3 | 3 |
-| [volatile、可见性、JMM、happens-before](topics-detail.md#cc-volatile) | 并发 | 2 | 1 | 5 |
+| [volatile、可见性、JMM、happens-before](topics-detail.md#cc-volatile) | 并发 | 2 | 1 | 11 |
+| [工具调用可靠性：失败、超时、重试、重复执行、多写操作](topics-detail.md#ag-tool-reliability) | AI Agent | 2 | 3 | 5 |
+| [模型调用成本与限流：Token 限额、429、重复计费](topics-detail.md#ag-llm-cost) | AI Agent | 2 | 2 | 2 |
 | [并发度控制：信号量、会话内串行/会话间并行、异步调度器](topics-detail.md#cc-limit) | 并发 | 2 | 2 | 2 |
-| [模型调用成本与限流：Token 限额、429、重复计费](topics-detail.md#ag-llm-cost) | AI Agent | 2 | 2 | 1 |
+| [Agent 链路追踪与可观测性：字段、存储、索引](topics-detail.md#ag-observability) | AI Agent | 2 | 1 | 1 |
 | [反问](topics-detail.md#ot-reverse) | 其他 | 2 | 0 | 0 |
-| [Agent 链路追踪与可观测性：字段、存储、索引](topics-detail.md#ag-observability) | AI Agent | 2 | 1 | 0 |
 

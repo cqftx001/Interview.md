@@ -34,25 +34,44 @@ HOOK={
 out=[];A=out.append
 A('# 项目类问题汇总（project-questions）')
 A('')
-A('> 由 `raw/面经.md` 生成，生成日期 2026-12-16。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。')
-A('> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，只能当题型参考，不能说成现场原话。')
+A('> 由 `raw/面经.md` 和 `raw/面经_2026-12.md` 生成，生成日期 2026-12-16。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。')
+A('> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE`、`ML-TX`、`ML-BD` 是网页改写题，只能当题型参考，不能说成现场原话。')
 A('> "接回我的项目"一列按 2026-12-15 新版简历写（HD = HarborDesk，VCA = Video-Clip-Agent），具体实现以代码为准；写"—"的表示简历里没有对应内容，回答时不要硬套。')
 A('')
 A('## 一、追问模式频率（面灵字节后端题单，按篇数）')
 A('')
-A('面灵把 125 篇字节后端面经里的项目追问归成了 17 类模式（`ML-BYTE-P01`～`P17`）。篇数是原文给出的数字。')
+A('面灵把 125 篇字节后端面经里的项目追问归成了 17 类模式（`ML-BYTE-P01`～`P17`）。篇数是原文给出的数字，加上 2026-12-16 增量里同一模式的新增篇数（`ML-BYTE-U26`～`U37`）。')
 A('')
 A('| 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |')
 A('|---|---:|---|---|')
 EN={'P01':'Pick one project/internship and explain background, goals and what you built.','P02':'Which part did you own? Solo or team? Frontend or backend?','P03':'What exactly does this term on your résumé mean, and how is it implemented?','P04':'Why this design? Why A instead of B? What are the trade-offs?','P05':'Walk through one user request end to end.','P06':'Where is data stored, how are tables designed, how large is it?','P07':'What does the cache/thread pool/lock/MQ do in your project, and what changed?','P08':'How are your metrics defined, and what is the baseline?','P09':'How do you handle failures, conflicts and edge cases?','P10':'How did you find, diagnose and fix the bottleneck?','P11':'Is it in production with real users, or a demo?','P12':'How did you measure QPS/P99/latency, under what conditions?','P13':'How did the design evolve? Would it still work elsewhere? What would you redo?','P14':'What is the advantage over similar products or a general AI?','P15':'How do you guarantee concurrency safety, consistency and idempotency?','P16':'Where did the idea come from, and why build it?','P17':'What does your team do, and what is the internal tech stack?'}
+UADD={}
+for x in items:
+    if x['tier']=='ML' and '-U' in x['id']:
+        for r in x['ref']: UADD[r]=UADD.get(r,0)+x['n']
+def pex(x):
+    raw=open(os.path.join(ROOT,'raw',x['file']),encoding='utf-8').read().split('\n')[x['line']-1]
+    m=re.search(r'— 例：(.*?) · 来源',raw)
+    return m.group(1) if m else ''
 for k in sorted(EN):
     x=alli['ML-BYTE-'+k]
     ex=''
     raw=open(os.path.join(ROOT,'raw','面经.md'),encoding='utf-8').read().split('\n')[x['line']-1]
     m=re.search(r'— 例：(.*?) · 来源',raw)
     ex=m.group(1) if m else ''
-    A(f'| `{k}` {x["q"]} | {x["n"]} | {ex} | {EN[k]} |')
+    A(f'| `{k}` {x["q"]} | {x["n"]+UADD.get("ML-BYTE-"+k,0)} | {ex} | {EN[k]} |')
 A('')
+ENTX={'P01':'Give an overview of your project/internship: what you built, the architecture, your role.','P02':'What was the hardest part or biggest technical challenge? Walk me through one case.','P03':'How exactly is this feature implemented (flow, auth, rules, state machine)?','P04':'Why did you design it this way, and why this technology?','P05':'Walk me through the overall architecture and call chain.','P06':'Where do your QPS/TPS and load-test numbers come from?','P07':'How is this metric defined? How did you get the X% improvement?','P08':'What are the key fields, data structures and storage?','P09':'Where does the data come from, how are results used, and what problem does it solve?','P10':'If you moved to multiple machines or real high traffic, what would break?','P11':'Tell me about your paper, research or lab project.','P12':'Which part did you build yourself? Did you do it alone? What is your role in the team?','P13':'How does your agent implement memory, tool registration and experiments?','P14':'How did you locate the bottleneck and optimize performance?','P15':'How do you handle exceptions and failures, and how do you troubleshoot in production?','P16':'How does it compare with similar products or open-source solutions?','P17':'How did you design the cache (tiers, TTL levels)?','P18':'What is the tech stack and language of the project?','P19':'How did you integrate and choose the LLM, and what data did you use?','P20':'Where did the requirement come from, and why build it?','P21':'What does your team do, and what is the development process?','P22':'How does AI improve productivity in your team or internship?','P23':'How do you use thread pools and control concurrency in the project?','P24':'What Redis/MySQL knowledge did you use in the project?'}
+ENBD={'P01':'Pick one project or internship and explain the background, goals and what you built.','P02':'Why this technology or approach? What were the alternatives? Are you reinventing the wheel?','P03':'How exactly is the core mechanism implemented, down to the algorithm, fields and rules?','P04':'What was the hardest part, and how did you solve it?','P05':'What does the platform do, who are the users, and why is this module needed?','P06':'Walk me through the overall architecture and the full request flow.','P07':'What is the scale: users, QPS, data volume, resource usage?','P08':'How did you measure effect and performance: before/after, load tests, tail latency?','P09':'How did you choose and train the model in your AI project?','P10':'Is it self-study or real business, research or industry? Is it launched or open-sourced?','P11':'How do you manage sessions and state?','P12':'How exactly do you use cache, the database and concurrency in the project?','P13':'How did you verify the refactor and release, and how do you find production issues?','P14':'Which part were you personally responsible for?','P15':'Which design patterns did you use, and how is the code organized?','P16':'(Low-level project) Explain each layer of your memory pool / tcmalloc in detail.','P17':'How does it compare with mature products, and how is it deployed?','P18':'How did you adopt new technology or a new way of working?','P19':'In your agent project, how do you handle tolerance in comparison, approval expiry and feedback attribution?','P20':'How would you improve it further?'}
+for co,pre,en,n in [('腾讯','ML-TX-',ENTX,69),('百度','ML-BD-',ENBD,53)]:
+    A(f'### {co}：面灵{co}后端题单的项目追问模式（{n} 篇）')
+    A('')
+    A('| 模式 | 篇数 | 典型问法（原文例子） | Interview Q (EN) |')
+    A('|---|---:|---|---|')
+    for k in sorted(en):
+        x=alli[pre+k]
+        A(f'| `{pre[3:]}{k}` {x["q"]} | {x["n"]} | {pex(x)} | {en[k]} |')
+    A('')
 A('## 二、按问题类型')
 A('')
 A('同一类里先列原题（EXP），再列网页改写题。一道题可以同时属于几类。')
@@ -61,13 +80,13 @@ for g,en,keys in GROUPS:
     A(f'### {g}')
     A(f'*{en}*')
     A('')
-    ids=[i for i,ts in M.items() if any(t in keys for t in ts) and not i.startswith('ML-BYTE-P') and not i.startswith('QB')]
+    ids=[i for i,ts in M.items() if any(t in keys for t in ts) and not re.match(r'ML-\w+-[PU]\d',i) and not i.startswith('QB')]
     exp=[i for i in ids if i.startswith('EXP')]; oth=[i for i in ids if not i.startswith('EXP')]
     A('| 来源 | 问题 | 同时涉及的知识点 |')
     A('|---|---|---|')
     def key(i): return i
     for i in sorted(exp)+sorted(oth):
-        co=EXPCO[i[4:7]] if i.startswith('EXP') else '字节·改写'
+        co=EXPCO[i[4:7]] if i.startswith('EXP') else (alli[i].get('co','字节')+'·改写')
         other=[TOP[t]['name'].split('：')[0] for t in M[i] if not t.startswith('PJ-') and t in TOP]
         A(f'| `{i}`（{co}） | {text(alli[i])} | {"；".join(other) or "—"} |')
     A('')
