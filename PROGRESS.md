@@ -9,6 +9,7 @@
 
 ## 已完成
 
+- 2026-12-17 Agent 八股筛选补 JD 对照：`notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 6 节，9 份字节/阿里/百度/美团 Agent 开发实习 JD；评测升 A、框架升 B、Prompt/可观测升 B+，新增 K13 AI Coding、K14 框架映射、D7 Python 最小 Agent；腾讯实习 JD 未抓到。
 - 2026-12-16 外部 Agent 八股（bcefghj/ai-agent-interview-guide 01-面试八股文）按简历和代码筛选
   - 新增 `notes/AI-Agent/00_外部八股筛选与最小闭环.md`：9 个模块分 A/B/C 级、简历词→八股→代码事实→风险点、最小闭环（10+2 个知识项、6 个动手项）、与已有 11 讲对齐。
 - 2026-12-16 面灵腾讯/百度后端题单 + 字节增量入库
@@ -34,7 +35,7 @@
 
 ## 下一步
 
-- [ ] 最小闭环动手项 D1–D4（见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3.2 节）：人工核对 VCA 22 题标准答案、人工复核 HD 40 封回信标注、默写两张链路图、决定 VCA 工具循环是否加硬上限
+- [ ] 最小闭环动手项 D1–D4（见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3.2 节）：人工核对 VCA 22 题标准答案、人工复核 HD 40 封回信标注、默写两张链路图、决定 VCA 工具循环是否加硬上限；之后做 D7（Python 最小 Agent）并准备 K13 AI Coding 经历题
 - [ ] `/project-overview HarborDesk`，补完"需要我补充"的问题
 - [ ] `/project-overview Video-Clip-Agent`，补完"需要我补充"的问题
 - [ ] 把 `notes/` 里已有的八股题号和 `index/topics.md` 的知识点对上，已有笔记的知识点状态改成 🟡
