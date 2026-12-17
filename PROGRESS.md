@@ -9,6 +9,10 @@
 
 ## 已完成
 
+- 2026-12-17 补 JVM 和 MQ 笔记 + 八股缺口清单
+  - 新增 `notes/JVM/`：GC、OOM与线上排查、运行时数据区与对象（JDK 21 默认参数和对象大小已实测）。
+  - 新增 `notes/分布式/MQ作用与Kafka高性能.md`：MQ 作用与选型、Kafka 架构 / 高性能 / 高可用、rebalance、顺序消费、RabbitMQ 高可用。
+  - 新增 `notes/00_八股缺口清单.md`：场景题、高可用、高性能缺口，P1 共 8 篇待写。
 - 2026-12-17 Agent 八股筛选补 JD 对照：`notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 6 节，9 份字节/阿里/百度/美团 Agent 开发实习 JD；评测升 A、框架升 B、Prompt/可观测升 B+，新增 K13 AI Coding、K14 框架映射、D7 Python 最小 Agent；腾讯实习 JD 未抓到。
 - 2026-12-16 外部 Agent 八股（bcefghj/ai-agent-interview-guide 01-面试八股文）按简历和代码筛选
   - 新增 `notes/AI-Agent/00_外部八股筛选与最小闭环.md`：9 个模块分 A/B/C 级、简历词→八股→代码事实→风险点、最小闭环（10+2 个知识项、6 个动手项）、与已有 11 讲对齐。
@@ -35,6 +39,7 @@
 
 ## 下一步
 
+- [ ] 按 `notes/00_八股缺口清单.md` 第 5 节写 P1 的 8 篇：限流熔断降级、性能排查与压测、RPC、秒杀、分布式事务、接口幂等、超时重试、异步任务恢复
 - [ ] 最小闭环动手项 D1–D4（见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3.2 节）：人工核对 VCA 22 题标准答案、人工复核 HD 40 封回信标注、默写两张链路图、决定 VCA 工具循环是否加硬上限；之后做 D7（Python 最小 Agent）并准备 K13 AI Coding 经历题
 - [ ] `/project-overview HarborDesk`，补完"需要我补充"的问题
 - [ ] `/project-overview Video-Clip-Agent`，补完"需要我补充"的问题
