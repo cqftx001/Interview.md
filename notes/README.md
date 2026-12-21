@@ -64,6 +64,7 @@
 | [分布式/00_面经分布式题速记.md](分布式/00_面经分布式题速记.md) | 合计 ≥3 的 29 个分布式知识点，含缺口清单 P1 的 8 篇（限流熔断、压测排查、RPC、秒杀、分布式事务、幂等、超时重试、任务恢复），接回 HarborDesk / VCA 代码 | 2026-12-21 |
 | [网络/00_面经网络题速记.md](网络/00_面经网络题速记.md) | 合计 ≥3 的 13 个网络知识点，Linux TCP 默认值按内核源码核对；JWT 提前失效接回 HarborDesk 鉴权 | 2026-12-21 |
 | [OS/00_面经OS题速记.md](OS/00_面经OS题速记.md) | 合计 ≥3 的 10 个操作系统知识点：进程线程协程、epoll、CPU 100% 排查、虚拟内存、Docker/K8s 等 | 2026-12-21 |
+| [Spring/00_面经Spring题速记.md](Spring/00_面经Spring题速记.md) | 合计 ≥3 的 8 个 Spring 知识点；事务失效接回 HarborDesk 的 TransactionTemplate、@TransactionalEventListener、noRollbackFor | 2026-12-21 |
 
 ## 各目录的知识点清单
 
