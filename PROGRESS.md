@@ -13,7 +13,8 @@
   - 门槛 3 次：全库 215 个知识点过线，其中 11 个技术目录 189 个（项目类走 `projects/`，HR、Go/C++ 不写）。
   - 新增 `tools/build_notes_index.py`（`rebuild.sh` 最后一步）：每个目录生成 `00_知识点清单.md`，按 `<!-- topic: -->` 标记算覆盖。
   - 第 1 批写完 MySQL 19、Redis 14、Java基础与并发 27（jb-jdk 指向 JVM 速记）；JVM 速记补了标记，5 个全覆盖。共 65 个。
-  - 还缺：分布式 29、AI-Agent 32、算法 32、网络 13、OS 10、Spring 8、其他 11。
+  - 第 2 批写完分布式 29（缺口清单 P1 的 8 篇并入，HarborDesk / VCA 的接回按 main 561dbb1 / 61a2a6d 代码核对）。
+  - 还缺：AI-Agent 32、算法 32、网络 13、OS 10、Spring 8、其他 11。
 - 2026-12-18 JVM 只复习面经考过的题
   - 新增 `notes/JVM/00_面经JVM题速记.md`：JVM 5 个知识点 + JDK 版本 + 泛问，共 46 条问法、104 次出现；按意思合并后真正高频的是 3 道（判断垃圾+回收算法 24 篇、Full GC/OOM 排查 23 篇、运行时数据区 17 篇），前 5 道覆盖 75 次。
   - 补了原来没有笔记的类加载与双亲委派、JIT/GraalVM/Spring AOT、JDK 版本（JIT 默认值和类加载器层级在 JDK 21 实测，Spring Boot loader 类名按 Maven Central jar 核对）。
@@ -47,8 +48,8 @@
 
 ## 下一步
 
-- [ ] 扩大范围第 2 批起：分布式（29，同时把缺口清单 P1 的 8 篇写进去）→ 网络 + OS → Spring → AI-Agent → 算法 → 其他，每批一个 PR；进度看各目录 `00_知识点清单.md`
-- [ ] 按 `notes/00_八股缺口清单.md` 第 5 节写 P1 的 8 篇（并入分布式速记）：限流熔断降级、性能排查与压测、RPC、秒杀、分布式事务、接口幂等、超时重试、异步任务恢复
+- [ ] 扩大范围第 3 批起：网络 + OS → Spring → AI-Agent → 算法 → 其他，每批一个 PR；进度看各目录 `00_知识点清单.md`
+- [x] 按 `notes/00_八股缺口清单.md` 第 5 节写 P1 的 8 篇（已并入分布式速记）：限流熔断降级、性能排查与压测、RPC、秒杀、分布式事务、接口幂等、超时重试、异步任务恢复
 - [ ] 最小闭环动手项 D1–D4（见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3.2 节）：人工核对 VCA 22 题标准答案、人工复核 HD 40 封回信标注、默写两张链路图、决定 VCA 工具循环是否加硬上限；之后做 D7（Python 最小 Agent）并准备 K13 AI Coding 经历题
 - [ ] `/project-overview HarborDesk`，补完"需要我补充"的问题
 - [ ] `/project-overview Video-Clip-Agent`，补完"需要我补充"的问题
