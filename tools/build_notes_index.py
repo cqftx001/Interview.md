@@ -28,6 +28,7 @@ for line in open(os.path.join(ROOT, 'index', 'topics.md'), encoding='utf-8'):
 # 扫描 notes/ 里的覆盖标记
 covered = collections.defaultdict(list)
 notes_dir = os.path.join(ROOT, 'notes')
+skipped = {}
 for dp, _, fs in os.walk(notes_dir):
     for f in sorted(fs):
         if not f.endswith('.md') or f == '00_知识点清单.md':
@@ -38,6 +39,9 @@ for dp, _, fs in os.walk(notes_dir):
             for a in re.findall(r'<!--\s*topic:\s*([a-z0-9:\-]+)\s*-->', line):
                 if rel not in covered[a]:
                     covered[a].append(rel)
+            # 决定不写的知识点：<!-- topic-skip: <anchor> -->，清单里显示"⏭ 不写"并链到写明理由的位置
+            for a in re.findall(r'<!--\s*topic-skip:\s*([a-z0-9:\-]+)\s*-->', line):
+                skipped.setdefault(a, rel)
 
 by_folder = collections.defaultdict(list)
 for k, v in stats.items():
@@ -50,15 +54,23 @@ for folder in dict.fromkeys(FOLDER[c] for c in ORDER):
     cats = [c for c in ORDER if FOLDER[c] == folder]
     out = [f'# {" / ".join(cats)}：知识点清单（合计 ≥ {THRESHOLD} 次）', '',
            '> 由 `tools/rebuild.sh` 自动生成，不要手改。频次口径同 `index/topics.md`；状态在 `index/topics.md` 里改。',
-           '> "笔记"一列靠笔记里的 `<!-- topic: … -->` 标记识别；❌ 缺 表示已过线但还没写。', '']
+           '> "笔记"一列靠笔记里的 `<!-- topic: … -->` 标记识别；❌ 缺 表示已过线但还没写；⏭ 不写 表示决定不写（`<!-- topic-skip: … -->`，理由在链接处）。', '']
     n_cov = sum(1 for k, _ in rows if covered.get(anchor(k)))
-    out += [f'共 {len(rows)} 个知识点，已写 {n_cov} 个，缺 {len(rows) - n_cov} 个。', '',
+    n_skip = sum(1 for k, _ in rows if not covered.get(anchor(k)) and anchor(k) in skipped)
+    skip_txt = f'，决定不写 {n_skip} 个' if n_skip else ''
+    out += [f'共 {len(rows)} 个知识点，已写 {n_cov} 个{skip_txt}，缺 {len(rows) - n_cov - n_skip} 个。', '',
             '| # | 知识点 | 分类 | 合计 | 原题场次 | 状态 | 笔记 |', '|---:|---|---|---:|---:|---|---|']
     for i, (k, v) in enumerate(rows, 1):
         a = anchor(k)
         files = covered.get(a, [])
         here = [os.path.relpath(os.path.join(notes_dir, f), os.path.join(notes_dir, folder)) for f in files]
-        note = '、'.join(f'[{os.path.basename(h)}]({h}#{a})' for h in here) if here else '❌ 缺'
+        if here:
+            note = '、'.join(f'[{os.path.basename(h)}]({h}#{a})' for h in here)
+        elif a in skipped:
+            h = os.path.relpath(os.path.join(notes_dir, skipped[a]), os.path.join(notes_dir, folder))
+            note = f'⏭ 不写（[理由]({h}#{a})）'
+        else:
+            note = '❌ 缺'
         out.append(f'| {i} | [{v["name"]}](../../index/topics-detail.md#{a}) | {v["cat"]} | {v["total"]} | {v["exp"]} | {status.get(a, "⬜ 未开始")} | {note} |')
     os.makedirs(os.path.join(notes_dir, folder), exist_ok=True)
     open(os.path.join(notes_dir, folder, '00_知识点清单.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
