@@ -8,4 +8,5 @@ python3 -I "$ROOT/tools/extract.py" "$ROOT/tools/.build/items.json" "$ROOT/raw/�
 python3 -I "$ROOT/tools/qb.py" "$ROOT/raw/面经.md" "$ROOT/tools/.build/qb.json" > /dev/null
 python3 -I "$ROOT/tools/build.py" "$ROOT" > /dev/null
 python3 -I "$ROOT/tools/build_pq.py" "$ROOT" > /dev/null
+python3 -I "$ROOT/tools/build_notes_index.py" "$ROOT" > /dev/null
 echo "index 已重新生成"
