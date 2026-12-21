@@ -65,6 +65,7 @@
 | [网络/00_面经网络题速记.md](网络/00_面经网络题速记.md) | 合计 ≥3 的 13 个网络知识点，Linux TCP 默认值按内核源码核对；JWT 提前失效接回 HarborDesk 鉴权 | 2026-12-21 |
 | [OS/00_面经OS题速记.md](OS/00_面经OS题速记.md) | 合计 ≥3 的 10 个操作系统知识点：进程线程协程、epoll、CPU 100% 排查、虚拟内存、Docker/K8s 等 | 2026-12-21 |
 | [Spring/00_面经Spring题速记.md](Spring/00_面经Spring题速记.md) | 合计 ≥3 的 8 个 Spring 知识点；事务失效接回 HarborDesk 的 TransactionTemplate、@TransactionalEventListener、noRollbackFor | 2026-12-21 |
+| [AI-Agent/00_面经AI-Agent题速记.md](AI-Agent/00_面经AI-Agent题速记.md) | 合计 ≥3 的 32 个 AI Agent 知识点，每节接回 VCA / HarborDesk 代码事实（RRF、软预算 vs 8 轮硬上限、引用校验、任务续跑），记忆和多 Agent 写明项目没做 | 2026-12-21 |
 
 ## 各目录的知识点清单
 
