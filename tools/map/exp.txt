@@ -346,3 +346,15 @@ EXP-014-Q15 AG-rag-pipeline
 EXP-014-Q16 AG-recall-opt,AG-rerank
 EXP-014-Q17 AL-subtree
 EXP-014-Q18 OT-reverse
+EXP-015-Q01 AG-react,AG-observability
+EXP-015-Q02 AG-tool-reliability,AG-tool
+EXP-015-Q03 AG-multi
+EXP-015-Q04 AG-harness,DS-idempotent
+EXP-015-Q05 AG-graphrag,AG-recall-opt
+EXP-015-Q06 AG-llm-cost,AG-perf
+EXP-015-Q07 AG-security
+EXP-015-Q08 AG-rl
+EXP-015-Q09 AG-rl
+EXP-015-Q10 AG-eval,AG-observability
+EXP-015-Q11 AG-memory,AG-context
+EXP-015-Q12 AG-multi,DS-stability,DS-retry
