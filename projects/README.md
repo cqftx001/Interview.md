@@ -8,11 +8,17 @@
 | `<项目>/qa.md` | 模拟面试里我的回答，保留原话，只做语言整理 | `/project-mock <项目>` 里说"记录" |
 | `<项目>/review.md` | 面试官可能攻击的设计问题，按严重程度排序 | `/project-review <项目>` |
 
+另外两份跨项目或单独整理的复习材料：
+
+- [AI协作面试问答.md](AI协作面试问答.md)：AI 写了多少代码、怎么分工、怎么保证质量，每题分高分和及格两种答法
+- [StreamHub/数字测试与技术选型.md](StreamHub/数字测试与技术选型.md)：四个压测实验的条件、结果和弱点，13 个技术选型
+
 ## 项目与代码位置
 
 | 项目 | 代码仓库 | 本地目录 |
 |---|---|---|
 | HarborDesk | github.com/cqftx001/harbordesk | （按需告诉 Claude） |
+| StreamHub | github.com/cqftx001/StreamHub | （按需告诉 Claude） |
 | Video-Clip-Agent | github.com/cqftx001/video-clip-agent | /Users/kc/Documents/video-clip-agent |
 
 ## 简历口径（2026-12-15 技术导向版，原件 [Resume.pdf](Resume.pdf)）
