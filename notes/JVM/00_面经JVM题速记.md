@@ -3,7 +3,7 @@
 - 对应知识点：`index/topics.md` JVM 分类全部 5 个知识点，另加 Java基础 #10「JDK 版本新特性 / JDK、JRE、JVM」和其他类「JVM 了解吗」
 - 频率：JVM 分类合计 98（原题场次 1，网页 2，面灵 95）；加上 JDK 版本 5、泛问 1，本篇共覆盖 104 次出现、46 条原始问法
 - 最后更新：2026-12-18
-- 适用版本：JDK 21（HotSpot）、Spring Boot 3.3（两个项目的 `pom.xml` 都是 `java.version=21`、`spring-boot-starter-parent 3.3.13`）
+- 适用版本：JDK 21（HotSpot）、Spring Boot 3.3 为主（StreamHub 的 `pom.xml` 是 `java.version=21`、`spring-boot-starter-parent 4.2.1`；Polaris 是 Python，不涉及 JVM）
 
 > 用法：不读 JVM 章节，只背这一篇。每道题下面是 30 秒能说完的答案；想展开再点对应的详细笔记（`GC.md`、`OOM与线上排查.md`、`运行时数据区与对象.md`）。
 >
@@ -265,7 +265,7 @@
 **30 秒版：** Spring Boot 打出来的 fat jar 里，依赖是一个个嵌套 jar，放在 `BOOT-INF/lib/`，标准的应用类加载器读不了 jar 里的 jar。所以 jar 的 `Main-Class` 不是你的启动类，而是 Spring Boot 的 `JarLauncher`：它先创建一个能读嵌套 jar 的类加载器，再用这个加载器去加载 `Start-Class`（你的启动类）并调用它的 `main`。
 
 **展开：**
-- 类名随版本变了：Spring Boot 3.2 起是 `org.springframework.boot.loader.launch.JarLauncher` 和 `LaunchedClassLoader`；3.1 及以前是 `org.springframework.boot.loader.JarLauncher` 和 `LaunchedURLClassLoader`。我的两个项目用 3.3.13，属于新的。已对照 Maven Central 上 `spring-boot-loader` 3.1.12 和 3.2.0 的 jar 内容确认。
+- 类名随版本变了：Spring Boot 3.2 起是 `org.springframework.boot.loader.launch.JarLauncher` 和 `LaunchedClassLoader`；3.1 及以前是 `org.springframework.boot.loader.JarLauncher` 和 `LaunchedURLClassLoader`。StreamHub 用 Boot 4.2.1，按版本应属于新的这套（4.x 的类名没有单独核对，待核实）。已对照 Maven Central 上 `spring-boot-loader` 3.1.12 和 3.2.0 的 jar 内容确认。
 - 如果面试官问的是"依赖怎么被加载成 Bean"，那是自动配置的问题，见 `notes/Spring/`。
 
 ---
@@ -285,7 +285,8 @@
 
 **30 秒版：** Spring Boot 3 要求至少 JDK 17，新项目没有历史包袱，就直接用当时最新的 LTS，也就是 21。LTS 有长期的安全更新；用的是 OpenJDK 构建，没有商用授权问题。老项目停在 8 的主要原因是依赖不兼容（javax 改名 jakarta、模块化后反射访问受限），升级成本高。
 
-- 接回项目：两个项目 `pom.xml` 都是 JDK 21 + Spring Boot 3.3.13，**但没有用虚拟线程**（代码和配置里都搜不到），也没有用原生镜像。被问"21 的新特性你用了哪些"时如实说，别说用了虚拟线程。
+- 接回项目：StreamHub 是 JDK 21 + Spring Boot 4.2.1（Boot 4 要求至少 17）。**用了虚拟线程**：api、worker、transcoder 的 `application.yml` 都开了 `spring.threads.virtual.enabled=true`；读 FFmpeg 的 stderr 用 `Thread.startVirtualThread`（`Ffmpeg.run`）。还用了 record（配置类、事件、DTO）。没用原生镜像。
+- 能主动说的坑：JDK 21 的虚拟线程在 `synchronized` 里阻塞会 pinning（JDK 24 的 JEP 491 才解决）。worker 里有两个 `synchronized` 的定时方法里面要查 Redis / MySQL（`LikeSlots.refresh`、`HeatWorker.scanCountChanges`），定时任务开了虚拟线程后会在这里 pin 住载体线程。它们是低频定时任务，影响应该很小，但没验证过。
 
 ### 6.3 JDK、JRE、JVM 的关系？
 来源：`ML-BYTE-Q050`（字节 1 篇）
@@ -303,8 +304,8 @@
 
 ## 接回我的项目
 
-- **Video-Clip-Agent 控制内存靠限制并发，不靠调 JVM**：ffmpeg 是外部进程（代码注释估计每个约 235 MB），内存不在 JVM 堆里，`JobPools` 用有界媒体线程池（默认 6 线程、队列 10，满了返回 429）限制同时运行的数量。被问"怎么防 OOM"或"堆外内存"时用这个举例。细节见 `运行时数据区与对象.md`、`OOM与线上排查.md` 的"接回我的项目"。
-- 两个项目都用 JDK 21 默认的 G1，没调过 GC 参数，没配堆转储和 GC 日志，没有线上 OOM 经历，没用虚拟线程和原生镜像。这些都如实说。
+- **StreamHub 转码控制内存靠限制并发，不靠调 JVM**：FFmpeg 是外部进程，内存不在 JVM 堆里，用 `Semaphore` 限制同时运行的数量（默认 = CPU 核数），进程超时 10 分钟，容器限 2 核 / 2 GB。被问"怎么防 OOM"或"堆外内存"时用这个举例。细节见 `运行时数据区与对象.md`、`OOM与线上排查.md` 的"接回我的项目"。
+- StreamHub 用 JDK 21 默认的 G1，没调过 GC 参数，没配堆转储和 GC 日志，没有线上 OOM 经历，没用原生镜像。用了虚拟线程（见 6.2）。这些都如实说。
 
 ---
 
@@ -317,5 +318,5 @@
   - Introducing GraalVM Native Images：https://docs.spring.io/spring-boot/reference/packaging/native-image/introducing-graalvm-native-images.html
   - Ahead-of-Time Processing With the JVM（`-Dspring.aot.enabled=true`、限制）：https://docs.spring.io/spring-boot/reference/packaging/aot.html
 - JEP：454 FFM API（JDK 22）https://openjdk.org/jeps/454 ；444 虚拟线程；491 虚拟线程 synchronized 不再 pinning（JDK 24）；122 移除永久代；其余 GC 相关 JEP 见 `GC.md`
-- 项目：HarborDesk、video-clip-agent 的 `pom.xml`（Java 21、Spring Boot 3.3.13）；两个仓库里搜不到 virtual thread 相关代码或配置
+- 项目：StreamHub（main 278965b）的 `pom.xml`（Java 21、Spring Boot 4.2.1）；`streamhub-api` / `streamhub-worker` / `streamhub-transcoder` 的 `application.yml`（`spring.threads.virtual.enabled: true`）；`streamhub-transcoder/.../Ffmpeg.java`（`Thread.startVirtualThread`）；`streamhub-worker/.../LikeSlots.java`、`HeatWorker.java`（`synchronized` 定时方法）
 - 待核实：原生镜像与 JIT 峰值吞吐的具体差距；6.1 里各特性的 JEP 编号是凭记忆写的，背之前可以对一下 openjdk.org/jeps

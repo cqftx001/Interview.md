@@ -121,9 +121,13 @@ JDK 21 默认开启容器感知（`UseContainerSupport = true`，实测），默
 
 ## 接回我的项目
 
-- **Video-Clip-Agent 控制内存的方式是限制并发**，不是调 JVM 参数：ffmpeg 是外部进程，每个约 235 MB（代码注释的估计），`JobPools` 把媒体线程池限制为默认 6 个线程、队列 10，满了直接返回 429，避免任务无限排队把机器内存撑爆。这一点可以回答"怎么防止 OOM"：从源头限制同时在内存里的工作量。
-- 两个项目都没有配置 `HeapDumpOnOutOfMemoryError`、GC 日志或 NMT。被问"线上出 OOM 你怎么办"时可以主动说：上线前第一件事就是把这几个参数加上。
-- 两个项目都没有真实的线上 OOM 经历，不要编。
+- **StreamHub 控制内存的方式是限制工作量**，不是调 JVM 参数，可以回答"怎么防止 OOM"：
+  - 转码：FFmpeg 是外部进程，`Semaphore` 限制同时转几个，线程池队列有界（= 分区数），每次只拉 1 条消息；容器限 2 GB（`TranscodeListener`、`TranscoderConfiguration`、`docker-compose.yml`）。
+  - 本地缓存有上限：详情 Caffeine 最多 2 万条、15 秒过期（`VideoCache`）。
+  - 线程池都有界：推荐召回用 `SynchronousQueue`，详情刷新队列 256，满了就拒绝或降级，不会无限排队（`RecallPools`、`VideoCache`）。
+  - 批量都分页：粉丝推送每批 500 人，对账每批 500 个视频，批量查详情每批 100 个。
+- StreamHub 没有配置 `HeapDumpOnOutOfMemoryError`、GC 日志或 NMT。压测脚本只设了 `-Xms512m -Xmx1g`（`bench/common/services.sh`）；转码镜像是 `java -jar` 直接跑，没设堆，在容器里按默认的 `MaxRAMPercentage` 取上限。被问"线上出 OOM 你怎么办"时可以主动说：上线前第一件事就是把这几个参数加上。
+- 没有真实的线上 OOM 经历，不要编。Polaris 是 Python，不涉及 JVM。
 
 ---
 
@@ -133,5 +137,5 @@ JDK 21 默认开启容器感知（`UseContainerSupport = true`，实测），默
 - 实测（OpenJDK 21.0.13）：
   - 默认值：`java -XX:+PrintFlagsFinal -version`，包括 HeapDumpOnOutOfMemoryError、UseGCOverheadLimit、NativeMemoryTracking、UseContainerSupport、MaxRAMPercentage、DisableExplicitGC
   - 命令：`-Xlog:gc*:file=...` 能输出统一格式的 GC 日志；`jcmd <pid> VM.native_memory summary`（开 NMT 后）和 `jstat -gcutil <pid>` 都能正常输出
-- Video-Clip-Agent：`jobs/JobPools.java` 的注释，`application.yml` 里的 `app.jobs.media-threads`、`media-queue`
+- StreamHub（main 278965b）：`streamhub-transcoder` 的 `service/Ffmpeg.java`、`service/TranscodeListener.java`、`config/TranscoderConfiguration.java`、`Dockerfile`；`docker-compose.yml`（transcoder 的 `cpus: 2.0`、`mem_limit: 2g`）；`bench/common/services.sh`（`JAVA_OPTS`）
 - 待核实：`-Xlog:safepoint` 在 JDK 21 下的具体输出字段；`DisableExplicitGC` 对 DirectByteBuffer 回收的影响

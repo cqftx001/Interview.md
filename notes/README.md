@@ -3,7 +3,7 @@
 > 排序依据：面经库「字节后端高频与最新考察」的复习分（QB-BYTE，满分 100，频次 70% + 时效 30%），**去掉 C/C++ 题**（你投 Java）。同分段内补上 14 套原题里反复出现的 Java 题。
 > 每题：**关键词答案** → `面经` 原题 ID（可回面经库看追问链）→ `🔗` 用自己项目举例（面试官最爱“你项目里怎么用的”）。
 > 用法：每天一个模块，先口述再展开。分数 ≥ 85 的是 **S 级**，第一轮必须过。
-> 对应简历：2026-12-13 版 Resume.pdf。🔗 里只用简历上的两个项目 **HarborDesk** 和 **Video-Clip-Agent**（简称 VCA）。H01、V07 这类编号指[双项目深挖手册](../../Downloads/agents_个人信息/Agent与Java后端_双项目深挖手册.md)里的题。
+> 对应项目：2026-12-25 起 🔗 和"接回项目"只用新简历的两个项目 **StreamHub**（Java 短视频后端，已完成）和 **Polaris**（Python Agent Runtime，V1 已完成，其余计划中）。项目考点见 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md`。
 > 面经编号里 `ML-BYTE` 是面灵字节后端题单，在面经库靠后的补充章节。
 
 ## 简历技能栏 → 题号
@@ -16,12 +16,12 @@
 | **Spring**：Spring Boot、IoC、AOP、事务传播及失效，MyBatis、Spring Data JPA | S3 · S1 S2 · S5 · S4 · S6 · S7 |
 | **数据库**：PostgreSQL、MySQL，B+ 树索引、MVCC、隔离级别、锁 | M11 · M5 M1 M3 M9 · M7 · M2 · M8，另加 M4 M10 |
 | **Redis**：数据结构、持久化、过期删除与内存淘汰、缓存一致性、分布式锁 | R2 · R5 · R9 · R4 R1 · R3 |
-| **消息队列**：RabbitMQ 消息确认、可靠投递、幂等消费、死信队列、延迟任务 | Q3 · Q1 · Q4 · Q5 · Q2，另加 Q6 Q7 |
+| **消息队列**：Kafka、RabbitMQ 的消息确认、可靠投递、幂等消费及死信队列，Kafka 分区、消费组与重平衡 | Q3 · Q1 · Q4 · Q5 · Q2，另加 Q6 Q7 |
 | **计算机基础**：数据结构与算法、操作系统、TCP/IP、HTTP/HTTPS、Linux 命令 | 第九节 · O1–O8 · N1 N3 N5 N7 · N2 N8 N9 · O4 |
 | **AI Agent**：Spring AI、Tool Calling、MCP、RAG、向量检索、混合检索、结构化输出 | A4 A2 · A5 · A1 A9 · A7 · A6 · A8 |
 | **其他**：Git、Docker、Maven、JUnit 5 | T1 |
 
-⚠️ **两个项目都没用到的**：MySQL（项目用 PostgreSQL）、分布式锁（HarborDesk 用数据库行锁）。被问“项目里怎么用的”，先说没用，再讲原理和为什么不需要。
+⚠️ **技能栏以最新简历为准**（上表消息队列一行已按 2026-12-23 的简历改动更新，其他行待对照新简历核对）。项目边界：StreamHub 用 MySQL、Redis Cluster、Kafka，Redisson 锁只用在视频详情缓存重建，业务并发不靠分布式锁；Polaris 用 PostgreSQL，V1 还没有 RAG、记忆、MCP。被问到没做过的，先说没做，再讲原理。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## 本目录说明（2026-12-16 整理时补充）
 
-- 上面是原文件 `4_八股_按面经高频.md` 的开头部分，原样保留。原文按 2026-12-13 版简历写；现行简历是 2026-12-15 技术导向版（见 `projects/README.md`），🔗 项目举例如有出入，以新版简历和代码为准。
+- 上面是原文件 `4_八股_按面经高频.md` 的开头部分，原样保留。原文按旧简历写，2026-12-25 已把 🔗 项目举例换成 StreamHub / Polaris，有出入以代码为准。
 - 正文已按主题拆进子目录，内容未改：
 
 | 目录 | 文件 | 原文章节 |
@@ -59,14 +59,14 @@
 | [JVM/运行时数据区与对象.md](JVM/运行时数据区与对象.md) | 内存区域、元空间、对象创建、对象大小、堆外内存 | 2026-12-17 |
 | [分布式/MQ作用与Kafka高性能.md](分布式/MQ作用与Kafka高性能.md) | MQ 作用与选型、Kafka 架构 / 高性能 / 高可用、顺序消费 | 2026-12-17 |
 | [AI-Agent/00_外部八股筛选与最小闭环.md](AI-Agent/00_外部八股筛选与最小闭环.md) | 外部 Agent 八股筛选、JD 对照、最小闭环 | 2026-12-17 |
-| [MySQL/00_面经MySQL题速记.md](MySQL/00_面经MySQL题速记.md) | 合计 ≥3 的 19 个 MySQL 知识点，合并问法 + 30 秒版 + 追问 + 接回 HarborDesk | 2026-12-21 |
+| [MySQL/00_面经MySQL题速记.md](MySQL/00_面经MySQL题速记.md) | 合计 ≥3 的 19 个 MySQL 知识点，合并问法 + 30 秒版 + 追问 + 接回 StreamHub（MySQL 8、Flyway 建表、游标分页、行锁） | 2026-12-21 |
 | [Redis/00_面经Redis题速记.md](Redis/00_面经Redis题速记.md) | 合计 ≥3 的 14 个 Redis 知识点，默认值按 Redis 7.2 源码/配置核对 | 2026-12-21 |
 | [Java基础与并发/00_面经Java基础与并发题速记.md](Java基础与并发/00_面经Java基础与并发题速记.md) | 合计 ≥3 的 Java 基础 12 个 + 并发 14 个知识点，含 DCL、SingleFlight 代码 | 2026-12-21 |
-| [分布式/00_面经分布式题速记.md](分布式/00_面经分布式题速记.md) | 合计 ≥3 的 29 个分布式知识点，含缺口清单 P1 的 8 篇（限流熔断、压测排查、RPC、秒杀、分布式事务、幂等、超时重试、任务恢复），接回 HarborDesk / VCA 代码 | 2026-12-21 |
-| [网络/00_面经网络题速记.md](网络/00_面经网络题速记.md) | 合计 ≥3 的 13 个网络知识点，Linux TCP 默认值按内核源码核对；JWT 提前失效接回 HarborDesk 鉴权 | 2026-12-21 |
+| [分布式/00_面经分布式题速记.md](分布式/00_面经分布式题速记.md) | 合计 ≥3 的 29 个分布式知识点，含缺口清单 P1 的 8 篇（限流熔断、压测排查、RPC、秒杀、分布式事务、幂等、超时重试、任务恢复），接回 StreamHub / Polaris 代码 | 2026-12-21 |
+| [网络/00_面经网络题速记.md](网络/00_面经网络题速记.md) | 合计 ≥3 的 13 个网络知识点，Linux TCP 默认值按内核源码核对；JWT 提前失效接回 StreamHub 鉴权，SSE 接回 Polaris | 2026-12-21 |
 | [OS/00_面经OS题速记.md](OS/00_面经OS题速记.md) | 合计 ≥3 的 10 个操作系统知识点：进程线程协程、epoll、CPU 100% 排查、虚拟内存、Docker/K8s 等 | 2026-12-21 |
-| [Spring/00_面经Spring题速记.md](Spring/00_面经Spring题速记.md) | 合计 ≥3 的 8 个 Spring 知识点；事务失效接回 HarborDesk 的 TransactionTemplate、@TransactionalEventListener、noRollbackFor | 2026-12-21 |
-| [AI-Agent/00_面经AI-Agent题速记.md](AI-Agent/00_面经AI-Agent题速记.md) | 合计 ≥3 的 32 个 AI Agent 知识点，每节接回 VCA / HarborDesk 代码事实（RRF、软预算 vs 8 轮硬上限、引用校验、任务续跑），记忆和多 Agent 写明项目没做 | 2026-12-21 |
+| [Spring/00_面经Spring题速记.md](Spring/00_面经Spring题速记.md) | 合计 ≥3 的 8 个 Spring 知识点；事务与提交后发消息接回 StreamHub | 2026-12-21 |
+| [AI-Agent/00_面经AI-Agent题速记.md](AI-Agent/00_面经AI-Agent题速记.md) | 合计 ≥3 的 32 个 AI Agent 知识点，接回 Polaris（执行日志与恢复、预算与重复调用检测、权限与污点、SSE、trace），RAG、记忆、MCP 标"计划中" | 2026-12-21 |
 | [算法/00_面经算法题速记.md](算法/00_面经算法题速记.md) | 合计 ≥3 的 32 个算法知识点，每题给思路 + Java 代码（代码都编译并跑过用例） | 2026-12-21 |
 | [其他/00_面经其他题速记.md](其他/00_面经其他题速记.md) | HR 框架（个人原因留给自己补）、学习方法、Git/CI、智力题、自我介绍、代码审查、实时数据链路、安全、反问；C++ / Go 标"不写" | 2026-12-21 |
 

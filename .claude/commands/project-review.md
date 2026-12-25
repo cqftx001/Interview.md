@@ -1,6 +1,6 @@
 ---
 description: 审查项目代码里面试官可能攻击的设计问题（先不改代码）
-argument-hint: <HarborDesk | Video-Clip-Agent>
+argument-hint: <StreamHub | Polaris>
 ---
 
 项目：$ARGUMENTS（代码位置见 `projects/README.md`）

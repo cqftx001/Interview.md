@@ -17,7 +17,7 @@ Kevin（陈启帆）准备国内大厂后端 / Agent 开发实习的知识库。
 - **`raw/` 只读，任何时候都不许修改**，包括格式化、修错字、追加内容。`.claude/settings.json` 已禁止编辑 `raw/**`。新面经要入库时，先问 Kevin 怎么处理（例如新增 `raw/面经_YYYY-MM.md`），不要改旧文件。
 - **频率只按原文实际出现的次数统计，不估算。** 口径写在 `index/topics.md` 开头：原题场次、网页篇数、面灵题次分列，合计用于排序。不要把 `QB-BYTE` 的"跨公司考察次数"或 `index/外部面经统计_2026-12.md` 里的估算轮数混进合计。
 - **原题和改写题分开说。** `EXP-xxx` 是原题；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，不能说成现场原话或真实追问顺序。
-- **项目信息以 2026-12-15 新版简历为准**（摘要在 `projects/README.md`），细节以代码为准。简历和代码对不上时列出来问 Kevin，不要自己补。没做过的东西（例如两个项目都没有 Agent 记忆模块、多 Agent、MySQL、Redis 分布式锁）不要硬套到项目上。
+- **简历项目是 StreamHub 和 Polaris**（2026-12-25 起；口径摘要在 `projects/README.md`），细节以代码为准。简历和代码对不上时列出来问 Kevin，不要自己补。Polaris 只有 V1（T0.1–T1.9）已实现，RAG、记忆、MCP、Skills、LangGraph、沙箱、评测都是计划中，必须标"计划中"，不能写成做过、不能给数字。没做过的东西不要硬套到项目上。旧项目 HarborDesk、Video-Clip-Agent 已从仓库删除，不再引用。
 - 不编造：笔记里涉及版本、默认值、源码行为的结论要写出处（官方文档或源码位置）；查不到就写"待核实"。
 
 ## 语言
@@ -41,7 +41,7 @@ index/project-questions.md  项目类问题：追问模式、按类型、原题�
 index/外部面经统计_2026-12.md  另一份 47 轮面经的估算统计，只作参考，不计入频率
 index/近期面经统计_2026-12-25.md  MJ2612 批次的单独统计（68 篇），不计入 topics.md 合计
 notes/<分类>/           八股笔记，按主题分目录
-projects/<项目>/        项目复盘：overview.md、qa.md、review.md
+projects/<项目>/        项目复盘：00_项目考点速记.md、overview.md、qa.md、review.md
 mistakes/               错题本
 mock/                   模拟面试记录 + 定制三轮题库
 tools/                  重新生成 index 的脚本和归类表
@@ -87,7 +87,7 @@ tools/                  重新生成 index 的脚本和归类表
 | `/project-review <项目>` | 审查代码里面试官可能攻击的设计问题，先不改代码 |
 | `/weekly-report` | 周报：完成情况、反复出错点、下周 10 个重点、笔记过时/矛盾检查，并更新 PROGRESS.md |
 
-项目名用 `HarborDesk` 或 `Video-Clip-Agent`，代码位置见 `projects/README.md`。
+项目名用 `StreamHub` 或 `Polaris`，代码位置见 `projects/README.md`。
 
 ## 提交
 

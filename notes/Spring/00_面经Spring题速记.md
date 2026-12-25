@@ -3,7 +3,7 @@
 - 对应知识点：`index/topics.md` Spring 分类里合计 ≥ 3 次的全部 8 个知识点，清单见 [00_知识点清单.md](00_知识点清单.md)
 - 写法：每个知识点下，把面经里的不同问法按意思合并成几道题，每道题给 30 秒版。来源 ID 可以在 `index/topics-detail.md` 里查原文
 - 最后更新：2026-12-21
-- 适用版本：Spring Boot 3.3 / Spring Framework 6.1（两个项目都是 Spring Boot 3.3.13），MyBatis 3.5
+- 适用版本：Spring Boot 3.3 / Spring Framework 6.1 为主；StreamHub 用的是 Spring Boot 4.2.1（`pom.xml`，对应 Spring Framework 7.x，小版本待核实）、MyBatis-Plus 3.5.19。Polaris 是 Python，不涉及 Spring
 - 同目录 [Spring.md](Spring.md) 是旧版题目，这里是按面经重新合并后的版本，两边冲突时以这里为准
 
 > 说明：`EXP` 开头的是原题；`WEB-BYTE`、`ML-*`、`QB-BYTE` 是网页改写题，不是面试官原话。"篇数"是面灵统计的出现篇数。Spring 在面经里频率不高（最高 13），但简历写了 Spring Boot，项目追问时很容易顺带问到，第 7 节事务和项目关系最紧。
@@ -33,6 +33,11 @@
 
 **30 秒版：** 启动类上的 `@SpringBootApplication` 是三个注解的组合：`@SpringBootConfiguration`（就是 `@Configuration`）、`@ComponentScan`（扫描启动类所在包及子包）、`@EnableAutoConfiguration`。自动配置的核心是最后一个：它通过 `AutoConfigurationImportSelector` 读取所有 jar 里的 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 文件，拿到上百个自动配置类，每个类上都有条件注解，比如 `@ConditionalOnClass`（类路径有某个类才生效）、`@ConditionalOnMissingBean`（用户没自己定义才生效）、`@ConditionalOnProperty`。所以引入 `spring-boot-starter-data-redis`，类路径上有了 Redis 客户端，`RedisAutoConfiguration` 就生效，自动建好 `RedisTemplate`；自己定义了同类型的 Bean，自动配置就让路。配置值通过 `@ConfigurationProperties` 绑定 `application.yml`。Boot 2.x 用 `spring.factories`，3.0 起自动配置只认 imports 文件。
 
+**接回项目：** StreamHub 自己写了自动配置，正好讲原理：`streamhub-common` 的 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 列了两个类。
+- `CommonWebAutoConfiguration`：`@ConditionalOnWebApplication(type = SERVLET)`，只在 Web 应用里注册请求 ID 过滤器（最高优先级）和全局异常处理。
+- `KafkaMessagingAutoConfiguration`：`@AutoConfiguration(before = KafkaAutoConfiguration.class)` + `@ConditionalOnClass(KafkaTemplate.class)`；`EventPublisher` 和死信错误处理器 `DefaultErrorHandler` 都是 `@ConditionalOnMissingBean`；启动时建 topic 要 `@ConditionalOnProperty(streamhub.kafka.declare-topics=true)`。
+- 效果：api、worker、transcoder 只要依赖 common，就自动有统一的序列化、死信和请求 ID，不用各写一遍。模块之间不直接调用，共享的只有 common 里的事件、Redis key 和只读查询接口。
+
 ### 1.2 Spring 常用注解？`@Value` 怎么用？Spring 里用了哪些设计模式？
 来源：`ML-BYTE-Q108`、`ML-BYTE-Q112`、`ML-BYTE-Q114`
 
@@ -43,7 +48,7 @@
 
 **30 秒版：** 依赖通过 starter 引入，starter 本身只是一组依赖 + 自动配置。外部配置的优先级（高到低，常用的几个）：命令行参数 → 环境变量 → `application-{profile}.yml` → `application.yml`。启动优化：缩小 `@ComponentScan` 范围、排除不需要的自动配置、延迟初始化（`spring.main.lazy-initialization=true`，代价是首次请求慢、问题晚暴露）、减少启动时的远程调用和数据库预热、用 AppCDS 或 Spring AOT + GraalVM 原生镜像（启动最快，但有反射限制）。
 
-**接回项目：** HarborDesk 用了 4 个 `@ConfigurationProperties`（JWT、登录限流、会话、refresh Cookie），并在 record 的构造器里校验配置值，比如 TTL 必须为正、`SameSite=None` 必须配 `secure`（`auth/config/*Properties.java`）。两个项目都没用原生镜像。
+**接回项目：** StreamHub 的配置都用 record 形式的 `@ConfigurationProperties`，在紧凑构造器里校验和给默认值：`AuthProperties` 要求 JWT 密钥至少 32 字节，默认 access token 15 分钟、会话 30 天、登录失败按邮箱 5 次 / 按 IP 50 次 / 15 分钟窗口；`RecallProperties` 要求线程数 1–128、超时为正，默认每路 50 ms；`FeedProperties` 默认收件箱 1000 条、每批推 500 人。配错了启动就失败。没用原生镜像。
 
 <a id="sp-ioc"></a><!-- topic: sp-ioc -->
 ## 2. IoC / DI、三层架构协作（合计 11）
@@ -63,7 +68,7 @@
 
 **30 秒版：** Controller 只管 HTTP：参数绑定和校验、调用 Service、转换返回值；Service 写业务规则和事务边界；Mapper / Repository 只管数据访问。上层通过构造器注入下层的接口，容器启动时按依赖顺序创建好。Mapper 是接口，MyBatis 在启动时为它生成代理实现注册成 Bean，所以 Service 能直接注入一个接口。
 
-**接回项目：** HarborDesk 全部用构造器注入（比如 `NoticeDispatcher` 的构造器注入了 Mapper、`TransactionTemplate`、事件发布器等）。
+**接回项目：** StreamHub 全部用构造器注入。例如 `FollowService` 构造器注入两个 Mapper、`UserEventOutbox`，再用 `@Value("${streamhub.feed.fanout-threshold:10000}")` 注入大 V 阈值，并在构造器里校验必须为正；`UserEventDispatcher` 有两个同类型的线程池，用 `@Qualifier` 区分。
 
 <a id="sp-bean"></a><!-- topic: sp-bean -->
 ## 3. Bean 生命周期与扩展点（合计 7）
@@ -96,7 +101,7 @@
 
 **30 秒版：** AOP 把日志、事务、权限、监控这类横切逻辑从业务代码里抽出来，写成切面，用切点表达式声明作用在哪些方法上。概念：切面（Aspect）、切点（Pointcut）、通知（Advice：前置、后置、返回、异常、环绕）、连接点。Spring AOP 是运行时动态代理：Bean 初始化后，`BeanPostProcessor` 判断它是否匹配某个切点，匹配就生成代理对象放进容器，调用时代理先执行通知链再调用目标方法。两种代理：JDK 动态代理基于接口，代理类实现同样的接口，用反射调用；CGLIB 生成目标类的子类，重写方法，所以 `final` 类和 `final` / `private` 方法代理不了。Spring 框架本身是有接口用 JDK、没接口用 CGLIB；Spring Boot 默认 `spring.aop.proxy-target-class=true`，统一用 CGLIB。AspectJ 是编译期或类加载期织入，功能更强，Spring AOP 只借用了它的注解和切点语法。
 
-**接回项目：** 两个项目都没有自己写 `@Aspect`，用到的 AOP 是框架提供的：`@Transactional`、`@Async`、`@TransactionalEventListener`。不要说写过切面。
+**接回项目：** StreamHub 没有自己写 `@Aspect`，也没用 `@Async`。用到的代理是框架提供的：`@Transactional`、`@TransactionalEventListener`。不要说写过切面。
 
 <a id="sp-circular"></a><!-- topic: sp-circular -->
 ## 5. 循环依赖与三级缓存（合计 6）
@@ -111,7 +116,7 @@
 
 **30 秒版：** 解决不了的：构造器注入的循环依赖（实例化都完成不了，没有半成品可暴露），prototype 作用域的循环依赖。另外，Spring Boot 2.6 起默认禁止循环依赖（`spring.main.allow-circular-references=false`），启动直接报错，因为循环依赖通常说明设计有问题。解决办法：重新划分职责、抽出第三个类、用事件解耦；临时可以用 `@Lazy` 注入一个延迟代理。
 
-**接回项目：** 两个项目都用构造器注入，按 Boot 3.3 的默认配置启动，说明没有循环依赖。
+**接回项目：** StreamHub 全部构造器注入，没用 `@Lazy`，也没打开 `allow-circular-references`，能启动就说明没有循环依赖。模块之间本来就不直接调用，只依赖 common 里的接口（如 `FollowQuery`、`VideoQuery`），依赖方向是单向的。
 
 <a id="sp-mybatis"></a><!-- topic: sp-mybatis -->
 ## 6. MyBatis 与 Spring Boot 集成（合计 5）
@@ -131,7 +136,7 @@
 
 **30 秒版：** 一级缓存在 `SqlSession` 级别，默认开启（作用域 `SESSION`）：同一个 SqlSession 里相同的查询第二次直接返回缓存，执行增删改或提交时清空。和 Spring 集成时，没有事务的话每次调用都是新的 SqlSession，一级缓存基本无效；在同一个事务里才会命中。二级缓存在 Mapper 命名空间级别，要手动开，多个 SqlSession 共享，但多表关联时容易读到旧数据，分布式部署下各实例不一致，实际项目一般不开，用 Redis 代替。
 
-**接回项目：** HarborDesk 的业务模块（通知、导入、运输单）用 MyBatis，SQL 都用 `#{}`；鉴权模块用的是 Spring Data JPA，两套并存。一个能讲的细节：HarborDesk 把一级缓存作用域改成了 `STATEMENT`（`application.properties` 的 `mybatis.configuration.local-cache-scope=statement`），注释写的原因是默认的 `SESSION` 会在同一事务里重复返回之前的结果，看不到其他事务已经提交的修改；这对"加锁后重新读状态"的逻辑很重要。
+**接回项目：** StreamHub 用 MyBatis-Plus 3.5.19：auth 模块三个 Mapper 继承 `BaseMapper`（`selectById`、`updateById`，主键 `IdType.ASSIGN_ID` 雪花 id）；其他模块全是注解手写 SQL，动态部分写在 `<script>` 里（`<foreach>` 批量 upsert、`<if>` 游标条件）。全部用 `#{}`，没有 `${}`；没有 XML，没开二级缓存，一级缓存作用域没改（默认 `SESSION`）。要知道的坑：同一事务里重复执行同一条普通查询会命中一级缓存；StreamHub 加锁读用的是单独的 `... FOR UPDATE` 语句（如 `AuthSessionMapper.selectByIdForUpdate`），不会拿到缓存里的旧值。
 
 <a id="sp-tx"></a><!-- topic: sp-tx -->
 ## 7. @Transactional 原理与失效场景（合计 5）
@@ -153,11 +158,14 @@
 6. 类不是 Spring 管理的 Bean，或者数据库引擎不支持事务（MyISAM）。
 7. 传播行为设成了 `NOT_SUPPORTED` 之类。
 
-**接回项目：** HarborDesk 有几个可以讲的点：
-- 编程式事务：`NoticeDispatcher` 用 `TransactionTemplate` 把"锁通知行 → 判断状态 → 标记发送中"放在一个短事务里，提交后才去调 SMTP，避免把慢的网络调用放进事务一直占着行锁；同时也绕开了自调用问题。
-- 提交后再执行：`ShipmentSummaryCache` 用 `@TransactionalEventListener`（默认 `AFTER_COMMIT` 阶段）删缓存，保证事务提交后才删，这就是简历上的"提交后删缓存"；通知发布到 MQ 也用了 `@TransactionalEventListener`。
-- 有意不回滚：`AuthServiceImpl.refresh` 用 `noRollbackFor = RefreshTokenReuseDetectedException.class` 等，检测到旧 refresh token 被重复使用时，要把整个会话作废并把这个修改提交，然后再把异常抛给调用方；默认回滚就会把作废操作也撤销。
-- Video-Clip-Agent 的 `@Async` 方法放在单独的 Processor 类里（如 `VideoService.submit` 调 `VideoProcessor`），也是为了避开自调用不走代理的问题。
+**接回项目：** StreamHub 有几个可以讲的点（"事务提交后发 Kafka 怎么做"是高频追问）：
+- 提交后再发消息：上传完成后 `UploadDispatcher.send` 用 `@TransactionalEventListener(phase = AFTER_COMMIT)` 发 `video.uploaded`，避免消息先到、数据还查不到。提交后进程挂了、或者发送失败，靠定时任务按 `next_dispatch_at` 扫出来重发（`UploadDispatcher.recover`）。
+- Outbox：`UserEventOutbox.enqueue` 标了 `Propagation.MANDATORY`，不在事务里调用直接报错，保证事件行和关注关系在同一个事务里提交；`UserEventDispatcher.afterCommit` 在提交后唤醒发送线程，另有每 5 秒的定时兜底。
+- 提交后删缓存：`VideoCache.changed`（`AFTER_COMMIT`）删详情缓存，就是"先写库再删缓存"。
+- 提交前：`VideoBloom.register` 用 `BEFORE_COMMIT` 把新视频加进布隆，回滚只会多一个无害的误判。
+- 提交后还要写库：`ProfileService.registered` 在 `AFTER_COMMIT` 里建用户资料，原事务已提交，所以标 `REQUIRES_NEW` 开新事务。
+- 编程式事务 + 有意不回滚：`AuthServiceImpl.refresh` 用 `TransactionTemplate`。发现旧 refresh token 被重复使用时，事务里吊销整个会话并返回"被重放"的结果，让吊销先提交，再在事务外抛异常；没有用 `noRollbackFor`。Redis 里轮换失败时用 `status.setRollbackOnly()` 回滚。
+- 点赞不在数据库事务里（先写 Redis），所以点赞事件用普通 `@EventListener`；`@TransactionalEventListener` 没有活动事务时默认不触发，这是一个容易踩的坑。
 
 <a id="sp-mvc"></a><!-- topic: sp-mvc -->
 ## 8. Spring MVC 请求处理流程（合计 3）
@@ -174,7 +182,7 @@
 
 Filter 是 Servlet 规范的，作用在 `DispatcherServlet` 外面；Interceptor 是 Spring MVC 的，能拿到具体的 Handler。
 
-**接回项目：** HarborDesk 的 JWT 认证在 Spring Security 的过滤器里做（`JwtAuthenticationFilter`），未认证的请求由 `RestAuthenticationEntryPoint` 返回统一的 JSON 错误，响应里带 `requestId`。两个项目都没开虚拟线程，Tomcat 用的是默认平台线程池。
+**接回项目：** StreamHub 的 JWT 认证用 Spring Security 的 `oauth2ResourceServer().jwt()`，在过滤器链里做：`NimbusJwtDecoder` 验 HS256 签名和 issuer，再加一个自定义校验器查 Redis，看这个 token 是不是会话当前的那个（`AuthConfiguration`、`SessionRegistryValidator`）。过滤器里的异常到不了 `@RestControllerAdvice`，所以写了 `JsonSecurityErrorHandler`，统一返回 401 / 403 / 503 的 JSON。`RequestIdFilter` 排在最前面，把请求 ID 放进 MDC 和响应头。api、worker、transcoder 都开了虚拟线程（`spring.threads.virtual.enabled=true`，各自的 `application.yml`）。
 
 ---
 
@@ -188,6 +196,6 @@ Filter 是 Servlet 规范的，作用在 `DispatcherServlet` 外面；Intercepto
 - 默认回滚规则（只回滚 `RuntimeException` 和 `Error`）：Spring Framework 参考文档 Rolling Back a Declarative Transaction
 - `@TransactionalEventListener` 默认阶段 `AFTER_COMMIT`：`TransactionalEventListener` Javadoc
 - MyBatis 一级缓存 `localCacheScope`（`SESSION` / `STATEMENT`）：MyBatis 3 文档 Configuration → settings
-- HarborDesk（main 561dbb1）：`resources/application.properties`（`local-cache-scope=statement` 及注释）、`notice/NoticeDispatcher.java`（`TransactionTemplate`、`@TransactionalEventListener`）、`shipment/ShipmentSummaryCache.java`、`auth/service/impl/AuthServiceImpl.java`（`noRollbackFor`）、`auth/config/*Properties.java`
-- Video-Clip-Agent（main 61a2a6d）：`video/VideoService.java`（`submit` 调 `@Async` 的 `VideoProcessor`）
+- StreamHub（main 278965b）：`pom.xml`（Boot 4.2.1、MyBatis-Plus 3.5.19）、`streamhub-common/src/main/resources/META-INF/spring/...AutoConfiguration.imports`、`common/web/CommonWebAutoConfiguration.java`、`common/messaging/KafkaMessagingAutoConfiguration.java`、`auth/config/AuthProperties.java`、`auth/config/AuthConfiguration.java`、`auth/service/impl/AuthServiceImpl.java`（`TransactionTemplate`、`setRollbackOnly`）、`user/service/UserEventOutbox.java`（`MANDATORY`）、`user/service/UserEventDispatcher.java`、`user/service/ProfileService.java`（`REQUIRES_NEW`）、`video/service/UploadDispatcher.java`、`video/cache/VideoCache.java`、`video/cache/VideoBloom.java`（`BEFORE_COMMIT`）
+- `@TransactionalEventListener` 在 `AFTER_COMMIT` 阶段里写库要用 `REQUIRES_NEW`、没有事务时默认不触发（`fallbackExecution=false`）：`TransactionalEventListener` Javadoc
 - 待核实：外部配置优先级只列了常用几项，完整顺序以 Spring Boot 文档 Externalized Configuration 为准

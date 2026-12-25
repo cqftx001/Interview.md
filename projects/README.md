@@ -4,42 +4,51 @@
 
 | 文件 | 内容 | 由谁生成 |
 |---|---|---|
+| `<项目>/00_项目考点速记.md` | 高频项目追问：问题 + 30 秒版 + 得分点 + 追问 + 出处，格式和 `notes/` 的速记一致，可转 OfferForge 题卡 | 手写，2026-12-25 |
 | `<项目>/overview.md` | 背景、技术栈、模块、核心流程、数据库设计、关键接口，只写代码能确认的内容 | `/project-overview <项目>` |
 | `<项目>/qa.md` | 模拟面试里我的回答，保留原话，只做语言整理 | `/project-mock <项目>` 里说"记录" |
 | `<项目>/review.md` | 面试官可能攻击的设计问题，按严重程度排序 | `/project-review <项目>` |
 
-另外两份跨项目或单独整理的复习材料：
+另外的复习材料：
 
 - [AI协作面试问答.md](AI协作面试问答.md)：AI 写了多少代码、怎么分工、怎么保证质量，每题分高分和及格两种答法
 - [StreamHub/数字测试与技术选型.md](StreamHub/数字测试与技术选型.md)：四个压测实验的条件、结果和弱点，13 个技术选型
 
 ## 项目与代码位置
 
-| 项目 | 代码仓库 | 本地目录 |
+| 项目 | 代码仓库 | 状态 |
 |---|---|---|
-| HarborDesk | github.com/cqftx001/harbordesk | （按需告诉 Claude） |
-| StreamHub | github.com/cqftx001/StreamHub | （按需告诉 Claude） |
-| Video-Clip-Agent | github.com/cqftx001/video-clip-agent | /Users/kc/Documents/video-clip-agent |
+| StreamHub | github.com/cqftx001/StreamHub（公开，只有代码和 README；完整开发记录在私有的 StreamHub-dev） | 已完成，main 278965b |
+| Polaris | github.com/cqftx001/Polaris | V1（T0.1–T1.9）已合并，main 2f75ed9；V2–V5 计划中，见仓库 Plan.md 和 task.md |
 
-## 简历口径（2026-12-15 技术导向版，原件 [Resume.pdf](Resume.pdf)）
+2026-12-25 起简历项目换成这两个，旧项目 HarborDesk、Video-Clip-Agent 的复盘材料已从本仓库删除。
 
-旧的功能导向描述已作废，深挖以这一版为准；数字和实现细节最终以代码为准，对不上时记进对应项目的 overview "需要我补充"清单。
+## 先看哪份
 
-**HarborDesk — 货柜到港确认系统（个人项目，2025.07–2026.08）**
-Java 21 / Spring Boot / MyBatis / PostgreSQL / Redis / RabbitMQ / Spring AI / MCP
-1. 逐柜确认并发：投递与确认状态分离，行锁 + 唯一约束，1,000 轮并发对照实验残留待办 46% → 0%
-2. 通知版本校验：ETA 变更作废过期通知，隔离旧邮件回复，保留同批其他柜的有效确认
-3. RabbitMQ：Outbox + 发布确认 + 定时补偿；TTL + 死信做超时跟进；SMTP 失败退避重试，结果未知转人工
-4. Redis Cache-Aside：提交后删缓存，延迟双删 + 失败重试
-5. 深分页：联合索引 + 游标替代 OFFSET，百万条模拟数据 SQL P95 472 ms → 1 ms 内
-6. AI：Playwright MCP 查码头回填船期（白名单 + 轮次上限）；逐柜提取意图 + 原文证据 + 校验，误确认率 15.2% → 3.0%
+- [StreamHub/00_项目考点速记.md](StreamHub/00_项目考点速记.md)：42 题，问题 + 30 秒版 + 得分点 + 追问 + 出处
+- [Polaris/00_项目考点速记.md](Polaris/00_项目考点速记.md)：35 题，已实现（V1）和计划中分开标
+- [StreamHub/数字测试与技术选型.md](StreamHub/数字测试与技术选型.md)、[StreamHub/上传转码与补偿机制.md](StreamHub/上传转码与补偿机制.md)：StreamHub 的长表和细节
 
-**Video-Clip-Agent — 视频理解与智能精剪 Agent（个人项目，2026.06–2026.11）**
-Java 21 / Spring Boot / Spring AI / JPA / PostgreSQL / pgvector / FFmpeg
-1. 检索：话题分段，向量 + 关键词双路 RRF，召回不足改写查询，上下文核验 + 语义去重
-2. 溯源：工具查证与结构化生成分开，抽帧 + 引用编号校验，关联时间戳
-3. 定长精剪：模型逐句评分，0/1 背包，静音检测 + VAD 移剪点
-4. 过载保护：剪辑 / 分析线程池拆分 + 限队列，模拟压测下分析耗时 9.6 s → 1.2 s
-5. 任务持久化：PG 存进度与次数，重启续跑最多 3 次，15 次强杀全恢复；合集拆检索 / 渲染两阶段复用素材
+## 简历口径
 
-技能栏里的 AQS、MVCC、事务传播、分布式锁、MCP、RAG、混合检索都可能被追问。
+**StreamHub — 高并发短视频 Feed 后端（个人项目，2026.12）**
+Java 21 / Spring Boot / MyBatis-Plus / MySQL / Redis Cluster / Redisson / Caffeine / Kafka / FFmpeg / k6
+1. 推拉结合关注流：大 V 切拉模式，只升不降、先写拉取名单再切换，读侧多路归并 + 复合游标；5,000 粉丝大 V 发一条的 Redis 写入大幅下降（口径见下）
+2. 推荐流并行召回与降级：三池 6:3:1 独立线程池，单池 50 ms 超时让位热门池，失败回退本地快照，布隆按天曝光去重；关注池加 500 ms 延迟 p50 只增加约 28 ms，无降级 521 ms
+3. 点赞分片与最终一致：16 片 Redis Set + Lua，Kafka 异步落库，状态真翻转才改计数，补偿表 + 对账；kill -9 消费者 + 停 Kafka 30 s 后两边一致
+4. 视频详情两级缓存：Caffeine + Redis，防穿透/击穿/雪崩，先写库再删缓存 + 延迟双删 + Pub/Sub；不存在 id 回源 0 次，两级同时失效 100 并发回源 1 次
+5. 上传与转码隔离：预签名分片直传、MD5 秒传，FFmpeg 独立服务、独立消费组、信号量 + 子进程超时，状态机 + 定时重投 + 死信
+
+以上取自 2026-12-23 的简历草稿（另一个任务里写的）。口径提醒：
+- 关注流写入：简历写的是 5,002 → 2（原始计数），面试主讲 5001 对 1，多出的 1 次是推荐流新作池，被问就主动说明（见 `StreamHub/数字测试与技术选型.md` 实验 1）。
+- 点赞：主讲"两边一致"，不主讲 16 秒。
+
+**Polaris — 个人学习 Agent / 自研 Agent Runtime（个人项目，2026.12 至今）**
+Python 3.12 / FastAPI + SSE / PostgreSQL + pgvector / SQLAlchemy 2 + psycopg 3 / Redis / OpenTelemetry / LangGraph（计划中）
+
+简历还没定稿。仓库 Plan.md §12 有四条草稿，其中只有第 1 条（ReAct 循环、模型网关、工具注册与权限审批、模型输出和工具意图同事务写入执行日志、崩溃恢复不重复调用模型）是已实现的；LangGraph 工作流、三层记忆、污点规则的评测数字、RAG 的 Recall@5 都还没做，草稿里的 X / Y / Z 要等实测。写进简历前先做完，或者写成"进行中"。
+
+## 简历风险点（换项目后新出现的）
+
+- 技能栏还写着 Spring AI、Spring Data JPA、PostgreSQL、RabbitMQ，旧项目删掉后，这几项在简历项目里没有支撑：StreamHub 用 MyBatis-Plus + MySQL + Kafka，Polaris 是 Python。被问"项目里怎么用的"要先说明，或者改技能栏。
+- Polaris 的 MCP、RAG、记忆、LangGraph 都是计划中，技能栏里的 MCP、RAG、混合检索目前只能讲原理和设计。
