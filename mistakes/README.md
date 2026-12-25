@@ -4,7 +4,7 @@
 
 ## 文件组织
 
-- 一个分类一个文件：`mistakes/<分类>.md`，分类和 `index/topics.md` 一致（Java基础/并发/JVM/Spring/MySQL/Redis/网络/OS/分布式/AI Agent/项目/算法/其他）。项目题按项目分：`mistakes/项目-HarborDesk.md`、`mistakes/项目-Video-Clip-Agent.md`。
+- 一个分类一个文件：`mistakes/<分类>.md`，分类和 `index/topics.md` 一致（Java基础/并发/JVM/Spring/MySQL/Redis/网络/OS/分布式/AI Agent/项目/算法/其他）。项目题按项目分：`mistakes/项目-StreamHub.md`、`mistakes/项目-Polaris.md`。
 - 每条错题用下面的格式，追加到文件末尾，不删旧记录（复习后在"复习记录"里追加一行）。
 
 ## 单条格式

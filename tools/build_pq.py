@@ -26,17 +26,17 @@ GROUPS=[('项目拷打：介绍、职责、真实性、动机、落地','Project
 ('指标与评测：口径、基线、测试条件','Metrics: definitions, baselines, test conditions',['PJ-metrics']),
 ('异常兜底、一致性与测试','Failure handling, consistency and testing',['PJ-fallback','PJ-consistency','PJ-test']),
 ('改进与扩展：优化点、重做怎么改、场景扩展','Improvements: what you would change, how the design extends',['PJ-improve','PJ-scene-extend'])]
-# 知识点 -> 可以接回的项目（依据 2026-12-15 简历，见 projects/README.md）
+# 知识点 -> 可以接回的项目（2026-12-25 起：SH = StreamHub，PL = Polaris；PL 的"计划中"表示还没写代码）
 HOOK={
-'AG-hybrid':'VCA：向量+关键词双路 RRF','AG-recall-opt':'VCA：召回不足改写查询','AG-rerank':'VCA：上下文核验+语义去重','AG-chunk':'VCA：话题分段','AG-rag-pipeline':'VCA：检索链路','AG-rag-eval':'VCA：检索效果评测（数字需按代码核实）','AG-rag-debug':'VCA：溯源与引用编号校验',
-'AG-tool':'HD：Playwright MCP 查码头；VCA：工具查证与结构化生成分开','AG-tool-reliability':'HD：MCP 白名单+轮次上限','AG-mcp-skill':'HD：Playwright MCP','AG-recovery':'VCA：PG 存进度，重启续跑最多 3 次','AG-eval':'HD：误确认率 15.2%→3.0%','AG-observability':'—（两个项目都需按代码确认有没有链路追踪）',
-'DS-async-recovery':'VCA：任务持久化与续跑；HD：Outbox 定时补偿','DS-task-claim':'VCA：任务续跑（是否有多实例抢占需按代码确认）','DS-idempotent':'HD：唯一约束防重复确认','DS-mq-reliable':'HD：Outbox+发布确认+补偿','DS-mq-delay':'HD：TTL+死信做超时跟进','DS-retry':'HD：SMTP 退避重试，结果未知转人工','RD-consistency':'HD：提交后删缓存、延迟双删','RD-why':'HD：Redis Cache-Aside','DB-pagination':'HD：联合索引+游标，P95 472ms→<1ms','DB-locks':'HD：行锁+唯一约束','DB-optimistic':'HD：通知版本校验','CC-limit':'VCA：剪辑/分析线程池拆分+限队列','CC-threadpool':'VCA：线程池拆分，9.6s→1.2s','PJ-consistency':'HD：逐柜确认并发，1000 轮残留 46%→0%','PJ-metrics':'HD：46%→0%、15.2%→3.0%、472ms→<1ms；VCA：9.6s→1.2s、15 次强杀全恢复','AG-memory':'—（简历两个项目都没写记忆模块，别硬接）','AG-multi':'—（简历没写多 Agent，别硬接）'}
+'AG-hybrid':'PL（计划中，V2）：jieba + ts_rank_cd 关键词与 pgvector 双路 RRF','AG-recall-opt':'PL（计划中）：还没做，只讲设计','AG-rerank':'PL（计划中，V2）：可选 rerank','AG-chunk':'PL（计划中，V2）：讲义入库分块','AG-rag-pipeline':'PL（计划中，V2）：入库→双路检索→RRF→带引用回答','AG-rag-eval':'PL（计划中，E1）：60 题 Recall@5 / MRR，三组对照，没跑不报数','AG-rag-debug':'PL（计划中）：引用校验（cite_check）',
+'AG-tool':'PL：Tool Registry 声明副作用/外传/可重试/超时，参数 Pydantic 校验，错误回给模型','AG-tool-reliability':'PL：有副作用且不可重试的超时返回 outcome_unknown → NEEDS_ATTENTION；连续相同调用检测','AG-mcp-skill':'PL（计划中，V2）：MCP stdio 客户端、SKILL.md 渐进加载','AG-recovery':'PL：模型响应与 PENDING 调用同事务写执行日志，启动恢复不重复调用模型','AG-eval':'PL（计划中，E1–E4）：没跑不报数','AG-observability':'PL：OTel trace（trace id = run_id）+ JSON 日志，不含消息内容；SH：Prometheus + Grafana、请求 ID',
+'DS-async-recovery':'PL：单 Worker 启动恢复；SH：视频状态机 + next_dispatch_at 扫描重投','DS-task-claim':'SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker','DS-idempotent':'SH：点赞状态真翻转才改计数；PL：Idempotency-Key、UUIDv5 invocation_id','DS-mq-reliable':'SH：Outbox（关注）/ 状态扫描重发（上传）/ 补偿表 + 对账（点赞），acks=all + 幂等生产者','DS-mq-delay':'SH：没有延迟消息，消费失败重试 3 次后进 DLQ','DS-retry':'PL：网关错误分类 + 全抖动退避，最多 3 次；SH：补偿表重发','RD-consistency':'SH：先写库再删缓存，提交后删 + 500 ms 延迟双删 + Pub/Sub 删本地缓存','RD-why':'SH：两级缓存、点赞分片 Set、关注流 ZSet 收件箱','DB-pagination':'SH：所有列表用复合游标（发布时间:id），不用 OFFSET','DB-locks':'SH：关注按 id 顺序加锁防死锁；大 V 的 user_stat 行锁热点','DB-optimistic':'SH：点赞用事件时间挡旧消息（LWW）','CC-limit':'SH：推荐三路独立线程池（SynchronousQueue，满了返回空）、转码 Semaphore','CC-threadpool':'SH：推荐召回线程池，关注池 +500 ms 时 p50 43.2 ms vs 无降级 521 ms','PJ-consistency':'SH：点赞 kill -9 消费者 + 停 Kafka 后 Redis 与 MySQL 一致','PJ-metrics':'SH：5001 对 1、p50 43.2 vs 521.3 ms、两边一致、详情回源 0 / 1 次（单机 4 核，只做前后对比）；PL：只有测试数字，没有评测','AG-memory':'PL（计划中，V3）：三层记忆，先归档再压缩','AG-multi':'PL（计划中，V4）：LangGraph Supervisor-Researcher，Send 并行'}
 out=[];A=out.append
 A('# 项目类问题汇总（project-questions）')
 A('')
 A('> 由 `raw/面经.md` 和 `raw/面经_*.md` 生成，生成日期 2026-12-21。只收"围绕候选人自己项目"的问题：项目拷打、技术选型、难点、改进，以及项目里的技术追问。')
 A('> `EXP` 是原题原文；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE`、`ML-TX`、`ML-BD` 是网页改写题，只能当题型参考，不能说成现场原话。')
-A('> "接回我的项目"一列按 2026-12-15 新版简历写（HD = HarborDesk，VCA = Video-Clip-Agent），具体实现以代码为准；写"—"的表示简历里没有对应内容，回答时不要硬套。')
+A('> "接回我的项目"一列按 2026-12-25 的简历项目写（SH = StreamHub，PL = Polaris），具体实现以代码和 `projects/<项目>/00_项目考点速记.md` 为准；标"计划中"的是 Polaris 还没写代码的部分，只能讲设计，不能说做过。')
 A('')
 A('## 一、追问模式频率（面灵字节后端题单，按篇数）')
 A('')
@@ -112,7 +112,7 @@ for i in sorted(alli):
 A('')
 A('## 四、项目相关知识点 → 可以接回的项目')
 A('')
-A('面试官从八股追到"你项目里怎么做的"时用。依据 2026-12-15 简历；数字和实现细节以代码与 `projects/` 里的复盘为准。')
+A('面试官从八股追到"你项目里怎么做的"时用。依据 2026-12-25 的简历项目（StreamHub、Polaris）；数字和实现细节以代码与 `projects/` 里的复盘为准。')
 A('')
 A('| 知识点 | 接回我的项目 |')
 A('|---|---|')

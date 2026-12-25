@@ -78,7 +78,7 @@
 
 **30 秒版：** 删除失败就重试：失败后把 key 放进重试队列（或者 MQ）异步再删；更稳的是订阅数据库 binlog（Canal 之类），由独立程序删缓存，业务代码不用管。所有缓存都带 TTL，最坏情况到期后自动纠正。延迟双删是"先删缓存 → 更新数据库 → 等一会儿再删一次"，第二次删用来清掉中间被并发读请求回填的旧值；等待时间要大于"一次读数据库 + 写缓存"的耗时，一般几百毫秒，最好异步延迟执行，不要阻塞请求线程。
 
-**接回项目：** HarborDesk 的货柜摘要缓存就是 Cache-Aside：在数据库事务提交之后才删缓存（避免事务回滚了缓存却删了、或者删早了被旧值回填），再加延迟双删和删除失败重试。注意：现在只缓存摘要，没有缓存模型结果；摘要缓存开关前后 P95 差别不显著，被问"缓存提速多少"时要如实说，讲重点放在一致性方案上。
+**接回项目：** StreamHub 视频详情就是 Cache-Aside：改库的事务提交之后（`@TransactionalEventListener(AFTER_COMMIT)`）才删缓存，避免事务回滚了缓存却删了、或者删早了被旧值回填。删的顺序：本地 Caffeine → 拿重建用的同一把 Redisson 锁删 Redis → Pub/Sub 通知其他实例删本地缓存；500 ms 后再删一次；删失败按 500 ms 起翻倍重试，总共最多试 5 次，最后靠 TTL 兜底（`VideoCache.invalidate`）。没测过缓存提速多少，讲重点放在一致性方案上。
 
 ### 2.3 数据新增或修改时，Redis 怎么感知？
 来源：`EXP-009-Q11`（字节原题）、`WEB-BYTE-075-Q01`
@@ -89,6 +89,13 @@
 来源：`ML-BYTE-Q032`、`WEB-BYTE-162-Q01`、`WEB-BYTE-167-Q02`
 
 **30 秒版：** 三种策略：Cache-Aside（应用自己管缓存，最常用）；Read/Write-Through（应用只跟缓存打交道，缓存负责同步写数据库）；Write-Behind（只写缓存，异步批量刷库）。Write-Behind 写入快，适合点赞数、浏览量这类可以容忍丢一点的计数。风险：Redis 宕机且没持久化会丢数据；刷库失败要重试和对账；恶意刷量会直接写进缓存，要先限流和校验；刷库期间数据库和缓存不一致，查询要以缓存为准。
+
+**接回项目：** StreamHub 点赞就是 Write-Behind：Redis 分片 Set 是主，Kafka 异步批量落 MySQL（`LikeService` → `streamhub-worker` 的 `LikeWriteService`）。风险对应的做法：
+- 重复消息：只有点赞状态真的翻转才改计数，事件时间挡旧消息。
+- 发 Kafka 失败：写 MySQL 补偿表，定时重发。
+- 进程在"改完 Redis、没发出消息"时被杀：两边都没记录，只能等定时对账（默认每小时）。这个没压测过。
+- 刷量：每用户每分钟 120 次的 ZSet 滑动窗口限流。
+- 实测：`kill -9` 消费者 + 停 Kafka 30 秒，最后 Redis 和 MySQL 点赞数、用户名单一致，没有请求失败。短板：Kafka 停的时候点赞请求卡在发送上，最慢 34.9 秒。
 
 ### 2.5 代码审查：查库后写缓存的代码有什么问题？
 来源：`ML-BYTE-Q034`、`ML-BYTE-Q226`
@@ -173,6 +180,8 @@
 
 **30 秒版：** 一共 16384 个槽，key 用 `CRC16(key) % 16384` 算出槽，每个主节点负责一部分槽。客户端缓存"槽 → 节点"映射，访问错了节点会收到 `MOVED` 重定向。想让几个 key 落在同一个槽（为了批量操作或 Lua），用哈希标签 `{user1}:a`、`{user1}:b`。节点之间用 Gossip 协议交换状态。扩容：把一部分槽从老节点迁到新节点，按 key 逐个 `MIGRATE`；迁移中访问到已迁走的 key 会收到 `ASK` 重定向，客户端临时去新节点查。缩容反过来，先把槽迁走再下线。
 
+**接回项目：** StreamHub 用 Redis Cluster 3 主 3 从（`docker/redis-cluster/start-cluster.sh`，本机演示，6 个节点在一个容器里）。Cluster 带来的约束在 `RedisKeys` 的注释里写明了：Lua 和多 key 命令只能碰同一个槽，所以每个脚本只碰一个 key；只有点赞分片用了哈希标签 `like:{videoId:shard}`，而且是故意让同一视频的 16 片落在不同槽。登录限流按邮箱和按 IP 两个计数器分开用单 key 命令查，不合成一个脚本。详情缓存批量读用 Redisson batch 按节点发 `HGET`，不用跨槽 `MGET`（`VideoCacheStore.read`）。
+
 ### 4.6 Redis 的线程设计和集群设计分别解决什么问题？
 来源：`WEB-BYTE-066-Q02`
 
@@ -196,6 +205,8 @@
 
 **30 秒版：** Set 无序去重；ZSet 每个成员带一个分数，按分数有序。排行榜：`ZINCRBY` 加分、`ZREVRANGE 0 9` 取前十、`ZREVRANK` 查我的名次，后两个都靠跳表的有序和跨度。ZSet 太大：只保留前 N 名（定期 `ZREMRANGEBYRANK` 裁掉尾部），或按区服、时间分片成多个 ZSet，查询时合并前 N；写入太频繁就先在本地或 MQ 里合并同一用户的多次加分再批量写。同分按时间先后排，可以把分数设计成"分数 × 10^k + (最大时间戳 − 时间戳)"。
 
+**接回项目：** StreamHub 的 ZSet：关注流收件箱 `inbox:`、作者发件箱 `outbox:`（score = 发布时间，各只留 1000 条，用 Lua 裁尾，`FeedTimelines`）、热榜 `rank:hot`（推荐取前 1000）、48 小时新作池 `pool:new`。收件箱用 ZSet 不用 List：重复推送不会出现两条，乱序到达也能按时间排好，还能按时间定位做游标。同一毫秒的条目分数相同，Redis 按成员字典序排，所以裁剪和翻页时同分的一组要整组处理，不能从中间切（`FeedTimelines`、`AuthorVideoService` 的注释）。
+
 <a id="rd-why"></a><!-- topic: rd-why -->
 ## 6. 何时引入 Redis、和数据库的职责边界（合计 24）
 
@@ -209,7 +220,12 @@
 
 **30 秒版：** 数据库负责"对"：持久化、事务、约束、复杂查询；缓存负责"快"：挡住重复的读、存临时状态。设计上任何缓存数据丢了都能从数据库重建，缓存故障时系统能降级到直接查库（慢但正确）。
 
-**接回项目：** HarborDesk 里 Redis 只做加速和临时状态：货柜摘要缓存、登录会话、登录失败限流（见 `Redis.md` 开头），丢了都能重建。VideoClip 没用 Redis，任务状态放在 PostgreSQL 里，因为要重启后续跑，需要持久化。
+**接回项目：** StreamHub 里视频详情、点赞分片是缓存，丢了能从 MySQL 重建（点赞分片缺了从点赞明细表回填）；作者主页的发件箱读不够时也会回退查 MySQL（`AuthorVideoService`）。但有几块不完全是缓存，要主动说：
+- 点赞关系 Redis 是主，MySQL 异步落库，最近几秒的点赞只在 Redis 里。
+- 登录会话：MySQL 有会话表，但"当前有效的 access token id"只在 Redis 的 `auth:session:{id}` 里。refresh 用 `SET XX`，Redis 里没有就不复活，所以这块数据丢了，用户要重新登录；Redis 不可用时鉴权直接返回 503，不放行（`SessionRegistry` fail closed）。
+- 关注流收件箱只在 Redis 里，代码里没找到丢失后从 MySQL 重建的逻辑（拿不准，被问就如实说）。
+
+Polaris 现在没用 Redis，执行日志、run 状态全在 PostgreSQL 里，因为崩溃后要恢复，需要持久化和事务。
 
 <a id="rd-bigkey"></a><!-- topic: rd-bigkey -->
 ## 7. 大 Key / 热 Key（合计 23）
@@ -223,6 +239,8 @@
 来源：`WEB-BYTE-179-Q01`
 
 **30 秒版：** 不要把所有已领用户放进一个 Set。按券 ID + 用户 ID 取模分桶成多个 Set，或者每个用户一个独立的 key `coupon:{id}:user:{uid}`（配 TTL，到活动结束过期），用 `SET NX` 判断是否领过。数据库再建 `(coupon_id, user_id)` 唯一索引兜底。
+
+**接回项目：** StreamHub 点赞关系就是这个思路：热门视频的点赞用户放一个 Set 会变成大 key、热 key，所以每个视频按用户 id 分 16 片 `like:{videoId:shard}`。花括号里带分片号，16 片落在不同槽、不同节点。分片前先对雪花 id 做 SplitMix64 混合，否则低流量时雪花 id 末尾的序号几乎都是 0，`userId % 16` 会全落到 0 号片（`RedisKeys.likeShard`）。MySQL 点赞明细表 `PRIMARY KEY (video_id, user_id)` 兜底。代价：读点赞数要 pipeline 查 16 次 `SCARD`。16 是经验值，没做过对比。
 
 ### 7.3 Redis 内存不够了怎么定位？
 来源：`ML-TX-Q035`（腾讯 1 篇）
@@ -256,6 +274,8 @@
 **30 秒版：** Redis 用一个线程执行命令，一个 Lua 脚本被当作一条命令整体执行，执行期间不会插入其他客户端的命令，所以别人看不到中间状态。但它不是事务那种"出错回滚"：脚本里某条 `redis.call` 出错，脚本就中止，前面已经执行的写操作不会撤销。所以要先在脚本开头把所有检查做完，再做修改。脚本不能执行太久，否则会阻塞整个 Redis（`busy-script` 超时后只能 `SCRIPT KILL`，已经写过数据的脚本只能 `SHUTDOWN NOSAVE`）。
 
 **追问：单条命令为什么是原子的？有哪些原子指令？** 单线程执行，一条命令执行完才处理下一条。常用的：`INCR/DECR`、`SETNX`、`SET key val NX EX`、`GETSET`、`HINCRBY`、`LPUSH/RPOP` 等。
+
+**接回项目：** StreamHub 点赞脚本（`LikeSets`）就是"先检查、再修改"：key 不存在先返回 -1（让 Java 从 MySQL 回填后重试）；`SADD/SREM` 返回 0 说明没变，只续 TTL；真的变了才续写入 TTL，并用 Redis `TIME` 返回事件时间，这个时间后面在 MySQL 里当版本号挡旧消息。分片里放了一个占位成员 `0`，因为 Set 空了 Redis 会删掉 key，就分不清"没人点赞"和"缓存没了"。
 
 ### 9.2 Lua / 原子命令怎么保证扣库存不超卖？项目里的下单资格脚本做了什么？
 来源：`ML-BD-Q038`（百度 5 篇）、`EXP-004-Q18`
@@ -306,6 +326,8 @@
 
 **30 秒版：** TTL 按数据变化频率和能容忍的不一致时间定，再加随机抖动。命中率低常见原因：TTL 太短、key 设计太细（带了时间戳或随机参数）、缓存容量不够被频繁淘汰、刚上线冷启动、访问本身很分散。评估：分别统计每层的命中率、回源 QPS、延迟分位数和内存占用，观察冷启动后多久稳定。冷转热：访问时回填就是被动转热；可以按访问次数统计，超过阈值的提前加载或放进本地缓存；大促前主动预热。
 
+**接回项目：** StreamHub 视频详情两级缓存（`VideoCache`、`VideoCacheStore`）：Caffeine 本地 15 秒、最多 2 万条；Redis 1800 秒加 0–300 秒随机；空值 60 秒；热榜前 1000 的视频再加 60 秒逻辑过期，后台 4 线程刷新。变更时 Redis Pub/Sub 频道 `cache:invalidate` 通知各实例删本地缓存。推荐流还有一份 Caffeine 热榜快照，Redis 热榜读不到时兜底。这些 TTL 都是设计时定的，没有统计命中率。
+
 ### 12.3 这算缓存吗？缓存三要素？
 来源：`ML-BYTE-Q268`
 
@@ -327,4 +349,7 @@
 
 **30 秒版：** Pub/Sub 是即发即弃：消息不存储，订阅者不在线就丢了，也没有确认。Stream 是一个持久化的追加日志：每条消息有递增的 ID（毫秒时间戳-序号），可以从任意 ID 往后读（`XREAD` / `XRANGE`），所以客户端断线重连时带上"最后收到的 ID"就能把中间漏掉的补回来。消费者组（`XREADGROUP`）支持多个消费者分摊，每条消息要 `XACK` 确认；消费者宕机后，未确认的消息留在待处理列表（PEL）里，可以用 `XPENDING` 查、`XCLAIM` / `XAUTOCLAIM` 转给别的消费者。用 `MAXLEN` 限制长度防止无限增长。所以需要回放和不丢的进度推送用 Stream，纯实时广播（如通知各实例删本地缓存）用 Pub/Sub。
 
-**接回项目：** 简历两个项目都没用 Stream。这组题来自别人的项目（`EXP-011`），被问到就按原理答，不要说成自己用过。
+**接回项目：** StreamHub 和 Polaris 都没用 Redis Stream，不要说成用过。能接的：
+- StreamHub 用 Pub/Sub 做纯广播：频道 `cache:invalidate` 通知各实例删本地缓存（`VideoCache`）。丢一条没关系，本地缓存 15 秒就过期。
+- Polaris 的 SSE 断线续传和 Stream 按 ID 回放是一个思路，但存在 PostgreSQL：事件 id = seq，客户端带 `Last-Event-ID` 重连，服务端从那之后补发（`api/sse.py`）。
+- Polaris 计划多 Worker 时用 Redis Streams 派发任务（选做，还没写代码）。

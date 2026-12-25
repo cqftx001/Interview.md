@@ -267,7 +267,7 @@
 
 **30 秒版：** RPC 的线程池负责接收和处理请求，是所有接口共用的。业务里如果有慢操作（调外部接口、跑模型、处理文件）也在这个池子里执行，一个慢接口就能占满线程，导致所有接口都超时。业务线程池的作用是隔离（舱壁）：不同类型的任务用不同的池子，各自限流、各自监控，一个慢了不影响别的。按特点分：固定大小、可伸缩（cached）、单线程（保证顺序）、定时调度（`ScheduledThreadPoolExecutor`）、ForkJoinPool（分治、工作窃取）。
 
-**接回项目：** VideoClip 的过载保护就是这个思路：剪辑（FFmpeg，CPU 和 IO 都重）和分析（调模型）拆成两个线程池，各自限制队列长度。模拟压测下剪辑满载时，分析耗时从 9.6 s 降到 1.2 s，因为分析任务不再排在一堆剪辑任务后面。
+**接回项目：** StreamHub 推荐流就是舱壁：热门、关注、新作三路召回各用一个线程池（`RecallPools`，core = max，队列是 `SynchronousQueue`），一路变慢只占满自己的池，满了这一路直接返回空，名额让给热门池。压测里给关注池加 500 ms 延迟，有降级时 p50 43.2 ms，不降级 521.3 ms（见 `projects/StreamHub/数字测试与技术选型.md` 实验 2）。转码服务另外用 `Semaphore`（默认等于 CPU 核数）限 FFmpeg 并发（`TranscoderConfiguration`）。
 
 ### 14.6 线程池优化先采集哪些指标？线程池代码 CR 看什么？
 来源：`WEB-BYTE-074-Q01`、`ML-BYTE-Q077`
@@ -387,7 +387,7 @@
 
 **30 秒版：** 虚拟线程看的是"并发连接多、大部分时间在等 IO"的服务，评估指标是同样硬件下的吞吐和延迟分位数，前提是连接池、下游限流也能跟上，否则只是把等待从线程池挪到了连接池。原生镜像（GraalVM）看的是启动速度和内存，适合 Serverless、命令行工具、扩缩容频繁的服务，代价是构建慢、峰值性能可能不如 JIT、反射要额外配置。两者解决的问题不同，按负载分别压测。
 
-**接回项目：** 两个项目都是 JDK 21，但没有用虚拟线程。VideoClip 的瓶颈在 FFmpeg 和模型调用，限制并发是为了保护资源，所以用的是有界线程池而不是无限并发。被问"为什么不用虚拟线程"可以这样答。
+**接回项目：** StreamHub 是 JDK 21，api、worker、transcoder 三个服务都开了虚拟线程（`application.yml` 里 `spring.threads.virtual.enabled: true`），接口大部分时间在等 Redis、MySQL、Kafka。但没有做开和不开的对比压测，不能说带来了多少提升。要主动说的风险：worker 里有 `synchronized` 方法内部访问 Redis / MySQL（如 `LikeSlots`），JDK 21 下可能把载体线程钉住（pinning），这是读代码的判断，没验证。FFmpeg 是独立进程，靠 `Semaphore` 限并发，和虚拟线程无关。Polaris 是 Python asyncio，不涉及。
 
 <a id="cc-locks"></a><!-- topic: cc-locks -->
 ## 21. Java 锁分类（合计 11）

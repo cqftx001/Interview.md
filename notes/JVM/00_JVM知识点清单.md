@@ -323,7 +323,7 @@ JVM
 - **8 → 17**：写代码有 `var`、switch 表达式、文本块、record、`instanceof` 模式匹配、sealed；运行时有模块化、G1 默认、CMS 删除、ZGC 生产可用。
 - **17 → 21**：**虚拟线程**、switch 模式匹配、record 模式、`SequencedCollection`、分代 ZGC。
 - **虚拟线程**：适合 IO 密集、高并发；CPU 密集没收益；JDK 21 在 `synchronized` 里阻塞会 pinning（JDK 24 解决）。
-- **为什么选 21**：Spring Boot 3 要求至少 17，新项目直接用最新 LTS。
+- **为什么选 21**：Spring Boot 3 / 4 要求至少 17，新项目直接用最新 LTS；StreamHub 也开了虚拟线程（21 才正式可用）。
 - 考过的题：速记 4.4、6.1–6.3、7
 
 ---
@@ -332,9 +332,9 @@ JVM
 
 | 知识点 | 怎么接 |
 |---|---|
-| K5 堆外内存、K15 OOM | Video-Clip-Agent：ffmpeg 是外部进程（每个约 235 MB），不在 JVM 堆里，靠有界线程池（6 线程、队列 10，满了 429）限制并发来控制内存 |
-| K10 收集器 | 两个项目都是 JDK 21 默认 G1，没调参数 |
-| K24 版本 | 两个项目都是 JDK 21 + Spring Boot 3.3.13；**没用虚拟线程、没用原生镜像**，如实说 |
+| K5 堆外内存、K15 OOM | StreamHub 转码：FFmpeg 是外部进程，不在 JVM 堆里，靠 `Semaphore` 限并发（默认 = CPU 核数）、进程超时 10 分钟、容器限 2 GB 来控制内存；stderr 只留最后 2 KB（`Ffmpeg`、`TranscodeListener`） |
+| K10 收集器 | StreamHub 是 JDK 21 默认 G1，没调参数，没配 GC 日志和堆转储 |
+| K24 版本 | StreamHub 是 JDK 21 + Spring Boot 4.2.1；**开了虚拟线程**（`spring.threads.virtual.enabled=true`），没用原生镜像；JDK 21 下 `synchronized` 里阻塞会 pinning，worker 有两个 `synchronized` 定时方法要注意（`LikeSlots.refresh`、`HeatWorker.scanCountChanges`） |
 | 其余 | 无，不硬套；没有线上 OOM 或调优经历，不要编 |
 
 ---

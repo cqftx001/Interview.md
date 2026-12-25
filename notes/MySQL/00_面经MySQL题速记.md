@@ -3,7 +3,7 @@
 - 对应知识点：`index/topics.md` MySQL 分类里合计 ≥ 3 次的全部 19 个知识点，清单见 [00_知识点清单.md](00_知识点清单.md)
 - 写法：每个知识点下，把面经里的不同问法按意思合并成几道题，每道题给 30 秒版。来源 ID 可以在 `index/topics-detail.md` 里查原文
 - 最后更新：2026-12-20
-- 适用版本：MySQL 8.0 / InnoDB。项目里用的是 PostgreSQL 16，差别见 13.4
+- 适用版本：MySQL 8.0 / InnoDB。StreamHub 用的就是 MySQL 8（MyBatis-Plus + Flyway，建表在各模块 `src/main/resources/db/migration/`，隔离级别没改，用默认的可重复读）；Polaris 用 PostgreSQL 16，差别见 13.4
 
 > 用法：先看第 0 节的表，按合计从高往低背。每题的 30 秒版就是面试时的第一段回答，追问再展开。想看更细的推导，看同目录的 `数据库.md`（M1–M11）。
 >
@@ -141,7 +141,10 @@
 
 **30 秒版：** 先查 1 次拿到 N 条主记录，再对每条各查一次关联数据，共 N+1 次。ORM 懒加载最容易出现。优化：用 JOIN 一次查出来，或者先收集 N 个 ID 再用 `IN` 批量查一次（JPA 用 `JOIN FETCH` / `@EntityGraph`，MyBatis 用批量查询）。
 
-**接回项目：** HarborDesk 有完整案例：百万条模拟数据下，深分页从 OFFSET 改成联合索引 + 游标，P95 从 472 ms 降到 1 ms 内；超时扫描加联合索引后 63 ms 降到 10 ms（见 `数据库.md` M4，数字口径以代码仓库的测量文档为准）。
+**接回项目：** StreamHub 没做过慢 SQL 优化前后的对比，没有这类数字，不要编。能讲的是怎么避开 N+1：
+- 评论列表：先查一页一级评论，再用一条 SQL 取每条评论的前几条回复（`ROW_NUMBER() OVER (PARTITION BY root_id ORDER BY id)`），再用一条 `GROUP BY root_id` 取回复数，不是每条评论各查一次（`CommentMapper.firstReplies` / `replyCounts`，`CommentService`）。
+- 视频详情、计数：缓存没命中的 id 收集起来，一次 `IN` 批量查（`VideoDetailMapper.details`、`LikeMapper.counters`）。
+- 关注流过滤取关：一页里的作者一次 `followee_id IN (...)` 查完（`FollowMapper.followingAmong`）。
 
 <a id="db-log"></a><!-- topic: db-log -->
 ## 5. redo / undo / binlog 与两阶段提交（合计 28）
@@ -266,6 +269,13 @@ binlog 不能代替 redo：binlog 不知道哪些修改已经刷进数据页，�
 
 **30 秒版：** InnoDB 会自动检测死锁，回滚代价小的那个事务，报错 1213。排查：`SHOW ENGINE INNODB STATUS` 看 `LATEST DETECTED DEADLOCK`，能看到两个事务各自持有和等待的锁、对应 SQL；开 `innodb_print_all_deadlocks` 把所有死锁记到错误日志。常见原因是两个事务按不同顺序锁同一批行，或者间隙锁互相等插入意向锁。预防：固定加锁顺序、缩短事务、条件走索引、必要时降到 RC。
 
+**接回项目：** StreamHub 里能讲的锁：
+- 固定加锁顺序防死锁：A 关注 B 和 B 关注 A 同时发生，都要改两人的 `user_stat` 计数。代码先锁 id 小的那行，再锁 id 大的（`FollowService.lockPair`）。refresh 和 logout 都是先锁会话行再锁 token 行（`AuthServiceImpl`）。
+- 共享锁：发回复时对根评论 `FOR SHARE`，和"删除整个楼"互斥，但多条回复之间不互相挡（`CommentMapper.lockThread`）。
+- 行锁热点：计数表一个视频一行。热门视频如果每次点赞都同步 `UPDATE` 这一行，请求会排队等锁。所以点赞先写 Redis，Kafka 异步落库，一批消息里同一个视频的变化先合并，只更新一次计数（`LikeWriteService.persist`）。
+- 还没解决的热点：被大量关注的作者，每次关注都要锁并更新他那一行 `user_stat`。代码里能看到，没压测过。
+- 影响行数的坑：MySQL Connector/J 默认带 `CLIENT_FOUND_ROWS`，`ON DUPLICATE KEY UPDATE` 值没变也返回 1，真的改了返回 2。点赞落库先插入一行"未点赞"占位，再 upsert，只有返回 2 才算状态真的翻转、才改计数（`LikeWriteMapper.seed` / `apply` 的注释）。
+
 <a id="db-composite"></a><!-- topic: db-composite -->
 ## 10. 联合索引与最左前缀（合计 20）
 
@@ -307,7 +317,10 @@ binlog 不能代替 redo：binlog 不知道哪些修改已经刷进数据页，�
 
 **30 秒版：** 库存：先查出 `stock` 和 `version`，`UPDATE ... SET stock=stock-1, version=version+1 WHERE id=? AND version=? AND stock>0`，失败就重新读再试，设重试上限。高并发下更简单的是去掉版本号，直接 `WHERE stock>0` 条件扣减。文档：每次保存带上读到的版本号，版本不一致就拒绝并让用户合并，同时保留历史版本表；字段级的 Patch 只改动过的字段，能减少冲突，但同一字段并发改仍要靠版本号判断。
 
-**接回项目：** HarborDesk 的"通知版本校验"就是版本号思路：通知有 `revision`，`(shipment_id, revision)` 唯一约束，ETA 变了旧通知标为 `SUPERSEDED`，发送前再检查一次有没有过期。逐柜确认用的是悲观锁：`SELECT ... FOR UPDATE` 锁住同一行后重新判断状态，配合唯一约束，1,000 轮并发对照实验里残留待办从 46%（无锁对照组）降到 0%。
+**接回项目：** StreamHub 乐观、悲观两种都有，对比着讲：
+- 乐观（条件更新，看影响行数）：视频状态机都是 `UPDATE video_info SET status=... WHERE id=? AND status='UPLOADING'` 这类写法，影响 0 行就说明状态已被别人改了（`VideoMapper.begin`、`TranscodeMapper.publish` / `fail`）。大 V 切拉模式 `WHERE upgrade_requested AND fanout_mode='PUSH'`，只有一个请求能拿到 1（`RelationMapper.completeUpgrade`）。
+- 用事件时间当版本号：点赞落库 `ON DUPLICATE KEY UPDATE status = IF(event_at < #{at}, #{status}, status)`，旧消息改不动新状态（`LikeWriteMapper.apply`）。
+- 悲观（`FOR UPDATE`）：refresh token 轮换先锁会话行、再锁 token 行，所有写这条链的地方都按这个顺序（`AuthServiceImpl.refresh`、`AuthSessionMapper.selectByIdForUpdate`）。关注 / 取关锁两个用户的 `user_stat` 行，按 id 小的先锁，互关的两个请求不会死锁（`FollowService.lockPair`）。
 
 <a id="db-index-fail"></a><!-- topic: db-index-fail -->
 ## 12. 索引失效（合计 17）
@@ -347,7 +360,10 @@ binlog 不能代替 redo：binlog 不知道哪些修改已经刷进数据页，�
 
 **30 秒版：** 几个主要差别：PG 的表是堆表，没有聚簇索引，所有索引都指向行的物理位置；MVCC 实现不同，PG 把旧版本直接留在表里，要靠 VACUUM 清理，MySQL 把旧版本放 undo；PG 默认读已提交，MySQL 默认可重复读；PG 的数据类型和扩展更丰富（JSONB、数组、pgvector），SQL 标准支持更完整；MySQL 生态和运维经验在国内更普遍，简单读写场景性能好。
 
-**接回项目：** 两个项目都用 PostgreSQL。VideoClip 用 pgvector 做向量检索，把向量和业务数据放在同一个库里，少维护一个向量数据库。HarborDesk 用 PG 默认的读已提交，所以确认和超时扫描都先 `FOR UPDATE` 锁同一行再判断状态。
+**接回项目：** StreamHub 和 Polaris 各用一个，正好对比。StreamHub 用 MySQL 8，默认可重复读。Polaris 用 PostgreSQL 16（默认读已提交），原因：
+- 计划里 RAG 要用 pgvector 存向量，和业务数据放同一个库，少维护一个向量库（计划中，V2 做，还没写代码）。
+- 用到了 PG 特有的功能：advisory lock 保证同一时间只有一个 worker（`core/worker.py`，`pg_try_advisory_lock`）；建 run 时对会话行加 `FOR NO KEY UPDATE`（SQLAlchemy `with_for_update(key_share=True)`），同一会话一次只进一个请求，又不挡外键检查（`core/sessions.py`）。
+- 写执行日志前先 `FOR UPDATE` 锁 runs 行，再取下一个 seq，所以 seq 连续（`core/journal.py` `_lock_run`）。
 
 ### 13.5 数据页怎么组织？数据碎片是什么、怎么处理？数据库备份怎么做？
 来源：`ML-BYTE-Q013`、`ML-BD-Q015`
@@ -404,7 +420,13 @@ SELECT * FROM (
 
 作用是用额外的有序结构换查询速度，代价是空间和写入成本。
 
-**接回项目：** HarborDesk 用了主键、唯一约束（如 `(shipment_id, revision)` 防重复通知）、联合索引（深分页游标、超时扫描）。VideoClip 用 pgvector 的向量索引（这是 PG 的，不是 MySQL）。具体索引列表以代码里的建表脚本为准。
+**接回项目：** StreamHub 的索引都在 Flyway 脚本里（`streamhub-*/src/main/resources/db/migration/`），挑几个讲：
+- 联合主键当唯一约束：点赞明细 `PRIMARY KEY (video_id, user_id)`、关注 `(follower_id, followee_id)`、收藏 `(user_id, video_id)`，重复写靠 `ON DUPLICATE KEY` / `INSERT IGNORE` 变成无操作。
+- 唯一索引：`uk_auth_account_email`、`uk_auth_refresh_token_hash`（只存 token 的 SHA-256）。
+- 反向查询的二级索引：关注表主键是"我关注了谁"，另建 `idx_followers (followee_id, follower_id)` 查"谁关注了我"，推送粉丝时按 `follower_id > ?` 翻页，索引覆盖不回表。
+- 游标翻页的联合索引：`idx_video_author (author_id, status, published_at, id)`、`idx_user_likes (user_id, status, event_at, video_id)`、`idx_comment_video (video_id, root_id, status, id)`。
+- 扫描任务的索引：`idx_video_dispatch (status, next_dispatch_at)`、补偿表 `idx_like_retry (next_attempt_at, event_id)`、Outbox `idx_user_event_due (retry_at, id)`。
+- 没有全文索引、没有向量索引。
 
 <a id="db-sharding"></a><!-- topic: db-sharding -->
 ## 16. 分库分表（合计 11）
@@ -439,7 +461,11 @@ SELECT * FROM (
 
 **30 秒版：** 不要一条 SQL 全拉进内存。按主键游标分批取（每批几千行），处理完一批再取下一批；或者用 JDBC 流式结果集（MySQL 驱动设置 `fetchSize=Integer.MIN_VALUE` 或开 `useCursorFetch`），边读边处理。大批量导出可以放到从库或离线任务里。
 
-**接回项目：** HarborDesk 的深分页优化就是 17.1 + 17.2：联合索引 + 游标替代 OFFSET，百万条模拟数据、翻到 90 万行左右时，P95 从 472 ms 降到 1 ms 内。
+**接回项目：** StreamHub 所有列表都用游标，没有 OFFSET，就是 17.1 + 17.2 的写法（没有做过 OFFSET 对比，没有数字）：
+- 作者主页、我点赞的视频：复合游标，`published_at < ? OR (published_at = ? AND id < ?)`，`ORDER BY published_at DESC, id DESC`，配 `idx_video_author (author_id, status, published_at, id)`（`VideoDetailMapper.byAuthor`、`LikeMapper.likedVideos`）。带上 id 是因为同一毫秒可能有多条。
+- 评论、粉丝列表：雪花 id 本身有序，直接 `id < ?` / `follower_id > ?`（`CommentMapper.topLevel`、`FollowMapper.followers`）。
+- 关注流在 Redis 里合并收件箱和发件箱，游标是"发布时间:视频 id"，道理一样。
+- 17.3 的分批取：粉丝推送按 `follower_id > ?` 每批取一页粉丝再推（`FeedFanoutService`），点赞对账按 `video_id > ?` 每批 500 个视频（`LikeAuditMapper.recent`）。
 
 <a id="db-es"></a><!-- topic: db-es -->
 ## 18. Elasticsearch 与 MySQL（合计 8）

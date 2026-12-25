@@ -1,6 +1,6 @@
 ---
 description: 面试官模式，针对项目连续追问；我说"记录"时整理进 qa.md
-argument-hint: <HarborDesk | Video-Clip-Agent>
+argument-hint: <StreamHub | Polaris>
 ---
 
 项目：$ARGUMENTS

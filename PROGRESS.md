@@ -5,9 +5,16 @@
 ## 当前目标
 
 - 2027 暑期实习 + 国内大厂日常实习，后端 / Agent 开发方向，字节为主。
-- 两个简历项目：HarborDesk、Video-Clip-Agent（简历口径见 `projects/README.md`）。
+- 两个简历项目：StreamHub（已完成）、Polaris（V1 已完成，V2–V5 计划中）。简历口径见 `projects/README.md`。2026-12-25 起旧项目 HarborDesk、Video-Clip-Agent 不再使用。
 
 ## 已完成
+
+- 2026-12-25 简历项目换成 StreamHub + Polaris，清掉旧项目内容
+  - 删除 `projects/HarborDesk/`、`projects/Video-Clip-Agent/`。`notes/` 里所有"接回项目"、🔗 行和出处里的 HarborDesk / VCA 内容，改成 StreamHub / Polaris 里对着代码核实过的做法（StreamHub main 278965b，Polaris main 2f75ed9），接不上的写"不硬套"。Polaris 没写代码的部分一律标"计划中"。
+  - 新增 `projects/StreamHub/00_项目考点速记.md`（42 题）和 `projects/Polaris/00_项目考点速记.md`（35 题）：问题 + 30 秒版 + 得分点 + 追问 + 出处，格式同 `notes/` 速记，方便转 OfferForge 题卡。
+  - `tools/build_pq.py` 的"知识点 → 项目"表改成 SH / PL，重跑 `rebuild.sh`，`index/project-questions.md` 只有这一列变化。
+  - `mock/定制三轮面试题_2026-12.md` 删掉旧项目的二面追问链和数字质疑，改为指向两份考点速记。
+  - 代码里新发现、旧笔记写错的：StreamHub 三个服务都开了虚拟线程；Redisson 锁只用在详情缓存；Kafka 是单 broker、副本数 1；点赞另有 ZSet 滑动窗口限流（每人每分钟 120 次）。
 
 - 2026-12-25 面灵 2026-12 网页面经入库（MJ2612）
   - 新增 `raw/面经_2026-12-25.md`（只读）：字节 27、腾讯 11、美团 8、快手 5、小红书 5、阿里 4、蚂蚁 3、京东 3、百度 1、拼多多 1，共 72 篇 1,199 条题目，编号 `MJ2612-<公司>-<序号>-Qnn`。属于网页改写题，不是原文。
@@ -30,7 +37,7 @@
   - 门槛 3 次：全库 215 个知识点过线，其中 11 个技术目录 189 个（项目类走 `projects/`，HR、Go/C++ 不写）。
   - 新增 `tools/build_notes_index.py`（`rebuild.sh` 最后一步）：每个目录生成 `00_知识点清单.md`，按 `<!-- topic: -->` 标记算覆盖。
   - 第 1 批写完 MySQL 19、Redis 14、Java基础与并发 27（jb-jdk 指向 JVM 速记）；JVM 速记补了标记，5 个全覆盖。共 65 个。
-  - 第 2 批写完分布式 29（缺口清单 P1 的 8 篇并入，HarborDesk / VCA 的接回按 main 561dbb1 / 61a2a6d 代码核对）。
+  - 第 2 批写完分布式 29（缺口清单 P1 的 8 篇并入，接回项目当时按旧项目代码核对，2026-12-25 已换成新项目）。
   - 第 3 批写完网络 13、OS 10。
   - 第 4 批写完 Spring 8。
   - 第 5 批写完 AI-Agent 32。
@@ -79,9 +86,9 @@
 - [ ] 补 `notes/其他/00_面经其他题速记.md` 里标"需 Kevin 自己补"的个人信息（转码原因、离职原因、到岗日期、城市、最近在学什么）
 - [ ] 按速记逐个知识点自测，状态改成 🟡 / ✅（改 `index/topics.md` 状态列）
 - [x] 按 `notes/00_八股缺口清单.md` 第 5 节写 P1 的 8 篇（已并入分布式速记）：限流熔断降级、性能排查与压测、RPC、秒杀、分布式事务、接口幂等、超时重试、异步任务恢复
-- [ ] 最小闭环动手项 D1–D4（见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3.2 节）：人工核对 VCA 22 题标准答案、人工复核 HD 40 封回信标注、默写两张链路图、决定 VCA 工具循环是否加硬上限；之后做 D7（Python 最小 Agent）并准备 K13 AI Coding 经历题
-- [ ] `/project-overview HarborDesk`，补完"需要我补充"的问题
-- [ ] `/project-overview Video-Clip-Agent`，补完"需要我补充"的问题
+- [ ] 最小闭环动手项（已按 Polaris 重写，见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3 节）：先做 D1（默写事务边界图和恢复规则表），准备 K13 AI Coding 经历题
+- [ ] 按 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md` 逐题口述，答不好记进 `mistakes/项目-<项目>.md`
+- [ ] Polaris 简历条目定稿（只写已实现的，计划中的写"进行中"）；技能栏里 Spring AI、JPA、PostgreSQL、RabbitMQ 在新项目里没有支撑，决定改不改
 - [ ] 把 `notes/` 里已有的八股题号和 `index/topics.md` 的知识点对上，已有笔记的知识点状态改成 🟡
 - [ ] 每周跑一次 `/weekly-report`
 
@@ -91,4 +98,4 @@
 - 腾讯、百度题单里面灵转载的同一篇面经已尽量去重，个别题篇数可能差 1；百度合集类帖子题目多但只算 1 篇，部分题的篇数偏低。
 - AI Coding 排第一，主要是因为腾讯/百度/字节的"AI 提效"类 HR 追问也归在这里，复习时它更偏项目与经历题。
 - 新题的知识点归类是按题意人工复核的，个别归类可以再调（改 `tools/map/ml.txt` 后跑 `tools/rebuild.sh`）。
-- `notes/`、`mock/` 里的现有内容按 2026-12-13/14 的简历写，与 2026-12-15 新版简历有出入时以新版为准。
+- `notes/`、`mock/` 的项目内容 2026-12-25 已换成 StreamHub / Polaris；Polaris 进入 V2 后，标"计划中"的地方要随实现更新。

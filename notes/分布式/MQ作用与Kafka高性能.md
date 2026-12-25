@@ -2,8 +2,8 @@
 
 - 对应知识点：`index/topics.md` 分布式 #1「MQ 作用、选型、Kafka 架构与高性能」，分布式 #18「顺序消费」
 - 频率：MQ 作用与 Kafka 合计 46 / 原题场次 2（字节面灵 25、腾讯 12、百度 5）；顺序消费合计 10 / 原题场次 1
-- 最后更新：2026-12-17
-- 适用版本：Kafka 4.x（2025-03 发布 4.0）；RabbitMQ 4.x（HarborDesk 用的镜像是 `rabbitmq:4-alpine`）
+- 最后更新：2026-12-25（接回项目改为 StreamHub）
+- 适用版本：Kafka 4.x（2025-03 发布 4.0；StreamHub 用的镜像是 `apache/kafka:4.1.0`）；RabbitMQ 4.x
 - 和 [消息队列.md](消息队列.md) 的分工：那篇讲可靠投递、幂等、死信、积压（Q1–Q7），这篇补它没展开的"为什么用 MQ、Kafka 内部、顺序"
 
 ---
@@ -95,10 +95,10 @@
 
 ## 接回我的项目
 
-- **为什么用 MQ（HarborDesk）**：发邮件是慢操作、而且会失败，放在请求里同步做，接口会很慢，SMTP 一出问题整个确认流程就卡住。所以把通知写库后交给 RabbitMQ 异步投递；24 小时后检查有没有确认，用的是 TTL + 死信实现的延迟消息。这正好对应"异步"和"延迟任务"两个用途。量很小，用不上 Kafka 的吞吐，所以选 RabbitMQ。
-- **HarborDesk 不依赖消息顺序**：同一个运输单的 ETA 可能更新好几次，旧通知和新通知可能乱序投递。项目里靠的是第 7 题最后说的那种思路：通知带 revision（版本号），新版本会把旧通知标成作废，发送前还会再检查一次是不是已经过期。这比强行保证消息顺序更可靠，被问"顺序消费"时可以拿它举例。
-- **诚实边界**：HarborDesk 的 `compose.yaml` 是单节点 `rabbitmq:4-alpine`，队列是普通的 durable 队列，没有用仲裁队列，所以没有做 MQ 本身的高可用。项目的思路是"MQ 挂了，数据库定时扫描也能把流程跑完"，MQ 只是让通知更及时，不是唯一的状态来源。被问 MQ 高可用时先讲这个兜底，再讲上生产会改成仲裁队列。
-- Video-Clip-Agent 没有用 MQ，任务队列是进程内的有界线程池 + PostgreSQL 持久化任务状态。被问"为什么不用 MQ"时可以说：单机部署、任务量小，用数据库记录状态就能做到重启续跑，引入 MQ 收益不大。
+- **为什么用 MQ（StreamHub）**：按场景说，不只背"解耦、异步、削峰"。转码一次可能几分钟，HTTP 请求撑不住，所以上传完成后发 `video.uploaded`，转码服务异步做，接口立刻返回"转码中"；推给粉丝要写几千个收件箱，同步做发布耗时会跟粉丝数涨，所以发 `video.published` 交给 worker；点赞落库同步写会让热门视频的计数行互相等锁，所以 Kafka 批量消费，一批消息对一个视频只更新一次计数。登录、查详情这种要马上拿结果的不用 MQ。选 Kafka：一条事件要给多个消费组各消费一次，点赞要按视频 id 分区有序 + 批量拉取，正好对应第 3、7 题；这个规模用 RabbitMQ 也能做。
+- **StreamHub 的顺序**：第 7 题两种做法都用了。分区键：事件按业务 id 做 key（点赞、视频事件按 videoId，关注事件按 followerId，`DomainEvent.partitionKey()`）；Outbox 投递时同一个 topic + key 前面没发完就不发后面的，防止"关注"重试时被"取关"超车（`OutboxMapper.due`）。不依赖顺序：点赞落库按事件时间（Redis 改动时间）比较，晚到的旧消息不覆盖新状态（`LikeWriteMapper.apply`）。
+- **诚实边界**：StreamHub 的 `docker-compose.yml` 是单 broker（KRaft 单节点），建 topic 的副本数默认 1，没配 `min.insync.replicas`，所以没有做 MQ 本身的高可用，单副本下 `acks=all` 实际只等 leader。兜底在 MySQL：Outbox、视频状态行和补偿表都能在 Kafka 恢复后重发。被问 MQ 高可用时先讲这个兜底，再讲上生产会用 3 副本 + `min.insync.replicas=2`。
+- **rebalance（第 6 题）**：转码一个任务可能好几分钟，超过 `max.poll.interval.ms` 就会被踢出组。`TranscodeListener` 设 `max.poll.records=1`，拿到消息先暂停这个分区，交给线程池处理，做完再提交 offset、恢复分区，期间 poll 照常跑，不会被判定为挂了。Polaris 没用 MQ，任务队列是进程内队列 + PostgreSQL 执行日志，单 Worker 部署，重启靠日志恢复。
 
 ---
 
@@ -108,5 +108,5 @@
 - KIP-679：生产者默认 `acks=all`、`enable.idempotence=true`，3.0 起：https://cwiki.apache.org/confluence/spaces/KAFKA/pages/165221843/KIP-679+Producer+will+enable+the+strongest+delivery+guarantee+by+default
 - `max.in.flight.requests.per.connection` 官方说明（默认 5；开幂等时必须不超过 5，broker 每个生产者最多保留 5 个批次）：转引自 https://kafka-options-explorer.conduktor.io/config/max-in-flight-requests-per-connection/
 - RabbitMQ 4.0 删除经典队列镜像、推荐仲裁队列：https://www.cloudamqp.com/blog/rabbitmq-403.html ，迁移指南 https://www.rabbitmq.com/docs/migrate-mcq-to-qq
-- HarborDesk：`compose.yaml`（`rabbitmq:4-alpine`），`notice/NoticeQueueConfig.java`（`QueueBuilder.durable`）
+- StreamHub（main 278965b）：`docker-compose.yml`（`apache/kafka:4.1.0`，`KAFKA_NODE_ID: 1`）、`streamhub-api/src/main/resources/application.yml`（`acks: all`、`enable.idempotence: true`、`replicas: 1`）、`common/event/DomainEvent.java`、`common/event/KafkaTopics.java`、`user/mapper/OutboxMapper.java`、`worker/like/LikeWriteMapper.java`、`transcoder/service/TranscodeListener.java`；选型理由参考 `projects/StreamHub/数字测试与技术选型.md` 第二部分第 1、2 题
 - 待核实：各 MQ 吞吐量级只是业界常见说法；Kafka 零拷贝在 TLS 下失效的官方表述

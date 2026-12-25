@@ -1,6 +1,6 @@
 ---
 description: 用面经里的高频项目题逐个问我，答不好的记入 mistakes/
-argument-hint: <HarborDesk | Video-Clip-Agent>
+argument-hint: <StreamHub | Polaris>
 ---
 
 项目：$ARGUMENTS
