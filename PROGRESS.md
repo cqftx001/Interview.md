@@ -9,6 +9,7 @@
 
 ## 已完成
 
+- 2026-12-25 新增根目录 `面试存在的问题点.md`，先汇总第 1 轮模拟和之后复习中的问题；README 已加链接
 - 2026-12-25 简历项目换成 StreamHub + Polaris，清掉旧项目内容
   - 删除 `projects/HarborDesk/`、`projects/Video-Clip-Agent/`。`notes/` 里所有"接回项目"、🔗 行和出处里的 HarborDesk / VCA 内容，改成 StreamHub / Polaris 里对着代码核实过的做法（StreamHub main 278965b，Polaris main 2f75ed9），接不上的写"不硬套"。Polaris 没写代码的部分一律标"计划中"。
   - 新增 `projects/StreamHub/00_项目考点速记.md`（42 题）和 `projects/Polaris/00_项目考点速记.md`（35 题）：问题 + 30 秒版 + 得分点 + 追问 + 出处，格式同 `notes/` 速记，方便转 OfferForge 题卡。
