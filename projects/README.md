@@ -28,6 +28,7 @@
 - [StreamHub/00_项目考点速记.md](StreamHub/00_项目考点速记.md)：42 题，问题 + 30 秒版 + 得分点 + 追问 + 出处
 - [Polaris/00_项目考点速记.md](Polaris/00_项目考点速记.md)：35 题，已实现（V1）和计划中分开标
 - [StreamHub/数字测试与技术选型.md](StreamHub/数字测试与技术选型.md)、[StreamHub/上传转码与补偿机制.md](StreamHub/上传转码与补偿机制.md)：StreamHub 的长表和细节
+- [StreamHub/八股重点清单.md](StreamHub/八股重点清单.md)：按简历 5 条列出会被顺着问的八股点，每点写 StreamHub 里对应的代码，并链到 `notes/` 的笔记（Redis、Kafka 是重点）
 
 ## 简历口径
 
