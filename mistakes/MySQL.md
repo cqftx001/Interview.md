@@ -11,3 +11,15 @@
   - 批量消费把同一视频的增量合并成一次更新。
   - 出处：StreamHub `LikeWriteService`。
 - 复习记录：
+
+### 2026-12-27｜联合索引与最左前缀（含范围/排序场景）
+- 题目：扫描待重发视频的 SQL 怎么建索引？
+- 来源：mock/2026-12-27-综合-StreamHub-第4轮.md 第 13 题
+- 我的回答：（状态、租约、重发时间），状态区分度高。
+- 问题在哪：答不全：租约条件是范围，不该放中间；状态在前的理由不对。
+- 正确要点：
+  - 等值条件在前，范围在后。
+  - `(status, next_dispatch_at)`，排序也能用上，租约条件回表过滤。
+  - `EXPLAIN` 看 `key`、`type=range`、`rows`、有没有 `Using filesort`。
+  - 出处：StreamHub `V3001__create_video_tables.sql`、`VideoMapper.stalled`。
+- 复习记录：

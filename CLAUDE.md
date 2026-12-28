@@ -17,7 +17,7 @@ Kevin（陈启帆）准备国内大厂后端 / Agent 开发实习的知识库。
 - **`raw/` 只读，任何时候都不许修改**，包括格式化、修错字、追加内容。`.claude/settings.json` 已禁止编辑 `raw/**`。新面经要入库时，先问 Kevin 怎么处理（例如新增 `raw/面经_YYYY-MM.md`），不要改旧文件。
 - **频率只按原文实际出现的次数统计，不估算。** 口径写在 `index/topics.md` 开头：原题场次、网页篇数、面灵题次分列，合计用于排序。不要把 `QB-BYTE` 的"跨公司考察次数"或 `index/外部面经统计_2026-12.md` 里的估算轮数混进合计。
 - **原题和改写题分开说。** `EXP-xxx` 是原题；`WEB-BYTE`、`ML-BYTE`、`QB-BYTE` 是网页改写题，不能说成现场原话或真实追问顺序。
-- **简历项目是 StreamHub 和 Polaris**（2026-12-25 起；口径摘要在 `projects/README.md`），细节以代码为准。简历和代码对不上时列出来问 Kevin，不要自己补。Polaris 只有 V1（T0.1–T1.9）已实现，RAG、记忆、MCP、Skills、LangGraph、沙箱、评测都是计划中，必须标"计划中"，不能写成做过、不能给数字。没做过的东西不要硬套到项目上。旧项目 HarborDesk、Video-Clip-Agent 已从仓库删除，不再引用。
+- **简历项目是 Aquarius 和 Polaris**（Aquarius 原名 StreamHub，2026-12-27 改名，简历和自我介绍都用新名；目录、Java 包名和旧复盘不改；口径摘要在 `projects/README.md`），细节以代码为准。简历和代码对不上时列出来问 Kevin，不要自己补。Polaris 到 main 4be2a15（2026-12-27）V1–V6 都已实现，包括 RAG、三层记忆、MCP、Skills、LangGraph、沙箱和评测，可以说做过；数字只用仓库 `eval/reports/` 里的，并说明题量和评分方式。写之前先看仓库 `task.md` 的最新状态。没做过的东西不要硬套到项目上。旧项目 HarborDesk、Video-Clip-Agent 已从仓库删除，不再引用。
 - 不编造：笔记里涉及版本、默认值、源码行为的结论要写出处（官方文档或源码位置）；查不到就写"待核实"。
 
 ## 语言
