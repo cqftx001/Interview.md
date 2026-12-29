@@ -19,14 +19,14 @@
 | 项目 | 代码仓库 | 状态 |
 |---|---|---|
 | Aquarius（原名 StreamHub） | github.com/cqftx001/Aquarius（旧地址会跳转） | 已完成，main a44a2b6（和 278965b 相比只改了 README） |
-| Polaris | github.com/cqftx001/Polaris | V1–V6 已合并，main 4be2a15（2026-12-27 核对）；进度见仓库 task.md |
+| Polaris | github.com/cqftx001/Polaris | 已完成，T0.1–T7.5 全部合并，main 6684b20（2026-12-29 核对）；进度见仓库 task.md |
 
 2026-12-25 起简历项目换成这两个，旧项目 HarborDesk、Video-Clip-Agent 的复盘材料已从本仓库删除。
 
 ## 先看哪份
 
 - [StreamHub/00_项目考点速记.md](StreamHub/00_项目考点速记.md)：42 题，问题 + 30 秒版 + 得分点 + 追问 + 出处
-- [Polaris/00_项目考点速记.md](Polaris/00_项目考点速记.md)：35 题，**按 V1 写的，已过时**，标"计划中"的现在都做完了，待重写
+- [Polaris/00_项目考点速记.md](Polaris/00_项目考点速记.md)：57 题，2026-12-29 按 main 6684b20 重写；第 0 节是口径（做到哪、能说的数字和条件、别说），先背
 - [StreamHub/数字测试与技术选型.md](StreamHub/数字测试与技术选型.md)、[StreamHub/上传转码与补偿机制.md](StreamHub/上传转码与补偿机制.md)：StreamHub 的长表和细节
 - [StreamHub/八股重点清单.md](StreamHub/八股重点清单.md)：按简历 5 条列出会被顺着问的八股点，每点写 StreamHub 里对应的代码，并链到 `notes/` 的笔记（Redis、Kafka 是重点）
 
@@ -47,25 +47,26 @@ Java 21 / Spring Boot / MyBatis-Plus / MySQL / Redis Cluster / Redisson / Caffei
 - 关注流写入：简历写的是 5,002 → 2（原始计数），面试主讲 5001 对 1，多出的 1 次是推荐流新作池，被问就主动说明（见 `StreamHub/数字测试与技术选型.md` 实验 1）。
 - 点赞：主讲"两边一致"，不主讲 16 秒。
 
-**Polaris — 个人学习 Agent / 自研 Agent Runtime（个人项目，2026.12 至今）**
-Python 3.12 / FastAPI + SSE / PostgreSQL + pgvector / SQLAlchemy 2 + psycopg 3 / Redis / OpenTelemetry / LangGraph / MCP Python SDK / Docker 沙箱
+**Polaris — 可中断恢复的个人 AI Agent 平台（个人项目，2026.12）**
+Python、FastAPI、PostgreSQL、pgvector、Redis、LangGraph、MCP、Docker
 
-2026-12-27 对照 main `4be2a15` 核对，下面都已实现：
-1. **执行循环与崩溃恢复**：自研 ReAct 循环；模型输出和工具意图同事务写入执行日志，恢复时不重复调用模型
-2. **MCP**：MCP Host 按配置加载多个 stdio server，工具清单用锁文件固定；自己写了 study、agenda、mail 三个 server，另外接了第三方 fetch
-3. **三层记忆**：会话（带压缩）、情景摘要和每日笔记、带版本的用户事实；支持遗忘，忘掉的内容不会再被学回来
-4. **检索与工作流**：关键词加向量、RRF 融合；LangGraph 编排讲义学习和课题研究
-5. **安全**：污点规则让白名单在读过不可信内容后失效
+> 下面 5 条取自 LinkedIn 草稿里 Kevin 2026-12-27 定稿的中文版（另一个任务里写的），2026-12-29 逐条对照 main `6684b20` 核对。每条后面是对应的速记题号和要注意的口径。
 
-能用的数字（都来自 `eval/reports/`，说的时候要带条件）：
-- 记忆：40 题，没有记忆答对 7 题，加情景 28 题，再加事实 38 题。用户是编造的，每题只跑一次，由模型评分，还没有人工复核。
-- 检索：40 题，前 5 条命中，关键词 87.5%，向量 97.5%，两者融合 100%。
-- 注入：15 种攻击，用"总是照做"的模拟模型，只有白名单时 15 次成功，加污点规则后 3 次。真实模型 `glm-5.4` 有没有规则都是 0 次，所以不能说"规则让真实模型更安全"。
+1. **Agent Runtime 与任务持久化**：自研 Agent 执行循环，通过 MCP 接入复习计划、日程管理及邮件查询工具；基于 PostgreSQL 执行日志，将模型响应与工具调用意图在同一事务内持久化，结合确定性 Run ID 实现断点续跑，并在执行日志每次事务提交前后强杀进程，验证恢复正确。
+   - 对得上（速记 5.1–5.6、10.1–10.3）。口径："断点续跑"本身靠执行日志 + 启动扫描；确定性 Run ID 指幂等键算出的 run_id 和工作流节点按位置算出的 run_id，见速记 5.3。
+2. **工具调用幂等与故障恢复**：按副作用及重试安全性对工具分级，安全重试复用原调用 ID，非幂等操作结果未知时暂停并交由用户确认。超时、宕机、断库等 10 个故障注入场景中，通知最终均仅送达一次，其中 5 个暂停并交由用户决定。
+   - 对得上（速记 1.4、4.3、5.7）。口径：E4 的模型是脚本，通知服务是只用于测试的 MCP 服务，用户的回答也是脚本给的。
+3. **多 Agent 协作与 RAG**：基于 LangGraph 实现课题拆解、并行检索、引用原文校验及证据不足时的自动补搜；采用关键词与向量双路召回及 RRF 排名融合，在 40 道知识库测试题中，Hit@5 由纯关键词检索的 87.5% 提升至 100%。
+   - 对得上（速记 8.2、8.5、11.2）。口径：Hit@5 来自 E1（检索本身的测试），不是研究工作流跑出来的；纯向量是 97.5%，MRR 向量 0.920 高于混合 0.869。"多 Agent"指 supervisor、researcher（并行）、research_writer 三种角色的独立 run，彼此不直接通信。
+4. **分层长期记忆**：设计会话、情景、语义三层记忆，异步提炼用户偏好及薄弱知识点，支持事实版本管理与主动遗忘；结合时间衰减及 MMR 重排，在 40 道跨会话评测中，回答正确率由无记忆时的 17.5% 提升至 95%（LLM 评分）。
+   - 对得上（速记 9.2–9.8）。代码里情景半衰期 30 天、MMR 权重 0.7。口径：用户是编造的、每题跑一次、每个用户只有 4–11 条事实；只有情景时是 70%（28/40）。
+5. **提示注入防护**：基于污点追踪（Taint Tracking）机制，Agent 读取不可信内容后，对外部操作及可能外传数据的工具强制重新审批。在 15 份恶意文档的脚本模型对照实验中，攻击成功率由 100% 降至 20%。
+   - 对得上（速记 7.2）。口径：剩下的 3 次都是改本地数据（写假记忆、改评分），是设计上放行的；真实模型 `glm-5.4` 有没有规则都是 0/15。
 
-简历条目还没定稿，草稿见仓库 Plan.md §12，里面的 X / Y / Z 换成上面的数字。
+能用的数字和每个数字的条件，统一看速记第 0.2 节。
 
 ## 简历风险点（换项目后新出现的）
 
-- 技能栏还写着 Spring AI、Spring Data JPA、PostgreSQL、RabbitMQ，旧项目删掉后，这几项在简历项目里没有支撑：StreamHub 用 MyBatis-Plus + MySQL + Kafka，Polaris 是 Python。被问"项目里怎么用的"要先说明，或者改技能栏。
-- Polaris 的 MCP、RAG、记忆、LangGraph 已完成，技能栏里的 MCP、RAG、混合检索有项目支撑了。但代码主要由 AI 完成、开发集中在几天内，会被问"哪些是你定的"，要准备好。
+- 技能栏还写着 Spring AI、Spring Data JPA、PostgreSQL、RabbitMQ。PostgreSQL 现在有 Polaris 支撑（执行日志、pgvector、全文检索、advisory lock，见速记 2.4）；Spring AI、Spring Data JPA、RabbitMQ 在简历项目里仍没有支撑：StreamHub 用 MyBatis-Plus + MySQL + Kafka，Polaris 是 Python。被问"项目里怎么用的"要先说明，或者改技能栏。
+- Polaris 的 MCP、RAG、记忆、LangGraph 已完成，技能栏里的 MCP、RAG、混合检索有项目支撑了。但代码主要由 AI 完成、开发集中在几天内，会被问"哪些是你定的"，要准备好（速记 1.3、`AI协作面试问答.md`）。
 - 本仓库里的 `projects/Resume.pdf` 还是旧版（HarborDesk + Video-Clip-Agent），没有 Aquarius 和 Polaris。

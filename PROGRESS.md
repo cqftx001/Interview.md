@@ -1,14 +1,15 @@
 # 进度与待办
 
-> Claude 每次开始先读这里，结束前更新。最近更新：2026-12-27。
+> Claude 每次开始先读这里，结束前更新。最近更新：2026-12-29。
 
 ## 当前目标
 
 - 2027 暑期实习 + 国内大厂日常实习，后端 / Agent 开发方向，字节为主。
-- 两个简历项目：Aquarius（原名 StreamHub，已完成）、Polaris（V1–V6 已完成，main 4be2a15）。简历口径见 `projects/README.md`。2026-12-25 起旧项目 HarborDesk、Video-Clip-Agent 不再使用。
+- 两个简历项目：Aquarius（原名 StreamHub，已完成）、Polaris（T0.1–T7.5 全部完成，main 6684b20）。简历口径见 `projects/README.md`。2026-12-25 起旧项目 HarborDesk、Video-Clip-Agent 不再使用。
 
 ## 已完成
 
+- 2026-12-29 按 Polaris main `6684b20`（T0.1–T7.5 全部合并）重写项目笔记：`projects/Polaris/00_项目考点速记.md` 整份换成 57 题，第 0 节是口径（做到哪、E1–E4 能说的数字和条件、别说）；`projects/README.md` 的简历口径换成 Kevin 2026-12-27 定稿的 5 条，逐条标了对应题号和口径；`notes/` 里 Agent 速记、AI与Agent、MySQL、算法、README 中 Polaris 标"计划中"的接回项目都按代码改写；`mock/定制三轮面试题_2026-12.md` 的自我介绍和 Polaris 相关题改了；`tools/build_pq.py` 的 PL 列改完后重跑 `rebuild.sh`，`index/project-questions.md` 只有 PL 列变化。`00_外部八股筛选与最小闭环.md` 只在开头加了过时说明，正文没改。代码里核对出来、要主动说的：研究工作流有 supervisor / researcher / research_writer 三种角色，各自是独立的 run，不直接通信；E1 里混合只比纯向量多中 1 题，MRR 向量更高
 - 2026-12-27 第 4 轮整场模拟（StreamHub + 八股，计分 17 题：过 4、勉强 10、不过 3），复盘在 `mock/2026-12-27-综合-StreamHub-第4轮.md`。问题点文件第四节新增 Kevin 要求的“配置数字”。租约和令牌重测通过；线程池配置、Kafka 长任务仍不过。同日按 Kevin 的更正改了口径：入学、Polaris 进度、缓存过期例子、项目改名 Aquarius。3 个知识点改为 🔁
 - 2026-12-27 新增 `projects/StreamHub/八股重点清单.md`：按简历 5 条加 MySQL、Redis 持久化两块通用内容，列出顺着项目会被问到的八股点，每点对照 StreamHub 代码写对应实现，并链到 `notes/` 的速记锚点。代码里核对出来、面试要主动说的：召回池显式用平台线程（服务本身开了虚拟线程）；Kafka 单 broker 副本 1，`acks=all` 实际等于 `acks=1`；Kafka 消费重试是固定间隔，不是指数退避；Redis Cluster 3 主 3 从在一个容器里
 - 2026-12-25 第 3 轮整场模拟（StreamHub + 八股，计分 16 题：过 3、勉强 8、不过 5），复盘在 `mock/2026-12-25-综合-StreamHub-第3轮.md`；问题点新增反问示例；`projects/AI协作面试问答.md` 补了例子 D、E、F。重点：转码失败处理、超时降级实现、自我介绍。Polaris 项目题等 Kevin 说开始再问
@@ -94,8 +95,9 @@
 - [x] 按 `notes/00_八股缺口清单.md` 第 5 节写 P1 的 8 篇（已并入分布式速记）：限流熔断降级、性能排查与压测、RPC、秒杀、分布式事务、接口幂等、超时重试、异步任务恢复
 - [ ] 最小闭环动手项（已按 Polaris 重写，见 `notes/AI-Agent/00_外部八股筛选与最小闭环.md` 第 3 节）：先做 D1（默写事务边界图和恢复规则表），准备 K13 AI Coding 经历题
 - [ ] 按 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md` 逐题口述，答不好记进 `mistakes/项目-<项目>.md`
-- [ ] 按 main 4be2a15 重写 `projects/Polaris/00_项目考点速记.md`（现在按 V1 写，已过时），并更新 `notes/`、`mock/定制三轮面试题_2026-12.md` 里标"计划中"的地方
-- [ ] 简历 PDF 改名 Aquarius，Polaris 条目定稿（数字见 `projects/README.md`）；技能栏里 Spring AI、JPA、PostgreSQL、RabbitMQ 在新项目里没有支撑，决定改不改
+- [x] 按 Polaris main 6684b20 重写 `projects/Polaris/00_项目考点速记.md`，更新 `notes/`、`mock/` 里标"计划中"的地方（2026-12-29）
+- [ ] Polaris 速记逐题口述，先背第 0 节口径；`00_外部八股筛选与最小闭环.md` 正文按 V1 写，要不要重写等 Kevin 定
+- [ ] 简历 PDF 改名 Aquarius，Polaris 条目定稿（数字见 `projects/README.md`）；技能栏里 Spring AI、JPA、RabbitMQ 在新项目里没有支撑（PostgreSQL 现在有 Polaris 支撑），决定改不改
 - [ ] 把 `notes/` 里已有的八股题号和 `index/topics.md` 的知识点对上，已有笔记的知识点状态改成 🟡
 - [ ] 每周跑一次 `/weekly-report`
 
@@ -105,4 +107,4 @@
 - 腾讯、百度题单里面灵转载的同一篇面经已尽量去重，个别题篇数可能差 1；百度合集类帖子题目多但只算 1 篇，部分题的篇数偏低。
 - AI Coding 排第一，主要是因为腾讯/百度/字节的"AI 提效"类 HR 追问也归在这里，复习时它更偏项目与经历题。
 - 新题的知识点归类是按题意人工复核的，个别归类可以再调（改 `tools/map/ml.txt` 后跑 `tools/rebuild.sh`）。
-- `notes/`、`mock/` 的项目内容 2026-12-25 已换成 StreamHub / Polaris；其中标 Polaris"计划中"的地方已过时，以 `projects/README.md` 为准。
+- `notes/`、`mock/` 里 Polaris 的接回项目 2026-12-29 已按代码改过；`notes/AI-Agent/00_外部八股筛选与最小闭环.md` 正文仍按 V1 写，以速记为准。自我介绍里第一个项目还叫 StreamHub，没改成 Aquarius。

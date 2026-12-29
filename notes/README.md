@@ -3,7 +3,7 @@
 > 排序依据：面经库「字节后端高频与最新考察」的复习分（QB-BYTE，满分 100，频次 70% + 时效 30%），**去掉 C/C++ 题**（你投 Java）。同分段内补上 14 套原题里反复出现的 Java 题。
 > 每题：**关键词答案** → `面经` 原题 ID（可回面经库看追问链）→ `🔗` 用自己项目举例（面试官最爱“你项目里怎么用的”）。
 > 用法：每天一个模块，先口述再展开。分数 ≥ 85 的是 **S 级**，第一轮必须过。
-> 对应项目：2026-12-25 起 🔗 和"接回项目"只用新简历的两个项目 **StreamHub**（Java 短视频后端，已完成）和 **Polaris**（Python Agent Runtime，V1 已完成，其余计划中）。项目考点见 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md`。
+> 对应项目：2026-12-25 起 🔗 和"接回项目"只用新简历的两个项目 **StreamHub**（Java 短视频后端，已完成）和 **Polaris**（Python Agent 平台，2026-12-28 T0.1–T7.5 全部完成）。项目考点见 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md`。
 > 面经编号里 `ML-BYTE` 是面灵字节后端题单，在面经库靠后的补充章节。
 
 ## 简历技能栏 → 题号
@@ -21,7 +21,7 @@
 | **AI Agent**：Spring AI、Tool Calling、MCP、RAG、向量检索、混合检索、结构化输出 | A4 A2 · A5 · A1 A9 · A7 · A6 · A8 |
 | **其他**：Git、Docker、Maven、JUnit 5 | T1 |
 
-⚠️ **技能栏以最新简历为准**（上表消息队列一行已按 2026-12-23 的简历改动更新，其他行待对照新简历核对）。项目边界：StreamHub 用 MySQL、Redis Cluster、Kafka，Redisson 锁只用在视频详情缓存重建，业务并发不靠分布式锁；Polaris 用 PostgreSQL，V1 还没有 RAG、记忆、MCP。被问到没做过的，先说没做，再讲原理。
+⚠️ **技能栏以最新简历为准**（上表消息队列一行已按 2026-12-23 的简历改动更新，其他行待对照新简历核对）。项目边界：StreamHub 用 MySQL、Redis Cluster、Kafka，Redisson 锁只用在视频详情缓存重建，业务并发不靠分布式锁；Polaris 用 PostgreSQL，RAG、三层记忆、MCP、LangGraph 工作流都已做（口径见 `projects/Polaris/00_项目考点速记.md` 第 0 节）。被问到没做过的，先说没做，再讲原理。
 
 ---
 
@@ -66,7 +66,7 @@
 | [网络/00_面经网络题速记.md](网络/00_面经网络题速记.md) | 合计 ≥3 的 13 个网络知识点，Linux TCP 默认值按内核源码核对；JWT 提前失效接回 StreamHub 鉴权，SSE 接回 Polaris | 2026-12-21 |
 | [OS/00_面经OS题速记.md](OS/00_面经OS题速记.md) | 合计 ≥3 的 10 个操作系统知识点：进程线程协程、epoll、CPU 100% 排查、虚拟内存、Docker/K8s 等 | 2026-12-21 |
 | [Spring/00_面经Spring题速记.md](Spring/00_面经Spring题速记.md) | 合计 ≥3 的 8 个 Spring 知识点；事务与提交后发消息接回 StreamHub | 2026-12-21 |
-| [AI-Agent/00_面经AI-Agent题速记.md](AI-Agent/00_面经AI-Agent题速记.md) | 合计 ≥3 的 32 个 AI Agent 知识点，接回 Polaris（执行日志与恢复、预算与重复调用检测、权限与污点、SSE、trace），RAG、记忆、MCP 标"计划中" | 2026-12-21 |
+| [AI-Agent/00_面经AI-Agent题速记.md](AI-Agent/00_面经AI-Agent题速记.md) | 合计 ≥3 的 32 个 AI Agent 知识点，接回 Polaris（执行日志与恢复、预算与重复调用检测、权限与污点、SSE、trace、RAG、记忆、MCP、工作流、评测），2026-12-29 按 main 6684b20 改过"接回项目" | 2026-12-29 |
 | [算法/00_面经算法题速记.md](算法/00_面经算法题速记.md) | 合计 ≥3 的 32 个算法知识点，每题给思路 + Java 代码（代码都编译并跑过用例） | 2026-12-21 |
 | [其他/00_面经其他题速记.md](其他/00_面经其他题速记.md) | HR 框架（个人原因留给自己补）、学习方法、Git/CI、智力题、自我介绍、代码审查、实时数据链路、安全、反问；C++ / Go 标"不写" | 2026-12-21 |
 

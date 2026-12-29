@@ -361,7 +361,7 @@ binlog 不能代替 redo：binlog 不知道哪些修改已经刷进数据页，�
 **30 秒版：** 几个主要差别：PG 的表是堆表，没有聚簇索引，所有索引都指向行的物理位置；MVCC 实现不同，PG 把旧版本直接留在表里，要靠 VACUUM 清理，MySQL 把旧版本放 undo；PG 默认读已提交，MySQL 默认可重复读；PG 的数据类型和扩展更丰富（JSONB、数组、pgvector），SQL 标准支持更完整；MySQL 生态和运维经验在国内更普遍，简单读写场景性能好。
 
 **接回项目：** StreamHub 和 Polaris 各用一个，正好对比。StreamHub 用 MySQL 8，默认可重复读。Polaris 用 PostgreSQL 16（默认读已提交），原因：
-- 计划里 RAG 要用 pgvector 存向量，和业务数据放同一个库，少维护一个向量库（计划中，V2 做，还没写代码）。
+- RAG 用 pgvector 存向量、用 PostgreSQL 全文检索（jieba 预分词写 tsvector）做关键词路，和业务数据放同一个库，少维护一个向量库；LangGraph 的 checkpointer 也存在同一个库（已做，速记 2.4、8.2）。
 - 用到了 PG 特有的功能：advisory lock 保证同一时间只有一个 worker（`core/worker.py`，`pg_try_advisory_lock`）；建 run 时对会话行加 `FOR NO KEY UPDATE`（SQLAlchemy `with_for_update(key_share=True)`），同一会话一次只进一个请求，又不挡外键检查（`core/sessions.py`）。
 - 写执行日志前先 `FOR UPDATE` 锁 runs 行，再取下一个 seq，所以 seq 连续（`core/journal.py` `_lock_run`）。
 
