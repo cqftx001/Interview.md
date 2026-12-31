@@ -352,4 +352,4 @@ Polaris 现在没用 Redis，执行日志、run 状态全在 PostgreSQL 里，�
 **接回项目：** StreamHub 和 Polaris 都没用 Redis Stream，不要说成用过。能接的：
 - StreamHub 用 Pub/Sub 做纯广播：频道 `cache:invalidate` 通知各实例删本地缓存（`VideoCache`）。丢一条没关系，本地缓存 15 秒就过期。
 - Polaris 的 SSE 断线续传和 Stream 按 ID 回放是一个思路，但存在 PostgreSQL：事件 id = seq，客户端带 `Last-Event-ID` 重连，服务端从那之后补发（`api/sse.py`）。
-- Polaris 计划多 Worker 时用 Redis Streams 派发任务（选做，还没写代码）。
+- Polaris 的多 Worker 最后没用 Redis Streams，用 PostgreSQL `SKIP LOCKED` + 租约认领（2026-12-31，见 Polaris 速记 17.3）。

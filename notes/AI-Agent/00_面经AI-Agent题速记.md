@@ -11,7 +11,7 @@
 > 说明：`EXP` 开头的是原题；`WEB-BYTE`、`ML-*`、`QB-BYTE` 是网页改写题，不是面试官原话。"篇数"是面灵统计的出现篇数。
 
 **两个项目的 AI 部分一句话（背熟，下面反复用）：**
-- Polaris（自研 Agent 运行时，Python，T0.1–T7.5 全部完成）：模型网关（百炼 / 通义、DeepSeek、Ollama，错误分类 + 退避重试，真实接口跑过评测）；工具注册与执行（声明副作用、外传、可重试、输出可信、超时、输出上限，漏声明按最危险处理）；自己写的 ReAct 循环（五种预算、取消、连续相同调用检测）；执行日志（模型回答和它的 PENDING 调用同一个事务落库）；单 Worker 崩溃恢复；FastAPI + SSE 断线补发；权限 allow / ask / deny + 污点规则 + 审批 + 4 个 Hook；OTel trace；RAG（jieba + tsvector 和 pgvector 双路，RRF，引用校验）；两级上下文压缩 + 任务账本；Skills；MCP Host（study、agenda、mail 自写 + 第三方 fetch）；Docker 沙箱；三层记忆；LangGraph 讲义学习和课题研究两个工作流；E1–E4 评测；每日 token 额度。
+- Polaris（自研 Agent 运行时，Python，到 2026-12-31 的 main c6ec86c：T0.1–T9.1 和多 Worker、检索增强、自适应研究都已合并，口径见项目速记第 0 节）：模型网关（百炼 / 通义、DeepSeek、Ollama，错误分类 + 退避重试，真实接口跑过评测）；工具注册与执行（声明副作用、外传、可重试、输出可信、超时、输出上限，漏声明按最危险处理）；自己写的 ReAct 循环（五种预算、取消、连续相同调用检测）；执行日志（模型回答和它的 PENDING 调用同一个事务落库）；单 Worker 崩溃恢复；FastAPI + SSE 断线补发；权限 allow / ask / deny + 污点规则 + 审批 + 4 个 Hook；OTel trace；RAG（jieba + tsvector 和 pgvector 双路，RRF，引用校验）；两级上下文压缩 + 任务账本；Skills；MCP Host（study、agenda、mail 自写 + 第三方 fetch）；Docker 沙箱；三层记忆；LangGraph 讲义学习和课题研究两个工作流；E1–E4 评测；每日 token 额度。
 - StreamHub（Java 后端）：没有 AI 功能。Agent 题只在异步任务恢复、幂等、可观测、超时降级这类通用后端点上能接过去。
 
 ---
@@ -534,7 +534,7 @@ Coding Agent（Claude Code、Codex）的做法更简单：项目说明文件（�
 
 **30 秒版：** 召回阶段用的是双塔模型（问题和文档分别向量化再比相似度），快但粗，目标是"别漏"，所以多召回一些（比如 50 条）。重排用交叉编码器（Cross-Encoder，把问题和每个候选拼在一起输入模型打分），能看到两者之间的细粒度关系，准但慢，只对候选集做，留下 Top K 给生成。也可以用大模型打分做重排，效果好但贵、慢。
 
-**接回项目：** Polaris 没做 rerank：E1 命中@5 已经 100%，这套题测不出 rerank 的作用。记忆召回用了 MMR（权重 0.7，`memory/recall.py`），这是去冗余，不是重排，别混。
+**接回项目：** Polaris 做了本地精排，实验性、默认关（`POLARIS_RAG=rerank`，对 RRF 前 20 个候选按融合分、向量名次、词项覆盖、标题打分，权重是配置值）。E1 固定候选回放：命中@3 从 37 到 40，命中@5 不变，首位命中 +4 −2、p = 0.69，不能说更好（项目速记 18.5）。记忆召回用了 MMR（权重 0.7，`memory/recall.py`），这是去冗余，不是重排，别混。
 
 <a id="ag-graphrag"></a><!-- topic: ag-graphrag -->
 ## 29. 知识图谱 / GraphRAG（合计 4）

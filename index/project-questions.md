@@ -303,7 +303,7 @@
 | `Q06` | 输入文档后的向量化和存储是你开发的，还是使用了开源能力？ | 知识库建设；个人职责、独立/协作、项目真实性 |  |
 | `Q07` | 知识如何分片？作为输入，如何保证知识设计合理？整个知识框架以什么标准设计？ | RAG 文档切块 | PL：不跨标题和页，约 1000 字、重叠 120，代码表格保持完整 |
 | `Q08` | 知识不断增加后，知识库需要哪些运维手段？你的知识库目前有哪些运维手段？ | 知识库建设 |  |
-| `Q09` | 假设系统里有 10 万个 markdown 文件，知识内容通过向量检索，如何保证检索内容不浪费 token，同时又尽量准确？ | 召回优化；上下文工程 | PL：没做 rerank 和查询改写（E1 命中@5 已满分，测不出）；向量不可用退回关键词并标 complete=false |
+| `Q09` | 假设系统里有 10 万个 markdown 文件，知识内容通过向量检索，如何保证检索内容不浪费 token，同时又尽量准确？ | 召回优化；上下文工程 | PL：查询改写、本地精排、父子块已做但默认关（POLARIS_RAG），E1 测不出作用；向量不可用退回关键词并标 complete=false |
 | `Q10` | 知识库迭代通常有哪些手段？一方面哪些知识应该进入知识库，另一方面知识进入知识库有哪些方式？系统和业务变化时，如何保证知识时效性？ | 知识库建设 |  |
 | `Q11` | agent 的上下文有限，你如何设计多轮对话的上下文记忆？哪些记忆需要记录？记忆如何处理和筛选？ | Agent 记忆 | PL：三层记忆，先归档再压缩，带版本的事实，遗忘不复活；E2 答对 7 → 28 → 38（40 题） |
 | `Q12` | 多 agent 主要解决什么问题？在这个项目里，为什么单 agent 不行？ | 多 Agent | PL：研究图 supervisor / researcher（Send 并行）/ writer 三种角色的独立 run，不直接通信 |
@@ -346,12 +346,12 @@
 | `Q11` | 为什么选择 MySQL 存储链路追踪数据？ | Agent 链路追踪与可观测性；技术选型 | PL：OTel trace（trace id = run_id）+ JSON 日志，不含消息内容；SH：Prometheus + Grafana、请求 ID |
 | `Q12` | 链路追踪数据表建立了哪些索引？ | Agent 链路追踪与可观测性；索引设计原则、成本与验证（EXPLAIN、ICP） | PL：OTel trace（trace id = run_id）+ JSON 日志，不含消息内容；SH：Prometheus + Grafana、请求 ID |
 | `Q13` | 如果工具调用或大模型调用失败，有没有补偿机制？ | 工具调用可靠性 | PL：有副作用且不可重试的超时返回 outcome_unknown → NEEDS_ATTENTION；连续相同调用检测 |
-| `Q14` | 如果任务执行到一半机器重启，这个任务还能被重新取出并继续执行吗？ | Agent 中断恢复；异步/定时任务宕机恢复、续跑、防重 | PL：模型响应与 PENDING 调用同事务写执行日志，启动恢复不重复调用模型；PL：单 Worker 启动恢复；SH：视频状态机 + next_dispatch_at 扫描重投 |
+| `Q14` | 如果任务执行到一半机器重启，这个任务还能被重新取出并继续执行吗？ | Agent 中断恢复；异步/定时任务宕机恢复、续跑、防重 | PL：模型响应与 PENDING 调用同事务写执行日志，启动恢复不重复调用模型；PL：执行日志续跑，单进程重启扫描或多 Worker 租约到期接管；SH：视频状态机 + next_dispatch_at 扫描重投 |
 | `Q15` | 任务恢复是自动触发的，还是需要用户手动发起？ | Agent 中断恢复 | PL：模型响应与 PENDING 调用同事务写执行日志，启动恢复不重复调用模型 |
 | `Q16` | 除了工具并发调用，Agent 请求端到端耗时的降低还做了哪些优化？ | 优化点、重做会怎么改、方案演进；Agent 端到端延迟优化 |  |
 | `Q17` | 会话内串行、会话间并行的任务调度具体是如何实现的？ | 简历名词具体怎么实现（细到字段/协议）；并发度控制 | SH：推荐三路独立线程池（SynchronousQueue，满了返回空）、转码 Semaphore |
 | `Q18` | 请介绍一下个人知识库智能问答系统的应用场景和完整流程。 | 项目 / 实习介绍；RAG 全链路 | PL：独立进程解析 → 分块 → 双路检索 → RRF → 服务端校验引用 |
-| `Q19` | RAG 检索流程中，为什么需要 rerank？ | Rerank 重排 | PL：没做 rerank，E1 测不出它的作用；记忆召回用 MMR 去冗余 |
+| `Q19` | RAG 检索流程中，为什么需要 rerank？ | Rerank 重排 | PL：本地精排对 RRF 前 20 打分（权重是配置值），默认关；E1 回放命中@5 不变、首位差别不显著；记忆召回的 MMR 是去冗余 |
 | `Q20` | 你的知识库主要包含哪些资料和文档格式？ | 知识库建设 |  |
 | `Q21` | 这些文档是如何切分的？ | RAG 文档切块 | PL：不跨标题和页，约 1000 字、重叠 120，代码表格保持完整 |
 | `Q22` | 对于 Agent 中的工具调用和大模型调用，有没有考虑限流保护？ | 模型调用成本与限流；限流 / 熔断 / 降级（令牌桶、滑动窗口、分布式限流） |  |
@@ -379,9 +379,9 @@
 | `Q03` | BM25 的基本原理是什么 | 混合检索 | PL：jieba + ts_rank 关键词与 pgvector 双路各取 20，RRF k=60；E1 命中@5 关键词 87.5% / 向量 97.5% / 混合 100%（40 题） |
 | `Q04` | rrf 是什么，简单介绍一下 | 混合检索 | PL：jieba + ts_rank 关键词与 pgvector 双路各取 20，RRF k=60；E1 命中@5 关键词 87.5% / 向量 97.5% / 混合 100%（40 题） |
 | `Q05` | 向量检索和关键词检索的权重是怎么设置的，为什么要这样设置 | 混合检索 | PL：jieba + ts_rank 关键词与 pgvector 双路各取 20，RRF k=60；E1 命中@5 关键词 87.5% / 向量 97.5% / 混合 100%（40 题） |
-| `Q06` | 你说经过了一系列的手段优化整体效果，具体用了哪些方法优化 | 召回优化 | PL：没做 rerank 和查询改写（E1 命中@5 已满分，测不出）；向量不可用退回关键词并标 complete=false |
+| `Q06` | 你说经过了一系列的手段优化整体效果，具体用了哪些方法优化 | 召回优化 | PL：查询改写、本地精排、父子块已做但默认关（POLARIS_RAG），E1 测不出作用；向量不可用退回关键词并标 complete=false |
 | `Q07` | codex 和 deepseek harness 是怎么做数据和知识的检索和查找的？ | AI 开放题 |  |
-| `Q08` | 怎么做 rerank 的 | Rerank 重排 | PL：没做 rerank，E1 测不出它的作用；记忆召回用 MMR 去冗余 |
+| `Q08` | 怎么做 rerank 的 | Rerank 重排 | PL：本地精排对 RRF 前 20 打分（权重是配置值），默认关；E1 回放命中@5 不变、首位差别不显著；记忆召回的 MMR 是去冗余 |
 | `Q09` | 这两个项目都是你自己做的吗，还是网上的 | 个人职责、独立/协作、项目真实性 |  |
 | `Q10` | 为什么商铺查询要用 redis，解决了什么问题 | 何时引入 Redis、缓存与数据库职责边界 | SH：两级缓存、点赞分片 Set、关注流 ZSet 收件箱 |
 | `Q11` | 最终数据还是存在数据库里吗，那这些商铺的数据新增或者修改的时候 redis 怎么感知的 | 缓存与数据库一致性 | SH：先写库再删缓存，提交后删 + 500 ms 延迟双删 + Pub/Sub 删本地缓存 |
@@ -400,7 +400,7 @@
 | `Q02` | 项目里有没有 HTTP 请求？具体用来做什么？ | 简历名词具体怎么实现（细到字段/协议） |  |
 | `Q03` | 简历上的指标是怎么来的？ | 指标口径、基线、测试条件 | SH：5001 对 1、p50 43.2 vs 521.3 ms、两边一致、详情回源 0 / 1 次（单机 4 核，只做前后对比）；PL：E1–E4 数字要带题量和评分方式（见速记 0.2） |
 | `Q04` | Hit@5 具体是什么意思？ | RAG 检索评测 | PL：E1 测试集 40 题，命中@k、MRR、答对、引用正确，三组只差检索方式，每题一次、模型评分 |
-| `Q05` | 检索模块做过几种尝试？效果分别怎样？ | 优化点、重做会怎么改、方案演进；召回优化 | PL：没做 rerank 和查询改写（E1 命中@5 已满分，测不出）；向量不可用退回关键词并标 complete=false |
+| `Q05` | 检索模块做过几种尝试？效果分别怎样？ | 优化点、重做会怎么改、方案演进；召回优化 | PL：查询改写、本地精排、父子块已做但默认关（POLARIS_RAG），E1 测不出作用；向量不可用退回关键词并标 complete=false |
 | `Q27` | 简单介绍一下 WebShop Agent 强化学习优化项目。 | 项目 / 实习介绍 |  |
 | `Q28` | 过程奖励模型的打分维度是什么？具体打在什么上面？ | 强化学习优化 Agent |  |
 | `Q29` | 训练结束后，得到的是一条最优轨迹吗？ | 强化学习优化 Agent |  |
@@ -424,13 +424,13 @@
 | `Q10` | 活动任务唯一索引和幂等键有什么区别？ | 接口幂等 | SH：点赞状态真翻转才改计数；PL：Idempotency-Key、UUIDv5 invocation_id |
 | `Q11` | 为什么不能直接使用唯一索引代替幂等键？ | 接口幂等 | SH：点赞状态真翻转才改计数；PL：Idempotency-Key、UUIDv5 invocation_id |
 | `Q12` | 请求级幂等和会话级并发控制有什么区别？ | 接口幂等；并发度控制 | SH：点赞状态真翻转才改计数；PL：Idempotency-Key、UUIDv5 invocation_id；SH：推荐三路独立线程池（SynchronousQueue，满了返回空）、转码 Semaphore |
-| `Q13` | 如何通过数据库行锁、租约和心跳管理任务执行权？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q14` | Worker 在工程中具体是什么形式，是线程、协程还是独立进程？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q15` | 多个 Worker 如何竞争并获取任务的执行权？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q16` | 多个 Worker 如何分别持有数据库行锁？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q17` | 既然不同 Worker 处理不同数据行，为什么还需要加锁？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q18` | Worker 获取任务锁失败后如何处理？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
-| `Q19` | 为什么不提前对任务进行哈希分片或路由，而是让多个 Worker 抢任务？ | 多 Worker 抢任务；技术选型 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
+| `Q13` | 如何通过数据库行锁、租约和心跳管理任务执行权？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q14` | Worker 在工程中具体是什么形式，是线程、协程还是独立进程？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q15` | 多个 Worker 如何竞争并获取任务的执行权？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q16` | 多个 Worker 如何分别持有数据库行锁？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q17` | 既然不同 Worker 处理不同数据行，为什么还需要加锁？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q18` | Worker 获取任务锁失败后如何处理？ | 多 Worker 抢任务 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
+| `Q19` | 为什么不提前对任务进行哈希分片或路由，而是让多个 Worker 抢任务？ | 多 Worker 抢任务；技术选型 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
 | `Q20` | 什么是数据库事务？ | 事务 ACID 及实现（undo/redo/锁/MVCC） |  |
 | `Q21` | 数据库事务的 ACID 四个特性分别是什么？ | 事务 ACID 及实现（undo/redo/锁/MVCC） |  |
 | `Q22` | 数据库通过什么机制实现事务的 ACID 特性？ | 事务 ACID 及实现（undo/redo/锁/MVCC） |  |
@@ -486,7 +486,7 @@
 | `Q13` | 项目相关 | 项目 / 实习介绍 |  |
 | `Q14` | 描述项目中解决的你觉得困难或复杂的问题 | 项目难点与解决过程 |  |
 | `Q15` | 说出一次 RAG 请求从输入到输出的完整路径 | RAG 全链路 | PL：独立进程解析 → 分块 → 双路检索 → RRF → 服务端校验引用 |
-| `Q16` | 查询改写和召回都解决了什么问题？融合和重排呢？ | 召回优化；Rerank 重排 | PL：没做 rerank 和查询改写（E1 命中@5 已满分，测不出）；向量不可用退回关键词并标 complete=false；PL：没做 rerank，E1 测不出它的作用；记忆召回用 MMR 去冗余 |
+| `Q16` | 查询改写和召回都解决了什么问题？融合和重排呢？ | 召回优化；Rerank 重排 | PL：查询改写、本地精排、父子块已做但默认关（POLARIS_RAG），E1 测不出作用；向量不可用退回关键词并标 complete=false；PL：本地精排对 RRF 前 20 打分（权重是配置值），默认关；E1 回放命中@5 不变、首位差别不显著；记忆召回的 MMR 是去冗余 |
 
 ## 四、项目相关知识点 → 可以接回的项目
 
@@ -495,8 +495,8 @@
 | 知识点 | 接回我的项目 |
 |---|---|
 | 混合检索：BM25 + 向量、RRF 融合、权重 | PL：jieba + ts_rank 关键词与 pgvector 双路各取 20，RRF k=60；E1 命中@5 关键词 87.5% / 向量 97.5% / 混合 100%（40 题） |
-| 召回优化：查询改写、元数据过滤、阈值拒答 | PL：没做 rerank 和查询改写（E1 命中@5 已满分，测不出）；向量不可用退回关键词并标 complete=false |
-| Rerank 重排：为什么需要、怎么做 | PL：没做 rerank，E1 测不出它的作用；记忆召回用 MMR 去冗余 |
+| 召回优化：查询改写、元数据过滤、阈值拒答 | PL：查询改写、本地精排、父子块已做但默认关（POLARIS_RAG），E1 测不出作用；向量不可用退回关键词并标 complete=false |
+| Rerank 重排：为什么需要、怎么做 | PL：本地精排对 RRF 前 20 打分（权重是配置值），默认关；E1 回放命中@5 不变、首位差别不显著；记忆召回的 MMR 是去冗余 |
 | RAG 文档切块：chunk 大小、父子块、重叠、语义完整 | PL：不跨标题和页，约 1000 字、重叠 120，代码表格保持完整 |
 | RAG 全链路：解决什么问题、一次请求从输入到输出 | PL：独立进程解析 → 分块 → 双路检索 → RRF → 服务端校验引用 |
 | RAG 检索评测：Hit@K、Recall、MRR、评测集代表性 | PL：E1 测试集 40 题，命中@k、MRR、答对、引用正确，三组只差检索方式，每题一次、模型评分 |
@@ -507,8 +507,8 @@
 | Agent 中断恢复：重启、断网、取消、状态持久化 | PL：模型响应与 PENDING 调用同事务写执行日志，启动恢复不重复调用模型 |
 | Agent 评测：指标、评测集、LLM Judge、回归验证 | PL：E1–E4 报告由存下的结果生成，CI 检查没被手改；每题一次、模型评分、没有人工复核 |
 | Agent 链路追踪与可观测性：字段、存储、索引 | PL：OTel trace（trace id = run_id）+ JSON 日志，不含消息内容；SH：Prometheus + Grafana、请求 ID |
-| 异步/定时任务宕机恢复、续跑、防重 | PL：单 Worker 启动恢复；SH：视频状态机 + next_dispatch_at 扫描重投 |
-| 多 Worker 抢任务：行锁、租约、心跳 | SH：转码 lease_token 条件更新认领；PL：advisory lock + epoch 防双 worker |
+| 异步/定时任务宕机恢复、续跑、防重 | PL：执行日志续跑，单进程重启扫描或多 Worker 租约到期接管；SH：视频状态机 + next_dispatch_at 扫描重投 |
+| 多 Worker 抢任务：行锁、租约、心跳 | SH：转码 lease_token 条件更新认领；PL：多 Worker 用 SKIP LOCKED + run 租约 + epoch，单进程用 advisory lock |
 | 接口幂等：幂等键、唯一索引、请求级 vs 会话级 | SH：点赞状态真翻转才改计数；PL：Idempotency-Key、UUIDv5 invocation_id |
 | 消息不丢 / 可靠投递 | SH：Outbox（关注）/ 状态扫描重发（上传）/ 补偿表 + 对账（点赞），acks=all + 幂等生产者 |
 | 延迟消息 / 死信队列 / 消费失败重试 | SH：没有延迟消息，消费失败重试 3 次后进 DLQ |
