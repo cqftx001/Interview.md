@@ -1,14 +1,15 @@
 # 进度与待办
 
-> Claude 每次开始先读这里，结束前更新。最近更新：2026-12-29。
+> Claude 每次开始先读这里，结束前更新。最近更新：2026-12-31。
 
 ## 当前目标
 
 - 2027 暑期实习 + 国内大厂日常实习，后端 / Agent 开发方向，字节为主。
-- 两个简历项目：Aquarius（原名 StreamHub，已完成）、Polaris（T0.1–T7.5 全部完成，main 6684b20）。简历口径见 `projects/README.md`。2026-12-25 起旧项目 HarborDesk、Video-Clip-Agent 不再使用。
+- 两个简历项目：Aquarius（原名 StreamHub，已完成）、Polaris（main c6ec86c：T0.1–T9.1 和多 Worker、检索增强、自适应研究都已合并）。简历口径见 `projects/README.md`。2026-12-25 起旧项目 HarborDesk、Video-Clip-Agent 不再使用。
 
 ## 已完成
 
+- 2026-12-31 按 Polaris main `c6ec86c` 和项目拷打方法论 v1.0 更新两个项目的笔记：Polaris 速记第 0 节口径和 2.1、2.4、5.4、5.5、8.2、9.6、10.4、11.2、14.1、14.2 按新代码改写（多 Worker、本地精排、记忆置顶和按需查、Skill 提炼、自适应研究），加第 15–22 节追问链 56 题；Aquarius 速记加第 12–16 节追问链 27 题，补上方法论 9.6 里"关注"一行的待核实（Outbox + 消费端幂等 + 按关注者分区）。旧题的题号和题名都没改，八股模拟软件按题名对历史记录。`projects/README.md` 的 Polaris 简历口径换成 8 条新要点（6 条主、2 条备选），Kevin 定了定位用"个人学习和日程 Agent 平台"、第 4 条不写"多 Agent 协作"；`notes/`、`mock/`、`CLAUDE.md` 里"单 Worker、没做 rerank、多 Worker 是选做"的说法改了；`tools/build_pq.py` 的 PL 列改完后重跑 `rebuild.sh`，`index/project-questions.md` 只有 PL 列变化。Worker 池压测数字来自还没合并的分支 `codex/worker-bench`，笔记里都标了"分支上"
 - 2026-12-29 按 Polaris main `6684b20`（T0.1–T7.5 全部合并）重写项目笔记：`projects/Polaris/00_项目考点速记.md` 整份换成 57 题，第 0 节是口径（做到哪、E1–E4 能说的数字和条件、别说）；`projects/README.md` 的简历口径换成 Kevin 2026-12-27 定稿的 5 条，逐条标了对应题号和口径；`notes/` 里 Agent 速记、AI与Agent、MySQL、算法、README 中 Polaris 标"计划中"的接回项目都按代码改写；`mock/定制三轮面试题_2026-12.md` 的自我介绍和 Polaris 相关题改了；`tools/build_pq.py` 的 PL 列改完后重跑 `rebuild.sh`，`index/project-questions.md` 只有 PL 列变化。`00_外部八股筛选与最小闭环.md` 只在开头加了过时说明，正文没改。代码里核对出来、要主动说的：研究工作流有 supervisor / researcher / research_writer 三种角色，各自是独立的 run，不直接通信；E1 里混合只比纯向量多中 1 题，MRR 向量更高
 - 2026-12-27 新增第 4 轮错点对照（12 个说错的点、7 个说漏的点，逐条对照代码）；以后每轮都要写，规则在 CLAUDE.md「模拟面试后必做」
 - 2026-12-27 第 4 轮整场模拟（StreamHub + 八股，计分 17 题：过 4、勉强 10、不过 3），复盘在 `mock/2026-12-27-综合-StreamHub-第4轮.md`。问题点文件第四节新增 Kevin 要求的“配置数字”。租约和令牌重测通过；线程池配置、Kafka 长任务仍不过。同日按 Kevin 的更正改了口径：入学、Polaris 进度、缓存过期例子、项目改名 Aquarius。3 个知识点改为 🔁
@@ -98,6 +99,8 @@
 - [ ] 按 `projects/StreamHub/00_项目考点速记.md`、`projects/Polaris/00_项目考点速记.md` 逐题口述，答不好记进 `mistakes/项目-<项目>.md`
 - [x] 按 Polaris main 6684b20 重写 `projects/Polaris/00_项目考点速记.md`，更新 `notes/`、`mock/` 里标"计划中"的地方（2026-12-29）
 - [ ] Polaris 速记逐题口述，先背第 0 节口径；`00_外部八股筛选与最小闭环.md` 正文按 V1 写，要不要重写等 Kevin 定
+- [ ] Polaris 简历要点（`projects/README.md` 的 8 条）：定位和第 4 条的写法 2026-12-31 已定，还剩备选两条留不留；第 3 条的数字等 `codex/worker-bench` 合并、ADR 0006 更新后再上简历
+- [ ] 按速记第 15–22 节（Polaris）和第 12–16 节（Aquarius）的追问链练，一次一条链，复盘时更新 `面试存在的问题点.md`
 - [ ] 简历 PDF 改名 Aquarius，Polaris 条目定稿（数字见 `projects/README.md`）；技能栏里 Spring AI、JPA、RabbitMQ 在新项目里没有支撑（PostgreSQL 现在有 Polaris 支撑），决定改不改
 - [ ] 把 `notes/` 里已有的八股题号和 `index/topics.md` 的知识点对上，已有笔记的知识点状态改成 🟡
 - [ ] 每周跑一次 `/weekly-report`
